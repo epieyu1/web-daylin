@@ -1,0 +1,34 @@
+{
+  "d1": {
+    "id": "d1",
+    "front": { "file": "img-mx3nyvtx-2eaa30fa.png", "bottom": 520 }
+  },
+  "d2": {
+    "id": "d2",
+    "front": { "file": "img-mx3o9trx-0da4adf9.png", "bottom": 520 }
+  },
+  "d3": {
+    "id": "d3",
+    "front": { "file": "img-mx3ob9fx-64475f0b.png", "bottom": 500 }
+  },
+  "d4": {
+    "id": "d4",
+    "front": { "file": "img-mx3ocsf5-be0ce46d.png", "bottom": 600 }
+  },
+  "d5": {
+    "id": "d5",
+    "front": { "file": "img-mx3odxm0-cba7b7f3.png", "bottom": 620 }
+  },
+  "d6": {
+    "id": "d6",
+    "front": { "file": "img-mx3of3gq-08ff90aa.png", "bottom": 620 }
+  },
+  "d7": {
+    "id": "d7",
+    "front": { "file": "img-mx3og5zd-54ee6452.png", "bottom": 500 }
+  },
+  "d8": {
+    "id": "d8",
+    "front": { "file": "img-mx3ohnpj-ffe3a54b.png", "bottom": 500 }
+  }
+}
