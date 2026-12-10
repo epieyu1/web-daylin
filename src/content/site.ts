@@ -1,7 +1,7 @@
 export const dailyBoutique = {
-  id: "dailyn",
-  name: "Dailyn Boutique",
-  handle: "@dailyn.boutique",
+  id: "daily",
+  name: "Daily Boutique",
+  handle: "@daily.boutique",
   instagramUrl: "https://www.instagram.com/",
   city: "Colombia · Envíos nacionales",
   whatsappNumber: "573000000000",

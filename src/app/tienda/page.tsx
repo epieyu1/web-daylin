@@ -1,13 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useCallback, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { RAIL_GARMENTS, type RailGarment } from "@/content/rail-data";
+import {
+  RAIL_GARMENTS,
+  TOTAL_PIECES,
+  sortFeatured,
+  type RailGarment,
+} from "@/content/rail-data";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { useBag } from "@/components/store/BagContext";
 import { CatalogProductCard } from "@/components/store/CatalogProductCard";
+import { QuickLookModal } from "@/components/store/QuickLookModal";
+import { EditorialSortSelect } from "@/components/ui/EditorialSortSelect";
+import { runViewTransition } from "@/lib/fly-to-bag";
 
 const CATEGORY_FILTERS = [
   "Todo",
@@ -37,6 +45,9 @@ function TiendaContent() {
   const [activeCategory, setActiveCategory] =
     useState<CategoryOption>(initialCategory);
   const [sortBy, setSortBy] = useState<"featured" | "asc" | "desc">("featured");
+  const [quickLookGarment, setQuickLookGarment] = useState<RailGarment | null>(
+    null
+  );
 
   const { addItem, buyNow, totalCount } = useBag();
 
@@ -46,6 +57,8 @@ function TiendaContent() {
         ? RAIL_GARMENTS
         : RAIL_GARMENTS.filter((g) => g.category === activeCategory);
 
+    if (sortBy === "featured") return sortFeatured(byCat);
+
     return [...byCat].sort((a, b) => {
       if (sortBy === "asc") return a.priceAmount - b.priceAmount;
       if (sortBy === "desc") return b.priceAmount - a.priceAmount;
@@ -53,143 +66,163 @@ function TiendaContent() {
     });
   }, [activeCategory, sortBy]);
 
-  const handleOrder = (g: RailGarment) => {
+  const handleOrder = (g: RailGarment, size?: string) => {
     const preferredSize =
+      size ??
       g.variants.find((v) => v.available && v.size === "M")?.size ??
       g.variants.find((v) => v.available)?.size ??
       "M";
     buyNow(g, preferredSize, 1);
   };
 
-  const handleAddToBag = (g: RailGarment) => {
+  const handleAddToBag = (g: RailGarment, size?: string) => {
     const preferredSize =
+      size ??
       g.variants.find((v) => v.available && v.size === "M")?.size ??
       g.variants.find((v) => v.available)?.size ??
       "M";
     addItem(g, preferredSize, 1);
   };
 
+  const handleStepQuickLook = useCallback(
+    (delta: number) => {
+      setQuickLookGarment((curr) => {
+        if (!curr || filtered.length === 0) return curr;
+        const idx = filtered.findIndex((g) => g.id === curr.id);
+        if (idx === -1) return curr;
+        return filtered[(idx + delta + filtered.length) % filtered.length];
+      });
+    },
+    [filtered]
+  );
+
   return (
-    <main className="flex-1 px-5 pt-24 pb-20 sm:px-8 sm:pt-28">
-      <div className="mx-auto max-w-[1360px]">
-        <div className="flex flex-col justify-between gap-4 border-b border-[#0F0F0F]/10 pb-6 md:flex-row md:items-end">
-          <div>
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#6E6765]">
-              Tienda completa · Dailyn Boutique
-            </p>
-            <h1 className="font-display mt-1.5 text-[36px] font-normal leading-[1.06] tracking-[-0.015em] sm:text-[46px]">
-              Todas las prendas
-            </h1>
-            <p className="mt-2 max-w-[54ch] text-[13.5px] leading-relaxed text-[#4A4545]">
-              Tops, corsés estructurados, blusas en satén, conjuntos y vestidos
-              listos para envío nacional en tallas XS a L.
-            </p>
-          </div>
+    <>
+      <main className="flex-1 pt-24 pb-20 sm:pt-28">
+        <div className="container-editorial">
+          <div className="flex flex-col justify-between gap-4 border-b border-bg-dark/10 pb-6 md:flex-row md:items-end">
+            <div>
+              <p className="eyebrow">Tienda completa · Daily Boutique</p>
+              <h1 className="display-l mt-1.5 uppercase">Todas las prendas</h1>
+              <p className="mt-2 max-w-[54ch] text-[13.5px] leading-relaxed text-text-secondary">
+                Tops, corsés estructurados, blusas en satén, conjuntos y
+                vestidos listos para envío nacional en tallas XS a L.
+              </p>
+            </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Link
-              href="/bolsa"
-              className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#0F0F0F]/16 bg-[#F4ECE4] px-4 text-[12px] font-medium text-[#0F0F0F] transition-colors hover:bg-[#DECCBF]"
-            >
-              <span>Mi bolsa</span>
-              <span className="rounded-full bg-[#0F0F0F] px-1.5 py-0.5 font-mono text-[10px] leading-none text-[#F4ECE4] tabular-nums">
-                {totalCount}
+            <div className="flex flex-wrap items-center gap-3">
+              <Link href="/bolsa" className="btn-secondary">
+                <span>Mi bolsa</span>
+                <span className="rounded-[2px] bg-bg-dark px-1.5 py-0.5 font-mono text-[10px] leading-none text-text-on-dark tabular-nums">
+                  {totalCount}
+                </span>
+              </Link>
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted tabular-nums">
+                {filtered.length} {filtered.length === 1 ? "pieza" : "piezas"}
               </span>
-            </Link>
-            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6E6765] tabular-nums">
-              {filtered.length} {filtered.length === 1 ? "pieza" : "piezas"}
-            </span>
-          </div>
-        </div>
-
-        <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div
-            role="group"
-            aria-label="Filtrar por categoría"
-            className="no-scrollbar flex gap-1.5 overflow-x-auto"
-          >
-            {CATEGORY_FILTERS.map((cat) => {
-              const active = activeCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setActiveCategory(cat)}
-                  className={`min-h-[36px] shrink-0 rounded-full px-4 text-[12px] font-medium transition-colors cursor-pointer ${
-                    active
-                      ? "bg-[#0F0F0F] text-[#F4ECE4]"
-                      : "bg-[#F4ECE4] text-[#4A4545] hover:bg-[#DECCBF]"
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
+            </div>
           </div>
 
-          <select
-            aria-label="Ordenar productos"
-            value={sortBy}
-            onChange={(e) =>
-              setSortBy(e.target.value as "featured" | "asc" | "desc")
-            }
-            className="min-h-[38px] rounded-full bg-[#F4ECE4] px-4 text-[12px] font-medium text-[#0F0F0F] shadow-xs outline-none ring-1 ring-[#0F0F0F]/10 focus:ring-[#0F0F0F]"
-          >
-            <option value="featured">Destacadas</option>
-            <option value="asc">Menor precio</option>
-            <option value="desc">Mayor precio</option>
-          </select>
-        </div>
+          <div className="mt-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <div
+              role="group"
+              aria-label="Filtrar por categoría"
+              className="no-scrollbar flex gap-2 overflow-x-auto"
+            >
+              {CATEGORY_FILTERS.map((cat) => {
+                const active = activeCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() =>
+                      runViewTransition(() => setActiveCategory(cat))
+                    }
+                    className={`min-h-[38px] shrink-0 rounded-[2px] px-4 text-[10.5px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                      active
+                        ? "bg-bg-dark text-text-on-dark"
+                        : "border border-bg-dark/12 bg-bg-surface text-text-secondary hover:border-bg-dark/35"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
-          {filtered.map((g) => (
-            <CatalogProductCard
-              key={g.id}
-              garment={g}
-              onOrder={handleOrder}
-              onAddToBag={handleAddToBag}
+            <EditorialSortSelect
+              ariaLabel="Ordenar productos"
+              value={sortBy}
+              options={
+                [
+                  { value: "featured", label: "Destacadas" },
+                  { value: "asc", label: "Menor precio" },
+                  { value: "desc", label: "Mayor precio" },
+                ] as const
+              }
+              onChange={(next) => runViewTransition(() => setSortBy(next))}
             />
-          ))}
-        </div>
-
-        <section
-          aria-label="Explorar escaparate"
-          className="mt-16 flex flex-col items-start justify-between gap-5 rounded-2xl bg-[#F4ECE4] px-6 py-8 sm:flex-row sm:items-center sm:px-8"
-        >
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6E6765]">
-              Dailyn Boutique · Colombia
-            </p>
-            <h2 className="font-display mt-1 text-[26px] leading-tight text-[#0F0F0F] sm:text-[30px]">
-              ¿Quieres recorrer el escaparate interactivo?
-            </h2>
-            <p className="mt-1 text-[13px] text-[#4A4545]">
-              Explora las 12 prendas en nuestro estudio orbital 3D o consulta
-              directo por WhatsApp.
-            </p>
           </div>
-          <Link
-            href="/#escaparate"
-            className="inline-flex min-h-[42px] items-center rounded-full bg-[#0F0F0F] px-5 text-[12.5px] font-medium text-[#F4ECE4] transition-colors hover:bg-[#B01E1A]"
+
+          <div
+            style={{ viewTransitionName: "catalog-grid" }}
+            className="mt-8 grid grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-4"
           >
-            Ir al escaparate →
-          </Link>
-        </section>
-      </div>
-    </main>
+            {filtered.map((g, idx) => (
+              <CatalogProductCard
+                key={g.id}
+                garment={g}
+                priority={idx < 4}
+                onOrder={handleOrder}
+                onAddToBag={handleAddToBag}
+                onQuickLook={setQuickLookGarment}
+              />
+            ))}
+          </div>
+
+          <section
+            aria-label="Explorar escaparate"
+            className="mt-16 flex flex-col items-start justify-between gap-5 border border-bg-dark/10 bg-bg-surface px-6 py-8 sm:flex-row sm:items-center sm:px-8"
+          >
+            <div>
+              <p className="eyebrow">Daily Boutique · Colombia</p>
+              <h2 className="display-m mt-1 uppercase">
+                ¿Buscas asesoría personalizada?
+              </h2>
+              <p className="mt-1 text-[13.5px] text-text-secondary">
+                Explora las {TOTAL_PIECES} prendas de temporada o consulta tu
+                talla ideal directo por WhatsApp.
+              </p>
+            </div>
+            <Link href="/#escaparate" className="btn-primary">
+              <span>Volver al inicio</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </section>
+        </div>
+      </main>
+
+      <QuickLookModal
+        garment={quickLookGarment}
+        onClose={() => setQuickLookGarment(null)}
+        onAddToBag={(g, size) => addItem(g, size, 1)}
+        onBuyNow={(g, size) => buyNow(g, size, 1)}
+        onStepGarment={handleStepQuickLook}
+      />
+    </>
   );
 }
 
 export default function TiendaPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#E9DFD6] text-[#0F0F0F]">
+    <div className="flex min-h-screen flex-col bg-bg-primary text-text-primary">
       <SiteHeader />
       <Suspense
         fallback={
-          <main className="flex-1 px-5 pt-28 pb-20 sm:px-8">
-            <div className="mx-auto max-w-[1360px] text-[13px] text-[#6E6765]">
-              Cargando tienda…
-            </div>
+          <main className="container-editorial flex-1 pt-28 pb-20">
+            <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-text-muted">
+              Cargando catálogo...
+            </p>
           </main>
         }
       >

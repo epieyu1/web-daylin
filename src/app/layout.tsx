@@ -32,7 +32,7 @@ const jetbrains = localFont({
 });
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://dailyn-boutique.local";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://daily-boutique.local";
 const RAW_GA_ID = process.env.NEXT_PUBLIC_GA_ID?.trim();
 const GA_ID =
   RAW_GA_ID && /^(G|GT|AW)-[A-Z0-9]+$/i.test(RAW_GA_ID) ? RAW_GA_ID : null;
@@ -40,33 +40,33 @@ const GA_ID =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Dailyn Boutique — Moda Femenina Contemporánea · Colombia",
-    template: "%s | Dailyn Boutique",
+    default: "Daily Boutique — Moda Femenina Contemporánea · Colombia",
+    template: "%s | Daily Boutique",
   },
   description:
-    "Boutique femenina especializada en tops, corsés estructurados, blusas en satén, conjuntos y vestidos. Recorre el escaparate interactivo y arma tu pedido por WhatsApp.",
+    "Boutique femenina especializada en tops, corsés estructurados, blusas en satén, conjuntos y vestidos. Selecciona tu talla y arma tu pedido directo por WhatsApp.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Dailyn Boutique — Moda Femenina Contemporánea",
+    title: "Daily Boutique — Moda Femenina Contemporánea",
     description:
       "Tops, corsés estructurados, blusas en satén y conjuntos por tallas XS a L. Compra directa por WhatsApp con envío nacional.",
     type: "website",
     locale: "es_CO",
     images: [
       {
-        url: "/images/catalog/d06.avif",
+        url: "/images/catalog/d08.avif",
         width: 780,
         height: 1172,
-        alt: "Dailyn Boutique — Colección femenina",
+        alt: "Daily Boutique — Colección actual",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dailyn Boutique — Moda Femenina Contemporánea",
+    title: "Daily Boutique — Moda Femenina Contemporánea",
     description:
       "Tops, corsés, blusas en satén y conjuntos con envíos a todo el país.",
-    images: ["/images/catalog/d06.avif"],
+    images: ["/images/catalog/d08.avif"],
   },
 };
 
@@ -78,7 +78,7 @@ export default function RootLayout({
       lang="es-CO"
       className={`${instrumentSerif.variable} ${jakarta.variable} ${jetbrains.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[#E9DFD6] font-sans text-[#0F0F0F] antialiased">
+      <body className="flex min-h-full flex-col bg-bg-primary font-sans text-text-primary antialiased">
         {GA_ID && (
           <>
             <Script

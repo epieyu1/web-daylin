@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Judith Buti — 3D rail asset builder (32 files: 8 garments x 4 views).
+"""Dailyn Boutique — 3D rail asset builder (32 files: 8 garments x 4 views).
 
 Source: generated ghost-mannequin renders in ../media-output (one PNG per view).
 Output: public/images/rail/gN-{front,side,back,wear}.webp + PNG masters.

@@ -1,9 +1,9 @@
-# Dailyn Boutique
+# Daily Boutique
 
 > Boutique femenina contemporánea especializada en tops, corsés estructurados, blusas en satén, conjuntos y vestidos listos para envío nacional en Colombia.
 
 ## Páginas principales
-- [Inicio](/) — Escaparate orbital interactivo de 12 piezas, compra por categoría, más vendidos y portal editorial.
+- [Inicio](/) — Escaparate orbital interactivo de 14 piezas, compra por categoría, más vendidos y portal editorial.
 - [Tienda](/tienda) — Catálogo completo con filtros por categoría y ordenamiento por precio.
 - [Colección](/coleccion) — Buscador, filtros y selección por talla (`XS`, `S`, `M`, `L`).
 - [Bolsa](/bolsa) — Resumen de pedido y cierre directo por WhatsApp.
@@ -23,3 +23,5 @@
 - Blusa Satén Oliva ($155.000 COP)
 - Crop Top Anudado Leopardo ($129.000 COP)
 - Top Halter Coral ($132.000 COP)
+- Top Bikini Rib Rojo ($125.000 COP) — nuevo ingreso
+- Top Halter Satín Fucsia ($128.000 COP) — nuevo ingreso

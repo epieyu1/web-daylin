@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: garment.title,
     description: garment.blurb,
     alternates: { canonical: `/coleccion/${garment.slug}` },
-    openGraph: { title: `${garment.title} — Dailyn Boutique`, description: garment.blurb, images: [garment.images.wear] },
+    openGraph: { title: `${garment.title} — Daily Boutique`, description: garment.blurb, images: [garment.images.wear] },
   };
 }
 

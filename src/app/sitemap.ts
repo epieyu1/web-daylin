@@ -3,7 +3,7 @@ import { RAIL_GARMENTS } from "@/content/rail-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://dailyn-boutique.local";
+    process.env.NEXT_PUBLIC_SITE_URL || "https://daily-boutique.local";
 
   const staticRoutes = [
     "",

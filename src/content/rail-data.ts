@@ -25,6 +25,8 @@ export interface RailGarment {
   composition: string;
   fit: string;
   blurb: string;
+  isRealPhoto: boolean;
+  isNew?: boolean;
   images: {
     front: string;
     side: string;
@@ -41,13 +43,14 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Dorado metálico",
     slug: "top-malla-dorada",
     category: "Tops",
-    collectionName: "Noche · Dailyn",
+    collectionName: "Noche · Daily",
     priceAmount: 145000,
     priceFormatted: "$145.000",
     composition: "Malla metálica ligera con forro suave",
     fit: "Escote corazón · Tirantes de cadena",
     blurb:
       "Malla metálica dorada de caída fluida con escote corazón y tirantes eslabonados.",
+    isRealPhoto: false,
     images: {
       front: "/images/catalog/d01.avif",
       side: "/images/catalog/d01.webp",
@@ -67,13 +70,14 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Plata espejo",
     slug: "top-malla-plateada",
     category: "Tops",
-    collectionName: "Noche · Dailyn",
+    collectionName: "Noche · Daily",
     priceAmount: 149000,
     priceFormatted: "$149.000",
     composition: "Malla metálica flexible",
     fit: "Escote barco drapeado · Hombros caídos",
     blurb:
       "Tejido de malla cristalizada en tono plata con escote barco y caída luminosa.",
+    isRealPhoto: false,
     images: {
       front: "/images/catalog/d02.avif",
       side: "/images/catalog/d02.webp",
@@ -93,13 +97,14 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Negro encaje",
     slug: "corse-encaje-romantico",
     category: "Corsés",
-    collectionName: "Noche · Dailyn",
+    collectionName: "Noche · Daily",
     priceAmount: 168000,
     priceFormatted: "$168.000",
     composition: "Encaje floral y tul estructurado",
     fit: "Lazada frontal · Mangas farol",
     blurb:
       "Corsé en encaje floral con varillas vistas, mangas farol y cordón ajustable al frente.",
+    isRealPhoto: false,
     images: {
       front: "/images/catalog/d03.avif",
       side: "/images/catalog/d03.webp",
@@ -119,13 +124,14 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Negro translúcido",
     slug: "top-translucido-noir",
     category: "Tops",
-    collectionName: "Noche · Dailyn",
+    collectionName: "Noche · Daily",
     priceAmount: 135000,
     priceFormatted: "$135.000",
     composition: "Tul elástico de malla fina",
     fit: "Manga larga · Cuello redondo",
     blurb:
       "Top de manga larga en tul semitransparente de tacto suave ideal para looks nocturnos.",
+    isRealPhoto: false,
     images: {
       front: "/images/catalog/d04.avif",
       side: "/images/catalog/d04.webp",
@@ -145,13 +151,14 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Negro y cristal",
     slug: "vestido-corse-pedreria",
     category: "Vestidos",
-    collectionName: "Gala · Dailyn",
+    collectionName: "Gala · Daily",
     priceAmount: 215000,
     priceFormatted: "$215.000",
     composition: "Crepé elástico con ribete de pedrería",
     fit: "Hombros descubiertos · Estructura corsé",
     blurb:
       "Vestido mini estructurado con varillas moldeadoras, mangas largas y escote con pedrería.",
+    isRealPhoto: false,
     images: {
       front: "/images/catalog/d05.avif",
       side: "/images/catalog/d05.webp",
@@ -171,13 +178,14 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Rojo carmín",
     slug: "conjunto-sastre-carmin",
     category: "Conjuntos",
-    collectionName: "Editorial · Dailyn",
+    collectionName: "Editorial · Daily",
     priceAmount: 245000,
     priceFormatted: "$245.000",
     composition: "Crepé sastre fluido de alta caída",
     fit: "Blazer corto · Pantalón palazzo tiro alto",
     blurb:
       "Dos piezas en rojo intenso con blazer corto de solapa clásica y pantalón amplio.",
+    isRealPhoto: false,
     images: {
       front: "/images/catalog/d06.avif",
       side: "/images/catalog/d06.webp",
@@ -197,13 +205,14 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Blanco y verde",
     slug: "top-peplum-botanico",
     category: "Tops",
-    collectionName: "Día · Dailyn",
+    collectionName: "Día · Daily",
     priceAmount: 138000,
     priceFormatted: "$138.000",
     composition: "Popelina de algodón estructurada",
     fit: "Un solo hombro · Doble volante peplum",
     blurb:
       "Silueta asimétrica de cintura ceñida con doble volante peplum y estampado botánico verde.",
+    isRealPhoto: false,
     images: {
       front: "/images/catalog/d07.avif",
       side: "/images/catalog/d07.webp",
@@ -223,16 +232,17 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Ocre mostaza",
     slug: "blusa-saten-mostaza",
     category: "Blusas",
-    collectionName: "Editorial · Dailyn",
+    collectionName: "Editorial · Daily",
     priceAmount: 155000,
     priceFormatted: "$155.000",
     composition: "Satén sedoso de alta caída",
     fit: "Manga abullonada · Puño elástico",
     blurb:
       "Camisa fluida de satén luminoso con cuello clásico abierto y puños recogidos.",
+    isRealPhoto: true,
     images: {
       front: "/images/catalog/d08.avif",
-      side: "/images/catalog/d09.avif",
+      side: "/images/catalog/d08.webp",
       wear: "/images/catalog/d08.avif",
     },
     variants: [
@@ -249,16 +259,17 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Mostaza cálido",
     slug: "blusa-saten-mostaza-studio",
     category: "Blusas",
-    collectionName: "Día · Dailyn",
+    collectionName: "Día · Daily",
     priceAmount: 155000,
     priceFormatted: "$155.000",
     composition: "Satén sedoso ligero",
     fit: "Corte fluido · Cuello en V abierto",
     blurb:
       "Edición versátil en tono mostaza con caída limpia y mangas amplias con puño elástico.",
+    isRealPhoto: true,
     images: {
       front: "/images/catalog/d09.avif",
-      side: "/images/catalog/d08.avif",
+      side: "/images/catalog/d09.webp",
       wear: "/images/catalog/d09.avif",
     },
     variants: [
@@ -275,13 +286,14 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Verde oliva",
     slug: "blusa-saten-oliva",
     category: "Blusas",
-    collectionName: "Editorial · Dailyn",
+    collectionName: "Editorial · Daily",
     priceAmount: 155000,
     priceFormatted: "$155.000",
     composition: "Satén fluido de viscosa",
     fit: "Corte relajado · Manga amplia",
     blurb:
       "Blusa envolvente de brillo sutil en verde oliva con mangas amplias y caída natural.",
+    isRealPhoto: true,
     images: {
       front: "/images/catalog/d10.avif",
       side: "/images/catalog/d10.webp",
@@ -301,13 +313,14 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Animal print",
     slug: "crop-top-anudado-leopardo",
     category: "Tops",
-    collectionName: "Día · Dailyn",
+    collectionName: "Día · Daily",
     priceAmount: 129000,
     priceFormatted: "$129.000",
     composition: "Crepé suave estampado",
     fit: "Lazo frontal ajustable · Manga corta",
     blurb:
       "Crop top estampado leopardo con escote en V y nudo frontal graduable a la cintura.",
+    isRealPhoto: true,
     images: {
       front: "/images/catalog/d11.avif",
       side: "/images/catalog/d11.webp",
@@ -327,13 +340,14 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Coral y arena",
     slug: "top-halter-coral",
     category: "Tops",
-    collectionName: "Día · Dailyn",
+    collectionName: "Día · Daily",
     priceAmount: 132000,
     priceFormatted: "$132.000",
     composition: "Chalis sedoso estampado",
     fit: "Cuello halter cruzado · Espalda abierta",
     blurb:
       "Top ligero de cuello halter cruzado en tono coral terracota ideal para clima cálido.",
+    isRealPhoto: true,
     images: {
       front: "/images/catalog/d12.avif",
       side: "/images/catalog/d12.webp",
@@ -346,4 +360,82 @@ export const RAIL_GARMENTS: RailGarment[] = [
       { id: "d12-l", size: "L", available: true },
     ],
   },
+  {
+    id: "d13",
+    indexLabel: "13",
+    title: "Top Bikini Rib Rojo",
+    colorLabel: "Rojo cereza",
+    slug: "top-bikini-rib-rojo",
+    category: "Tops",
+    collectionName: "Playa · Daily",
+    priceAmount: 125000,
+    priceFormatted: "$125.000",
+    composition: "Rib elástico de secado rápido",
+    fit: "Escote en V con aro · Tirantes ajustables",
+    blurb:
+      "Top de bikini en rib rojo cereza con aro en V y tirantes regulables, pensado para playa y piscina.",
+    isRealPhoto: true,
+    isNew: true,
+    images: {
+      front: "/images/catalog/d13.avif",
+      side: "/images/catalog/d13.webp",
+      wear: "/images/catalog/d13.avif",
+    },
+    variants: [
+      { id: "d13-xs", size: "XS", available: true },
+      { id: "d13-s", size: "S", available: true },
+      { id: "d13-m", size: "M", available: true },
+      { id: "d13-l", size: "L", available: true },
+    ],
+  },
+  {
+    id: "d14",
+    indexLabel: "14",
+    title: "Top Halter Satín Fucsia",
+    colorLabel: "Fucsia intenso",
+    slug: "top-halter-satin-fucsia",
+    category: "Tops",
+    collectionName: "Noche · Daily",
+    priceAmount: 128000,
+    priceFormatted: "$128.000",
+    composition: "Satén elástico de caída fluida",
+    fit: "Cuello halter con argollas · Crop ceñido",
+    blurb:
+      "Top halter en satén fucsia con argollas metálicas, escote profundo y espalda descubierta para la noche.",
+    isRealPhoto: true,
+    isNew: true,
+    images: {
+      front: "/images/catalog/d14.avif",
+      side: "/images/catalog/d14.webp",
+      wear: "/images/catalog/d14.avif",
+    },
+    variants: [
+      { id: "d14-xs", size: "XS", available: true },
+      { id: "d14-s", size: "S", available: true },
+      { id: "d14-m", size: "M", available: true },
+      { id: "d14-l", size: "L", available: true },
+    ],
+  },
 ];
+
+export const TOTAL_PIECES = RAIL_GARMENTS.length;
+
+/** Últimos ingresos del catálogo. */
+export const NEW_GARMENTS = RAIL_GARMENTS.filter((g) => g.isNew);
+
+/** Orden destacado: novedades, luego fotografías reales puestas, luego el resto del catálogo. */
+export function featuredRank(garment: RailGarment): number {
+  if (garment.isNew) return 0;
+  if (garment.isRealPhoto) return 1;
+  return 2;
+}
+
+export function sortFeatured(garments: RailGarment[]): RailGarment[] {
+  return [...garments]
+    .map((garment, index) => ({ garment, index }))
+    .sort(
+      (a, b) =>
+        featuredRank(a.garment) - featuredRank(b.garment) || a.index - b.index
+    )
+    .map((entry) => entry.garment);
+}

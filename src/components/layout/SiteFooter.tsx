@@ -58,7 +58,7 @@ function PaymentLogos() {
             fill="#EF3340"
           />
         </svg>
-        <span className="text-[10.5px] font-bold tracking-[-0.02em] text-[#0F0F0F]">
+        <span className="text-[10.5px] font-bold tracking-[-0.02em] text-bg-dark">
           Bancolombia
         </span>
       </span>
@@ -100,7 +100,7 @@ export function SiteFooter() {
   const phone =
     dailyBoutique.whatsappNumber?.replace(/\D/g, "") || "573000000000";
   const waHref = `https://wa.me/${phone}?text=${encodeURIComponent(
-    "Hola Dailyn Boutique, quiero información sobre sus prendas y pedidos."
+    "Hola Daily Boutique, quiero información sobre sus prendas y pedidos."
   )}`;
 
   const scrollToTop = () => {
@@ -108,16 +108,16 @@ export function SiteFooter() {
   };
 
   return (
-    <footer id="pie-de-pagina" className="bg-[#0F0F0F] text-[#F4ECE4]">
+    <footer id="pie-de-pagina" className="bg-bg-dark text-text-on-dark">
       <div className="mx-auto max-w-[1360px] px-5 pt-12 pb-8 sm:px-8 md:pt-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-12 lg:gap-8">
           <div className="col-span-2 lg:col-span-4">
             <div className="flex flex-wrap items-center justify-between gap-4 lg:block">
               <div>
-                <Link href="/" aria-label="Dailyn Boutique — Inicio">
+                <Link href="/" aria-label="Daily Boutique — Inicio">
                   <BrandLogo variant="dark-bg" size="md" />
                 </Link>
-                <p className="mt-2.5 max-w-[32ch] text-[13px] leading-relaxed text-[#F4ECE4]/68">
+                <p className="mt-2.5 max-w-[32ch] text-[13px] leading-relaxed text-text-on-dark/68">
                   Boutique femenina de tops, corsés estructurados, blusas en
                   satén y vestidos con envíos nacionales.
                 </p>
@@ -128,7 +128,7 @@ export function SiteFooter() {
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="WhatsApp oficial de Dailyn Boutique"
+                  aria-label="WhatsApp oficial de Daily Boutique"
                   className="flex size-10 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm transition-transform hover:scale-105"
                 >
                   <svg
@@ -146,7 +146,7 @@ export function SiteFooter() {
                   href={dailyBoutique.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Instagram oficial de Dailyn Boutique"
+                  aria-label="Instagram oficial de Daily Boutique"
                   className="flex size-10 items-center justify-center rounded-full text-white shadow-sm transition-transform hover:scale-105"
                   style={{
                     background:
@@ -171,8 +171,8 @@ export function SiteFooter() {
                 {dailyBoutique.email && (
                   <a
                     href={`mailto:${dailyBoutique.email}`}
-                    aria-label="Correo de Dailyn Boutique"
-                    className="flex size-10 items-center justify-center rounded-full bg-[#F4ECE4]/12 text-[#F4ECE4] transition-colors hover:bg-[#F4ECE4] hover:text-[#0F0F0F]"
+                    aria-label="Correo de Daily Boutique"
+                    className="flex size-10 items-center justify-center rounded-full bg-text-on-dark/12 text-text-on-dark transition-colors hover:bg-text-on-dark hover:text-bg-dark"
                   >
                     <svg
                       width="17"
@@ -193,19 +193,19 @@ export function SiteFooter() {
           </div>
 
           <div className="col-span-1 lg:col-span-2">
-            <h3 className="text-[12.5px] font-semibold text-[#F4ECE4]">
+            <h3 className="text-[12.5px] font-semibold text-text-on-dark">
               Enlaces rápidos
             </h3>
-            <ul className="mt-3.5 space-y-2.5 text-[13px] text-[#F4ECE4]/68">
+            <ul className="mt-3.5 space-y-2.5 text-[13px] text-text-on-dark/68">
               <li>
-                <Link href="/" className="transition-colors hover:text-[#F4ECE4]">
+                <Link href="/" className="transition-colors hover:text-text-on-dark">
                   Inicio
                 </Link>
               </li>
               <li>
                 <Link
                   href="/tienda"
-                  className="transition-colors hover:text-[#F4ECE4]"
+                  className="transition-colors hover:text-text-on-dark"
                 >
                   Tienda
                 </Link>
@@ -213,7 +213,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/coleccion"
-                  className="transition-colors hover:text-[#F4ECE4]"
+                  className="transition-colors hover:text-text-on-dark"
                 >
                   Colección
                 </Link>
@@ -221,7 +221,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/bolsa"
-                  className="transition-colors hover:text-[#F4ECE4]"
+                  className="transition-colors hover:text-text-on-dark"
                 >
                   Mi bolsa
                 </Link>
@@ -230,14 +230,14 @@ export function SiteFooter() {
           </div>
 
           <div className="col-span-1 lg:col-span-3">
-            <h3 className="text-[12.5px] font-semibold text-[#F4ECE4]">
+            <h3 className="text-[12.5px] font-semibold text-text-on-dark">
               Atención al cliente
             </h3>
-            <ul className="mt-3.5 space-y-2.5 text-[13px] text-[#F4ECE4]/68">
+            <ul className="mt-3.5 space-y-2.5 text-[13px] text-text-on-dark/68">
               <li>
                 <Link
                   href="/envios"
-                  className="transition-colors hover:text-[#F4ECE4]"
+                  className="transition-colors hover:text-text-on-dark"
                 >
                   Envíos nacionales
                 </Link>
@@ -245,7 +245,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/preguntas#tallas"
-                  className="transition-colors hover:text-[#F4ECE4]"
+                  className="transition-colors hover:text-text-on-dark"
                 >
                   Guía de tallas
                 </Link>
@@ -253,7 +253,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/preguntas"
-                  className="transition-colors hover:text-[#F4ECE4]"
+                  className="transition-colors hover:text-text-on-dark"
                 >
                   Preguntas frecuentes
                 </Link>
@@ -261,7 +261,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/legales/cambios"
-                  className="transition-colors hover:text-[#F4ECE4]"
+                  className="transition-colors hover:text-text-on-dark"
                 >
                   Cambios y garantías
                 </Link>
@@ -269,7 +269,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/legales/privacidad"
-                  className="transition-colors hover:text-[#F4ECE4]"
+                  className="transition-colors hover:text-text-on-dark"
                 >
                   Privacidad
                 </Link>
@@ -277,11 +277,11 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div className="col-span-2 border-t border-[#F4ECE4]/10 pt-6 lg:col-span-3 lg:border-t-0 lg:pt-0">
-            <h3 className="text-[12.5px] font-semibold text-[#F4ECE4]">
+          <div className="col-span-2 border-t border-text-on-dark/10 pt-6 lg:col-span-3 lg:border-t-0 lg:pt-0">
+            <h3 className="text-[12.5px] font-semibold text-text-on-dark">
               Contacto
             </h3>
-            <ul className="mt-3.5 grid grid-cols-1 gap-2.5 text-[13px] text-[#F4ECE4]/68 sm:grid-cols-2 lg:grid-cols-1">
+            <ul className="mt-3.5 grid grid-cols-1 gap-2.5 text-[13px] text-text-on-dark/68 sm:grid-cols-2 lg:grid-cols-1">
               {dailyBoutique.email && (
                 <li className="flex items-center gap-2.5">
                   <svg
@@ -291,7 +291,7 @@ export function SiteFooter() {
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.7"
-                    className="shrink-0 text-[#F4ECE4]/55"
+                    className="shrink-0 text-text-on-dark/55"
                     aria-hidden="true"
                   >
                     <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -299,7 +299,7 @@ export function SiteFooter() {
                   </svg>
                   <a
                     href={`mailto:${dailyBoutique.email}`}
-                    className="transition-colors hover:text-[#F4ECE4]"
+                    className="transition-colors hover:text-text-on-dark"
                   >
                     {dailyBoutique.email}
                   </a>
@@ -313,7 +313,7 @@ export function SiteFooter() {
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.7"
-                  className="shrink-0 text-[#F4ECE4]/55"
+                  className="shrink-0 text-text-on-dark/55"
                   aria-hidden="true"
                 >
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z" />
@@ -322,7 +322,7 @@ export function SiteFooter() {
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-[#F4ECE4]"
+                  className="transition-colors hover:text-text-on-dark"
                 >
                   WhatsApp · {dailyBoutique.handle}
                 </a>
@@ -335,7 +335,7 @@ export function SiteFooter() {
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.7"
-                  className="mt-0.5 shrink-0 text-[#F4ECE4]/55"
+                  className="mt-0.5 shrink-0 text-text-on-dark/55"
                   aria-hidden="true"
                 >
                   <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
@@ -347,8 +347,8 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-[#F4ECE4]/10 pt-6 md:flex-row md:items-center">
-          <p className="text-[12px] text-[#F4ECE4]/55">
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-text-on-dark/10 pt-6 md:flex-row md:items-center">
+          <p className="text-[12px] text-text-on-dark/55">
             © {new Date().getFullYear()} {dailyBoutique.name}. Todos los
             derechos reservados.
           </p>
@@ -360,7 +360,7 @@ export function SiteFooter() {
               type="button"
               onClick={scrollToTop}
               aria-label="Volver arriba"
-              className="flex size-8 shrink-0 items-center justify-center rounded-full border border-[#F4ECE4]/20 text-[13px] text-[#F4ECE4]/80 transition-colors hover:bg-[#F4ECE4] hover:text-[#0F0F0F] cursor-pointer"
+              className="flex size-8 shrink-0 items-center justify-center rounded-full border border-text-on-dark/20 text-[13px] text-text-on-dark/80 transition-colors hover:bg-text-on-dark hover:text-bg-dark cursor-pointer"
             >
               ↑
             </button>

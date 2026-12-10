@@ -7,27 +7,27 @@ type Props = {
 
 export function BrandLogo({ variant = "light-bg", size = "md" }: Props) {
   const isDark = variant === "dark-bg";
-  const textColor = isDark ? "text-[#F4ECE4]" : "text-[#0F0F0F]";
-  const subColor = isDark ? "text-[#F4ECE4]/68" : "text-[#6E6765]";
-  const titleSize = size === "sm" ? "text-[20px]" : "text-[23px] sm:text-[26px]";
+  const textColor = isDark ? "text-text-on-dark" : "text-text-primary";
+  const subColor = isDark ? "text-text-on-dark/72" : "text-text-muted";
+  const lineColor = isDark ? "bg-text-on-dark/35" : "bg-bg-dark/25";
+  const titleSize =
+    size === "sm"
+      ? "text-[21px] tracking-[0.14em]"
+      : "text-[24px] sm:text-[27px] tracking-[0.16em]";
 
   return (
-    <span className="inline-flex items-baseline gap-1.5 select-none">
-      <span
-        className={`font-display leading-none tracking-[-0.02em] ${titleSize} ${textColor}`}
-      >
-        Dailyn
+    <span className="inline-flex flex-col items-center select-none leading-none">
+      <span className={`font-serif uppercase leading-[0.9] ${titleSize} ${textColor}`}>
+        Daily
       </span>
-      <span className="inline-flex items-center gap-1">
+      <span className="mt-1 flex w-full items-center gap-1.5">
+        <span className={`h-px flex-1 ${lineColor}`} aria-hidden="true" />
         <span
-          className="inline-block size-1.5 rounded-full bg-[#B01E1A]"
-          aria-hidden="true"
-        />
-        <span
-          className={`font-mono text-[9.5px] font-medium uppercase tracking-[0.18em] ${subColor}`}
+          className={`text-[7.5px] font-medium uppercase tracking-[0.28em] ${subColor}`}
         >
           Boutique
         </span>
+        <span className={`h-px flex-1 ${lineColor}`} aria-hidden="true" />
       </span>
     </span>
   );

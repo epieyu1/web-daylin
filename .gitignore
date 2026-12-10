@@ -19,6 +19,7 @@ next-env.d.ts
 
 # macOS & Debug
 .DS_Store
+.tmp-review/
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*

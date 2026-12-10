@@ -23,10 +23,10 @@ function DesktopNavLinks() {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`relative py-1 text-[13px] transition-colors ${
+            className={`relative py-1 text-[11px] uppercase tracking-[0.16em] transition-colors ${
               active
-                ? "font-semibold text-[#0F0F0F] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:bg-[#0F0F0F]"
-                : "font-medium text-[#4A4545] hover:text-[#0F0F0F]"
+                ? "font-semibold text-text-on-dark after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:bg-accent-light"
+                : "font-medium text-text-on-dark/72 hover:text-text-on-dark"
             }`}
           >
             {item.label}
@@ -44,7 +44,7 @@ export function SiteHeader() {
   const phone =
     dailyBoutique.whatsappNumber?.replace(/\D/g, "") || "573000000000";
   const waHref = `https://wa.me/${phone}?text=${encodeURIComponent(
-    "Hola Dailyn Boutique, quiero información sobre sus prendas disponibles."
+    "Hola Daily Boutique, quiero información sobre sus prendas disponibles."
   )}`;
 
   useEffect(() => {
@@ -58,32 +58,32 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-[#0F0F0F]/8 bg-[#E9DFD6]/92 backdrop-blur-md">
-        <div className="mx-auto flex h-[62px] max-w-[1360px] items-center justify-between px-5 sm:px-8">
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-text-on-dark/10 bg-bg-dark/95 backdrop-blur-md">
+        <div className="container-editorial flex h-[64px] items-center justify-between">
           <Link
             href="/"
-            aria-label="Dailyn Boutique — Inicio"
+            aria-label="Daily Boutique — Inicio"
             className="shrink-0"
           >
-            <BrandLogo variant="light-bg" size="md" />
+            <BrandLogo variant="dark-bg" size="md" />
           </Link>
 
           <nav
             aria-label="Principal"
-            className="hidden items-center gap-7 lg:flex"
+            className="hidden items-center gap-8 lg:flex"
           >
             <Suspense fallback={null}>
               <DesktopNavLinks />
             </Suspense>
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               data-bag-trigger
               onClick={openBag}
               aria-label={`Abrir bolsa de compras (${totalCount} prendas)`}
-              className="relative flex size-10 items-center justify-center rounded-full text-[#0F0F0F] transition-colors hover:bg-[#DECCBF] cursor-pointer"
+              className="relative flex size-11 items-center justify-center rounded-full text-text-on-dark transition-colors hover:bg-text-on-dark/10 cursor-pointer"
             >
               <svg
                 width="19"
@@ -91,7 +91,7 @@ export function SiteHeader() {
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.7"
+                strokeWidth="1.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
@@ -99,7 +99,7 @@ export function SiteHeader() {
                 <path d="M6 8h12l1 12H5L6 8Z" />
                 <path d="M9 8V6a3 3 0 0 1 6 0v2" />
               </svg>
-              <span className="absolute right-0.5 top-0.5 flex min-w-[17px] items-center justify-center rounded-full bg-[#0F0F0F] px-1 py-0.5 font-mono text-[9.5px] leading-none font-semibold text-[#F4ECE4] tabular-nums">
+              <span className="absolute right-1 top-1 flex min-w-[17px] items-center justify-center rounded-full bg-accent-warm px-1 py-0.5 text-[9.5px] leading-none font-semibold text-text-on-dark tabular-nums">
                 {totalCount}
               </span>
             </button>
@@ -109,7 +109,7 @@ export function SiteHeader() {
               onClick={() => setMobileOpen(true)}
               aria-label="Abrir menú móvil"
               aria-expanded={mobileOpen}
-              className="flex size-10 items-center justify-center rounded-full text-[#0F0F0F] transition-colors hover:bg-[#DECCBF] lg:hidden cursor-pointer"
+              className="flex size-11 items-center justify-center rounded-full text-text-on-dark transition-colors hover:bg-text-on-dark/10 lg:hidden cursor-pointer"
             >
               <svg
                 width="20"
@@ -138,7 +138,7 @@ export function SiteHeader() {
         aria-hidden={!mobileOpen}
       >
         <div
-          className="absolute inset-0 bg-[#0F0F0F]/36 backdrop-blur-[3px]"
+          className="absolute inset-0 bg-bg-dark/45 backdrop-blur-[3px]"
           onClick={() => setMobileOpen(false)}
         />
 
@@ -146,7 +146,7 @@ export function SiteHeader() {
           role="dialog"
           aria-modal="true"
           aria-label="Menú principal"
-          className={`absolute right-0 top-0 flex h-full w-[84%] max-w-[330px] flex-col justify-between bg-[#F4ECE4] px-7 py-7 text-[#0F0F0F] shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`absolute right-0 top-0 flex h-full w-[85%] max-w-[340px] flex-col justify-between bg-bg-surface px-7 py-7 text-text-primary shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             mobileOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
@@ -154,7 +154,7 @@ export function SiteHeader() {
             <div className="flex items-center justify-between pb-6">
               <div>
                 <BrandLogo variant="light-bg" size="sm" />
-                <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-[#6E6765]">
+                <p className="mt-1.5 text-[9.5px] font-medium uppercase tracking-[0.18em] text-text-muted">
                   {dailyBoutique.city}
                 </p>
               </div>
@@ -162,13 +162,13 @@ export function SiteHeader() {
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Cerrar menú"
-                className="flex size-9 items-center justify-center rounded-full bg-[#E9DFD6] text-[13px] text-[#0F0F0F] transition-colors hover:bg-[#DECCBF] cursor-pointer"
+                className="flex size-10 items-center justify-center rounded-full border border-bg-dark/12 bg-bg-primary text-[13px] text-text-primary transition-colors hover:bg-bg-dark hover:text-text-on-dark cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
-            <div className="h-px w-full bg-[#0F0F0F]/10" aria-hidden="true" />
+            <div className="h-px w-full bg-bg-dark/10" aria-hidden="true" />
 
             <nav
               aria-label="Navegación móvil"
@@ -179,12 +179,12 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="group flex items-baseline justify-between py-2.5 text-[#0F0F0F] transition-colors hover:text-[#B01E1A]"
+                  className="group flex min-h-[44px] items-baseline justify-between py-2.5 text-text-primary transition-colors hover:text-accent"
                 >
-                  <span className="font-display text-[22px] leading-none tracking-[-0.015em]">
+                  <span className="font-serif text-[20px] font-normal uppercase leading-none tracking-[0.02em]">
                     {item.label}
                   </span>
-                  <span className="font-mono text-[10px] tracking-[0.14em] text-[#6E6765] group-hover:text-[#B01E1A]">
+                  <span className="font-mono text-[10px] tracking-[0.14em] text-text-muted group-hover:text-accent">
                     {item.index}
                   </span>
                 </Link>
@@ -192,31 +192,31 @@ export function SiteHeader() {
               <Link
                 href="/bolsa"
                 onClick={() => setMobileOpen(false)}
-                className="group flex items-baseline justify-between py-2.5 text-[#0F0F0F] transition-colors hover:text-[#B01E1A]"
+                className="group flex min-h-[44px] items-baseline justify-between py-2.5 text-text-primary transition-colors hover:text-accent"
               >
-                <span className="font-display text-[22px] leading-none tracking-[-0.015em]">
+                <span className="font-serif text-[20px] font-normal uppercase leading-none tracking-[0.02em]">
                   Mi bolsa ({totalCount})
                 </span>
-                <span className="font-mono text-[10px] tracking-[0.14em] text-[#6E6765] group-hover:text-[#B01E1A]">
+                <span className="font-mono text-[10px] tracking-[0.14em] text-text-muted group-hover:text-accent">
                   06
                 </span>
               </Link>
             </nav>
           </div>
 
-          <div className="border-t border-[#0F0F0F]/10 pt-5">
+          <div className="border-t border-bg-dark/10 pt-5">
             <a
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#0F0F0F] px-5 text-[12.5px] font-semibold text-[#F4ECE4] transition-colors hover:bg-[#B01E1A]"
+              className="btn-primary w-full"
             >
               Asesoría por WhatsApp →
             </a>
 
             <div className="mt-4 flex items-center justify-between">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E6765]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-text-muted">
                 {dailyBoutique.handle}
               </span>
               <div className="flex items-center gap-2.5">
@@ -225,7 +225,7 @@ export function SiteHeader() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="flex size-8 items-center justify-center rounded-full text-white shadow-xs"
+                  className="flex size-9 items-center justify-center rounded-full text-white shadow-xs"
                   style={{
                     background:
                       "radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%)",
@@ -250,7 +250,7 @@ export function SiteHeader() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
-                  className="flex size-8 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xs"
+                  className="flex size-9 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xs"
                 >
                   <svg
                     width="14"
