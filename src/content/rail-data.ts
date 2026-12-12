@@ -228,7 +228,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
   {
     id: "d08",
     indexLabel: "08",
-    title: "Blusa Satén Mostaza",
+    title: "Blusa Aurora",
     colorLabel: "Ocre mostaza",
     slug: "blusa-saten-mostaza",
     category: "Blusas",

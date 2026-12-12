@@ -18,7 +18,7 @@ export function BrandLogo({ variant = "light-bg", size = "md" }: Props) {
   return (
     <span className="inline-flex flex-col items-center select-none leading-none">
       <span className={`font-serif uppercase leading-[0.9] ${titleSize} ${textColor}`}>
-        Daily
+        Dailyn
       </span>
       <span className="mt-1 flex w-full items-center gap-1.5">
         <span className={`h-px flex-1 ${lineColor}`} aria-hidden="true" />

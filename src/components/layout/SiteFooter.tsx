@@ -12,7 +12,7 @@ function PaymentLogos() {
     >
       <span
         title="Nequi"
-        className="inline-flex h-7 items-center gap-1.5 rounded-md bg-white px-2.5 shadow-xs"
+        className="inline-flex h-7 items-center gap-1.5 rounded-md bg-white px-2.5"
       >
         <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
           <rect x="2" y="2" width="9" height="9" rx="1.5" fill="#DA0081" />
@@ -26,7 +26,7 @@ function PaymentLogos() {
 
       <span
         title="DaviPlata"
-        className="inline-flex h-7 items-center gap-1.5 rounded-md bg-white px-2.5 shadow-xs"
+        className="inline-flex h-7 items-center gap-1.5 rounded-md bg-white px-2.5"
       >
         <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="10" fill="#ED1C24" />
@@ -42,7 +42,7 @@ function PaymentLogos() {
 
       <span
         title="Bancolombia"
-        className="inline-flex h-7 items-center gap-1.5 rounded-md bg-white px-2.5 shadow-xs"
+        className="inline-flex h-7 items-center gap-1.5 rounded-md bg-white px-2.5"
       >
         <svg width="16" height="13" viewBox="0 0 28 22" aria-hidden="true">
           <path
@@ -65,7 +65,7 @@ function PaymentLogos() {
 
       <span
         title="Visa"
-        className="inline-flex h-7 items-center justify-center rounded-md bg-white px-2.5 shadow-xs"
+        className="inline-flex h-7 items-center justify-center rounded-md bg-white px-2.5"
       >
         <svg width="34" height="12" viewBox="0 0 56 18" aria-hidden="true">
           <path
@@ -81,7 +81,7 @@ function PaymentLogos() {
 
       <span
         title="Mastercard"
-        className="inline-flex h-7 items-center justify-center rounded-md bg-white px-2.5 shadow-xs"
+        className="inline-flex h-7 items-center justify-center rounded-md bg-white px-2.5"
       >
         <svg width="26" height="16" viewBox="0 0 36 22" aria-hidden="true">
           <circle cx="13" cy="11" r="8.5" fill="#EB001B" />
@@ -97,10 +97,9 @@ function PaymentLogos() {
 }
 
 export function SiteFooter() {
-  const phone =
-    dailyBoutique.whatsappNumber?.replace(/\D/g, "") || "573000000000";
+  const phone = dailyBoutique.whatsappNumber.replace(/\D/g, "");
   const waHref = `https://wa.me/${phone}?text=${encodeURIComponent(
-    "Hola Daily Boutique, quiero información sobre sus prendas y pedidos."
+    "Hola Dailyn Boutique, quiero información sobre sus prendas y pedidos."
   )}`;
 
   const scrollToTop = () => {
@@ -109,15 +108,15 @@ export function SiteFooter() {
 
   return (
     <footer id="pie-de-pagina" className="bg-bg-dark text-text-on-dark">
-      <div className="mx-auto max-w-[1360px] px-5 pt-12 pb-8 sm:px-8 md:pt-16">
+      <div className="container-editorial pt-12 pb-8 md:pt-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-12 lg:gap-8">
           <div className="col-span-2 lg:col-span-4">
             <div className="flex flex-wrap items-center justify-between gap-4 lg:block">
               <div>
-                <Link href="/" aria-label="Daily Boutique — Inicio">
+                <Link href="/" aria-label="Dailyn Boutique — Inicio">
                   <BrandLogo variant="dark-bg" size="md" />
                 </Link>
-                <p className="mt-2.5 max-w-[32ch] text-[13px] leading-relaxed text-text-on-dark/68">
+                <p className="mt-2.5 max-w-[32ch] text-[13px] leading-relaxed text-text-on-dark/70">
                   Boutique femenina de tops, corsés estructurados, blusas en
                   satén y vestidos con envíos nacionales.
                 </p>
@@ -128,8 +127,8 @@ export function SiteFooter() {
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="WhatsApp oficial de Daily Boutique"
-                  className="flex size-10 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm transition-transform hover:scale-105"
+                  aria-label="WhatsApp oficial de Dailyn Boutique"
+                  className="flex size-10 items-center justify-center rounded-full bg-[#25D366] text-white transition-transform hover:scale-105"
                 >
                   <svg
                     width="19"
@@ -146,8 +145,8 @@ export function SiteFooter() {
                   href={dailyBoutique.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Instagram oficial de Daily Boutique"
-                  className="flex size-10 items-center justify-center rounded-full text-white shadow-sm transition-transform hover:scale-105"
+                  aria-label="Instagram oficial de Dailyn Boutique"
+                  className="flex size-10 items-center justify-center rounded-full text-white transition-transform hover:scale-105"
                   style={{
                     background:
                       "radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%)",
@@ -171,7 +170,7 @@ export function SiteFooter() {
                 {dailyBoutique.email && (
                   <a
                     href={`mailto:${dailyBoutique.email}`}
-                    aria-label="Correo de Daily Boutique"
+                    aria-label="Correo de Dailyn Boutique"
                     className="flex size-10 items-center justify-center rounded-full bg-text-on-dark/12 text-text-on-dark transition-colors hover:bg-text-on-dark hover:text-bg-dark"
                   >
                     <svg
@@ -196,7 +195,7 @@ export function SiteFooter() {
             <h3 className="text-[12.5px] font-semibold text-text-on-dark">
               Enlaces rápidos
             </h3>
-            <ul className="mt-3.5 space-y-2.5 text-[13px] text-text-on-dark/68">
+            <ul className="mt-3.5 space-y-2.5 text-[13px] text-text-on-dark/70">
               <li>
                 <Link href="/" className="transition-colors hover:text-text-on-dark">
                   Inicio
@@ -208,14 +207,6 @@ export function SiteFooter() {
                   className="transition-colors hover:text-text-on-dark"
                 >
                   Tienda
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/coleccion"
-                  className="transition-colors hover:text-text-on-dark"
-                >
-                  Colección
                 </Link>
               </li>
               <li>
@@ -233,7 +224,7 @@ export function SiteFooter() {
             <h3 className="text-[12.5px] font-semibold text-text-on-dark">
               Atención al cliente
             </h3>
-            <ul className="mt-3.5 space-y-2.5 text-[13px] text-text-on-dark/68">
+            <ul className="mt-3.5 space-y-2.5 text-[13px] text-text-on-dark/70">
               <li>
                 <Link
                   href="/envios"
@@ -281,7 +272,7 @@ export function SiteFooter() {
             <h3 className="text-[12.5px] font-semibold text-text-on-dark">
               Contacto
             </h3>
-            <ul className="mt-3.5 grid grid-cols-1 gap-2.5 text-[13px] text-text-on-dark/68 sm:grid-cols-2 lg:grid-cols-1">
+            <ul className="mt-3.5 grid grid-cols-1 gap-2.5 text-[13px] text-text-on-dark/70 sm:grid-cols-2 lg:grid-cols-1">
               {dailyBoutique.email && (
                 <li className="flex items-center gap-2.5">
                   <svg

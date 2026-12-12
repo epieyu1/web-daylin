@@ -16,17 +16,19 @@ function DesktopNavLinks() {
         const isRouteMatch =
           item.href !== "/" &&
           !item.href.startsWith("/#") &&
-          (pathname === item.href || pathname?.startsWith(`${item.href}/`));
+          (pathname === item.href ||
+            pathname?.startsWith(`${item.href}/`) ||
+            (item.href === "/tienda" && pathname?.startsWith("/coleccion/")));
         const active = isHome || isRouteMatch;
         return (
           <Link
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`relative py-1 text-[11px] uppercase tracking-[0.16em] transition-colors ${
+            className={`relative py-1 text-[13px] tracking-[0.01em] transition-colors ${
               active
                 ? "font-semibold text-text-on-dark after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:bg-accent-light"
-                : "font-medium text-text-on-dark/72 hover:text-text-on-dark"
+                : "font-medium text-text-on-dark/75 hover:text-text-on-dark"
             }`}
           >
             {item.label}
@@ -41,10 +43,9 @@ export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { totalCount, openBag } = useBag();
 
-  const phone =
-    dailyBoutique.whatsappNumber?.replace(/\D/g, "") || "573000000000";
+  const phone = dailyBoutique.whatsappNumber.replace(/\D/g, "");
   const waHref = `https://wa.me/${phone}?text=${encodeURIComponent(
-    "Hola Daily Boutique, quiero información sobre sus prendas disponibles."
+    "Hola Dailyn Boutique, quiero información sobre sus prendas disponibles."
   )}`;
 
   useEffect(() => {
@@ -62,7 +63,7 @@ export function SiteHeader() {
         <div className="container-editorial flex h-[64px] items-center justify-between">
           <Link
             href="/"
-            aria-label="Daily Boutique — Inicio"
+            aria-label="Dailyn Boutique — Inicio"
             className="shrink-0"
           >
             <BrandLogo variant="dark-bg" size="md" />
@@ -70,7 +71,7 @@ export function SiteHeader() {
 
           <nav
             aria-label="Principal"
-            className="hidden items-center gap-8 lg:flex"
+            className="hidden items-center gap-9 lg:flex"
           >
             <Suspense fallback={null}>
               <DesktopNavLinks />
@@ -146,7 +147,7 @@ export function SiteHeader() {
           role="dialog"
           aria-modal="true"
           aria-label="Menú principal"
-          className={`absolute right-0 top-0 flex h-full w-[85%] max-w-[340px] flex-col justify-between bg-bg-surface px-7 py-7 text-text-primary shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`absolute right-0 top-0 flex h-full w-[85%] max-w-[340px] flex-col justify-between bg-bg-surface px-6 py-7 text-text-primary transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             mobileOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
@@ -154,7 +155,7 @@ export function SiteHeader() {
             <div className="flex items-center justify-between pb-6">
               <div>
                 <BrandLogo variant="light-bg" size="sm" />
-                <p className="mt-1.5 text-[9.5px] font-medium uppercase tracking-[0.18em] text-text-muted">
+                <p className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-text-muted">
                   {dailyBoutique.city}
                 </p>
               </div>
@@ -181,10 +182,10 @@ export function SiteHeader() {
                   onClick={() => setMobileOpen(false)}
                   className="group flex min-h-[44px] items-baseline justify-between py-2.5 text-text-primary transition-colors hover:text-accent"
                 >
-                  <span className="font-serif text-[20px] font-normal uppercase leading-none tracking-[0.02em]">
+                  <span className="font-serif text-[21px] font-normal leading-none">
                     {item.label}
                   </span>
-                  <span className="font-mono text-[10px] tracking-[0.14em] text-text-muted group-hover:text-accent">
+                  <span className="text-[11px] font-medium tracking-[0.1em] text-text-muted tabular-nums group-hover:text-accent">
                     {item.index}
                   </span>
                 </Link>
@@ -194,11 +195,11 @@ export function SiteHeader() {
                 onClick={() => setMobileOpen(false)}
                 className="group flex min-h-[44px] items-baseline justify-between py-2.5 text-text-primary transition-colors hover:text-accent"
               >
-                <span className="font-serif text-[20px] font-normal uppercase leading-none tracking-[0.02em]">
+                <span className="font-serif text-[21px] font-normal leading-none">
                   Mi bolsa ({totalCount})
                 </span>
-                <span className="font-mono text-[10px] tracking-[0.14em] text-text-muted group-hover:text-accent">
-                  06
+                <span className="text-[11px] font-medium tracking-[0.1em] text-text-muted tabular-nums group-hover:text-accent">
+                  05
                 </span>
               </Link>
             </nav>
@@ -216,7 +217,7 @@ export function SiteHeader() {
             </a>
 
             <div className="mt-4 flex items-center justify-between">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-text-muted">
+              <span className="text-[11px] font-medium tracking-[0.04em] text-text-muted">
                 {dailyBoutique.handle}
               </span>
               <div className="flex items-center gap-2.5">
@@ -224,8 +225,8 @@ export function SiteHeader() {
                   href={dailyBoutique.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="flex size-9 items-center justify-center rounded-full text-white shadow-xs"
+                  aria-label="Instagram de Dailyn Boutique"
+                  className="flex size-9 items-center justify-center rounded-full text-white"
                   style={{
                     background:
                       "radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%)",
@@ -249,8 +250,8 @@ export function SiteHeader() {
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="WhatsApp"
-                  className="flex size-9 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xs"
+                  aria-label="WhatsApp de Dailyn Boutique"
+                  className="flex size-9 items-center justify-center rounded-full bg-[#25D366] text-white"
                 >
                   <svg
                     width="14"

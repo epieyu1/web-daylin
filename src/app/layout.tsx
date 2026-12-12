@@ -32,7 +32,7 @@ const jetbrains = localFont({
 });
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://daily-boutique.local";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://dailyn-boutique.local";
 const RAW_GA_ID = process.env.NEXT_PUBLIC_GA_ID?.trim();
 const GA_ID =
   RAW_GA_ID && /^(G|GT|AW)-[A-Z0-9]+$/i.test(RAW_GA_ID) ? RAW_GA_ID : null;
@@ -40,16 +40,16 @@ const GA_ID =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Daily Boutique — Moda Femenina Contemporánea · Colombia",
-    template: "%s | Daily Boutique",
+    default: "Dailyn Boutique — Moda femenina contemporánea · Colombia",
+    template: "%s | Dailyn Boutique",
   },
   description:
-    "Boutique femenina especializada en tops, corsés estructurados, blusas en satén, conjuntos y vestidos. Selecciona tu talla y arma tu pedido directo por WhatsApp.",
+    "Boutique femenina especializada en tops, corsés estructurados, blusas en satén, conjuntos y vestidos. Selecciona tu talla y coordina tu pedido por WhatsApp.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Daily Boutique — Moda Femenina Contemporánea",
+    title: "Dailyn Boutique — Moda femenina contemporánea",
     description:
-      "Tops, corsés estructurados, blusas en satén y conjuntos por tallas XS a L. Compra directa por WhatsApp con envío nacional.",
+      "Tops, corsés estructurados, blusas en satén y conjuntos por tallas XS a L. Asesoría directa por WhatsApp con envío nacional.",
     type: "website",
     locale: "es_CO",
     images: [
@@ -57,13 +57,13 @@ export const metadata: Metadata = {
         url: "/images/catalog/d08.avif",
         width: 780,
         height: 1172,
-        alt: "Daily Boutique — Colección actual",
+        alt: "Dailyn Boutique — Colección actual",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Daily Boutique — Moda Femenina Contemporánea",
+    title: "Dailyn Boutique — Moda femenina contemporánea",
     description:
       "Tops, corsés, blusas en satén y conjuntos con envíos a todo el país.",
     images: ["/images/catalog/d08.avif"],

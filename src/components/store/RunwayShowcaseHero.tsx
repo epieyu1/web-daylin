@@ -3,30 +3,49 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { RAIL_GARMENTS } from "@/content/rail-data";
+import { dailyBoutique } from "@/content/site";
 
-const SLIDE_DURATION_MS = 4800;
-const CROSSFADE_MS = 1400;
+const SLIDE_DURATION_MS = 5200;
+const CROSSFADE_MS = 900;
 
-const HERO_SPECS = [
-  { id: "d13", src: "/images/catalog/d13.avif", pos: "object-[50%_18%]" },
-  { id: "d08", src: "/images/catalog/d08.avif", pos: "object-[50%_15%]" },
-  { id: "d12", src: "/images/catalog/d12.avif", pos: "object-[62%_16%]" },
-  { id: "d10", src: "/images/looks/hero-03.avif", pos: "object-[50%_16%]" },
-  { id: "d11", src: "/images/catalog/d11.avif", pos: "object-[60%_10%]" },
+const BANNER_SLIDES = [
+  {
+    id: "slide-01",
+    num: "01",
+    desktopSrc: "/images/banners/hero-desktop-01.avif",
+    mobileSrc: "/images/banners/hero-mobile-01.avif",
+    alt: "Blusas en satén, corsé de encaje y top halter de Dailyn Boutique",
+    solidTitle: "NUEVA",
+    outlineTitle: "COLECCIÓN",
+    subtitle: "Tu pinta lista para lucirte hoy.",
+    whatsappMsg:
+      "Hola Dailyn Boutique, vi la nueva colección en portada y quiero conocer las prendas disponibles hoy.",
+  },
+  {
+    id: "slide-02",
+    num: "02",
+    desktopSrc: "/images/banners/hero-desktop-02.avif",
+    mobileSrc: "/images/banners/hero-mobile-02.avif",
+    alt: "Vestido corsé con pedrería, top de malla dorada y blusa marfil",
+    solidTitle: "NUEVAS",
+    outlineTitle: "PRENDAS",
+    subtitle: "Blusas, tops y corsés con caída real.",
+    whatsappMsg:
+      "Hola Dailyn Boutique, quiero ver las nuevas blusas, tops y corsés disponibles.",
+  },
+  {
+    id: "slide-03",
+    num: "03",
+    desktopSrc: "/images/banners/hero-desktop-03.avif",
+    mobileSrc: "/images/banners/hero-mobile-03.avif",
+    alt: "Conjunto sastre carmín, top peplum y blusa satén champaña",
+    solidTitle: "ESTILO",
+    outlineTitle: "PROPIO",
+    subtitle: "Te ayudamos a elegir tu talla al instante.",
+    whatsappMsg:
+      "Hola Dailyn Boutique, necesito asesoría para elegir mi talla ideal.",
+  },
 ] as const;
-
-const HERO_SLIDES = HERO_SPECS.map((spec, idx) => {
-  const garment =
-    RAIL_GARMENTS.find((g) => g.id === spec.id) ?? RAIL_GARMENTS[0];
-  return {
-    id: spec.id,
-    num: String(idx + 1).padStart(2, "0"),
-    src: spec.src,
-    pos: spec.pos,
-    garment,
-  };
-});
 
 export function RunwayShowcaseHero() {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -46,8 +65,12 @@ export function RunwayShowcaseHero() {
     velocity: 0,
   });
 
-  const total = HERO_SLIDES.length;
-  const activeSlide = HERO_SLIDES[activeIdx];
+  const total = BANNER_SLIDES.length;
+  const activeSlide = BANNER_SLIDES[activeIdx];
+  const phone = dailyBoutique.whatsappNumber.replace(/\D/g, "");
+  const whatsappHref = `https://wa.me/${phone}?text=${encodeURIComponent(
+    activeSlide.whatsappMsg
+  )}`;
 
   const goTo = useCallback(
     (nextIdx: number) => {
@@ -74,7 +97,6 @@ export function RunwayShowcaseHero() {
     [total]
   );
 
-  // Auto-avance infinito cada 4.8s (pausa al pasar cursor, arrastrar o pestaña oculta)
   useEffect(() => {
     if (isPaused || isDragging) return;
     if (
@@ -111,7 +133,6 @@ export function RunwayShowcaseHero() {
     };
   }, [activeIdx, cycleKey, isPaused, isDragging, stepBy]);
 
-  // Mantener la capa saliente sólida debajo hasta completar el fundido de 1.4s
   useEffect(() => {
     if (prevIdx === null) return;
     const t = setTimeout(() => setPrevIdx(null), CROSSFADE_MS + 80);
@@ -220,16 +241,14 @@ export function RunwayShowcaseHero() {
   return (
     <section
       id="escaparate"
-      aria-label="Colección principal Daily Boutique"
-      className="w-full overflow-hidden bg-bg-primary pt-[64px]"
+      aria-label="Banner principal de Dailyn Boutique"
+      className="w-full overflow-hidden border-b border-banner-ink/10 bg-banner-surface pt-[64px] md:bg-banner-bg"
     >
-      <div className="mx-auto flex h-[calc(100svh-64px)] w-full max-w-[1440px] flex-col md:grid md:h-[calc(100svh-64px)] md:min-h-[600px] md:max-h-[860px] md:grid-cols-12">
-      {/* COLUMNA DE FOTOGRAFÍA CON FUNDIDO CRUZADO SUAVE, ZOOM Y FICHA DE PRENDA */}
       <div
         ref={stageRef}
         role="region"
         aria-roledescription="carrusel editorial"
-        aria-label="Looks de portada Daily Boutique"
+        aria-label="Colección destacada Dailyn Boutique"
         tabIndex={0}
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
@@ -247,147 +266,262 @@ export function RunwayShowcaseHero() {
           if (e.key === "Home") goTo(0);
           if (e.key === "End") goTo(total - 1);
         }}
-        className="relative order-1 min-h-0 flex-1 touch-pan-y select-none overflow-hidden bg-bg-dark cursor-grab active:cursor-grabbing focus:outline-none md:order-2 md:col-span-6 md:h-full"
+        className="relative mx-auto w-full max-w-[1600px] select-none touch-pan-y cursor-grab active:cursor-grabbing focus:outline-none md:aspect-[21/9]"
       >
-        {HERO_SLIDES.map((slide, idx) => {
-          const isActive = idx === activeIdx;
-          const isOutgoing = idx === prevIdx;
-          const isIncoming = isActive && prevIdx !== null;
+        {/* ============================================================
+            VERSIÓN MÓVIL DEDICADA (< 768px)
+            Foto vertical 3:4 protagonista (~80% del hero) + título compacto
+            dentro del marco superior + franja inferior limpia solo con
+            3 punticos, botón WhatsApp abajo y enlace Ver tienda discreto.
+            Sin flechas ni contador.
+           ============================================================ */}
+        <div className="md:hidden">
+          <div className="relative aspect-[3/4] w-full overflow-hidden bg-banner-bg">
+            {BANNER_SLIDES.map((slide, idx) => {
+              const isActive = idx === activeIdx;
+              const isOutgoing = idx === prevIdx;
+              const isIncoming = isActive && prevIdx !== null;
 
-          return (
+              return (
+                <div
+                  key={`mob-${slide.id}`}
+                  aria-hidden={!isActive}
+                  className={`hero-slide-layer overflow-hidden ${
+                    isActive
+                      ? isIncoming
+                        ? "z-[2] animate-hero-fade-in"
+                        : "z-[2] opacity-100"
+                      : isOutgoing
+                        ? "z-[1] opacity-100"
+                        : "pointer-events-none z-0 opacity-0"
+                  }`}
+                >
+                  <Image
+                    src={slide.mobileSrc}
+                    alt={slide.alt}
+                    fill
+                    unoptimized
+                    priority={idx === 0}
+                    loading="eager"
+                    draggable={false}
+                    sizes="100vw"
+                    className="pointer-events-none select-none object-cover object-center"
+                  />
+                </div>
+              );
+            })}
+
+            {/* TÍTULO COMPACTO ENMARCADO EN LA ZONA SUPERIOR DE LA FOTO */}
+            <div className="pointer-events-none absolute top-0 right-[16%] left-[20%] z-10 flex h-[47%] flex-col items-center justify-center text-center">
+              <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-banner-ink-muted">
+                Tallas reales · Atención cercana
+              </p>
+
+              <h1 className="mt-2 font-display font-extrabold uppercase leading-[0.94] tracking-[-0.02em] text-banner-ink">
+                <span className="block text-[1.6rem] sm:text-[1.85rem]">
+                  {activeSlide.solidTitle}
+                </span>
+                <span className="banner-outline-text block text-[1.6rem] sm:text-[1.85rem]">
+                  {activeSlide.outlineTitle}
+                </span>
+              </h1>
+
+              <p className="mt-2 max-w-[22ch] text-[12px] font-medium leading-snug text-banner-ink-muted">
+                {activeSlide.subtitle}
+              </p>
+            </div>
+          </div>
+
+          {/* FRANJA INFERIOR LIMPIA: 3 PUNTICOS + BOTÓN WHATSAPP ABAJO + VER TIENDA DISCRETO */}
+          <div
+            onPointerDown={(e) => e.stopPropagation()}
+            onTouchStart={(e) => e.stopPropagation()}
+            className="relative z-10 flex w-full flex-col items-center bg-banner-surface px-5 pt-3.5 pb-5 text-center"
+          >
             <div
-              key={slide.id}
-              aria-hidden={!isActive}
-              className={`hero-slide-layer overflow-hidden ${
-                isActive
-                  ? isIncoming
-                    ? "z-[2] animate-hero-fade-in"
-                    : "z-[2] opacity-100"
-                  : isOutgoing
-                    ? "z-[1] opacity-100"
-                    : "pointer-events-none z-0 opacity-0"
-              }`}
+              className="mb-3.5 flex items-center justify-center gap-2"
+              role="tablist"
+              aria-label="Seleccionar diapositiva del banner"
             >
+              {BANNER_SLIDES.map((slide, idx) => {
+                const active = idx === activeIdx;
+                return (
+                  <button
+                    key={`dot-mob-${slide.id}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    aria-label={`Ver banner ${slide.num}: ${slide.solidTitle} ${slide.outlineTitle}`}
+                    onClick={() => goTo(idx)}
+                    className={`h-1.5 rounded-full transition-[width,background-color] duration-300 cursor-pointer ${
+                      active
+                        ? "w-6 bg-banner-ink"
+                        : "w-1.5 bg-banner-ink/25 hover:bg-banner-ink/50"
+                    }`}
+                  />
+                );
+              })}
+            </div>
+
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2.5 border border-banner-ink bg-transparent px-6 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-banner-ink transition-[background-color,color,transform] duration-200 hover:bg-banner-ink hover:text-banner-surface active:scale-[0.97]"
+            >
+              <span>Pedir por WhatsApp</span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <Link
+              href="/tienda"
+              className="mt-2.5 inline-flex min-h-[32px] items-center gap-1 border-b border-banner-ink/30 px-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-banner-ink-muted transition-colors hover:border-banner-accent hover:text-banner-accent"
+            >
+              <span>Ver tienda</span>
+              <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+        </div>
+
+        {/* ============================================================
+            VERSIÓN ESCRITORIO 21:9 EXACTA (>= 768px)
+           ============================================================ */}
+        <div className="hidden md:absolute md:inset-0 md:block md:overflow-hidden md:bg-banner-bg">
+          {BANNER_SLIDES.map((slide, idx) => {
+            const isActive = idx === activeIdx;
+            const isOutgoing = idx === prevIdx;
+            const isIncoming = isActive && prevIdx !== null;
+
+            return (
               <div
-                className={`relative h-full w-full ${
+                key={`desk-${slide.id}`}
+                aria-hidden={!isActive}
+                className={`hero-slide-layer overflow-hidden ${
                   isActive
-                    ? "animate-hero-zoom"
+                    ? isIncoming
+                      ? "z-[2] animate-hero-fade-in"
+                      : "z-[2] opacity-100"
                     : isOutgoing
-                      ? "scale-[1.055]"
-                      : "scale-100"
+                      ? "z-[1] opacity-100"
+                      : "pointer-events-none z-0 opacity-0"
                 }`}
-                style={
-                  isActive
-                    ? ({
-                        "--slide-zoom-duration": `${SLIDE_DURATION_MS + CROSSFADE_MS}ms`,
-                        animationPlayState:
-                          isPaused || isDragging ? "paused" : "running",
-                      } as React.CSSProperties)
-                    : undefined
-                }
               >
                 <Image
-                  src={slide.src}
-                  alt={`${slide.garment.title} — ${slide.garment.colorLabel}`}
+                  src={slide.desktopSrc}
+                  alt={slide.alt}
                   fill
+                  unoptimized
                   priority={idx === 0}
                   loading="eager"
                   draggable={false}
-                  sizes="(min-width: 1440px) 720px, (min-width: 768px) 50vw, 100vw"
-                  className={`pointer-events-none select-none object-cover ${slide.pos} brightness-100`}
+                  sizes="100vw"
+                  className="pointer-events-none select-none object-cover object-center"
                 />
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
 
-        {/* Degradado inferior sutil solo para legibilidad de ficha de prenda */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-44 bg-gradient-to-t from-bg-dark/82 via-bg-dark/40 to-transparent md:h-52"
-        />
-
-        {/* Descripción y CTA de la prenda activa sobre la fotografía */}
         <div
           onPointerDown={(e) => e.stopPropagation()}
           onTouchStart={(e) => e.stopPropagation()}
-          className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-3 px-4 pb-4 pt-6 text-text-on-dark md:px-7 md:pb-6"
+          className="hidden md:absolute md:inset-y-0 md:left-0 md:z-10 md:flex md:w-[52%] md:flex-col md:items-start md:justify-center md:bg-transparent md:px-12 md:py-10 md:text-left lg:px-16"
         >
-          <div className="min-w-0 max-w-[66%] sm:max-w-[62%]">
-            <p className="text-[9.5px] font-medium uppercase tracking-[0.18em] text-accent-light">
-              {activeSlide.garment.category} · {activeSlide.garment.priceFormatted}
-            </p>
-            <h2 className="mt-0.5 truncate font-serif text-[1.15rem] font-normal uppercase leading-tight text-text-on-dark sm:text-[1.35rem]">
-              {activeSlide.garment.title}
-            </h2>
-            <p className="mt-1 line-clamp-2 text-[11.5px] leading-snug text-text-on-dark/85 sm:text-[12.5px]">
-              {activeSlide.garment.blurb}
-            </p>
-          </div>
-
-          <Link
-            href={`/coleccion/${activeSlide.garment.slug}`}
-            className="inline-flex h-[38px] shrink-0 items-center gap-1.5 rounded-[2px] bg-bg-surface px-3.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-text-primary transition-[background-color,color,transform] duration-150 hover:bg-accent-warm hover:text-text-on-dark active:scale-[0.97] sm:h-[42px] sm:px-4 sm:text-[10.5px]"
-          >
-            <span>Ver prenda</span>
-            <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </div>
-
-      {/* COLUMNA DE PAPEL EDITORIAL MINIMALISTA */}
-      <div className="order-2 shrink-0 border-t border-bg-dark/8 bg-bg-primary px-5 py-5 md:order-1 md:col-span-6 md:flex md:flex-col md:justify-between md:border-r md:border-t-0 md:px-10 md:py-12 lg:px-16">
-        <div className="md:my-auto">
-          <p className="inline-flex items-center gap-2 text-[9.5px] font-medium uppercase tracking-[0.18em] text-text-muted md:text-[10.5px] md:tracking-[0.22em]">
-            <span
-              className="size-1.5 rounded-full bg-accent"
-              aria-hidden="true"
-            />
-            Colombia · Envíos nacionales
+          <p className="flex flex-wrap items-center justify-start gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-banner-ink-muted">
+            <span>Tallas reales</span>
+            <span aria-hidden="true" className="opacity-45">
+              |
+            </span>
+            <span>Atención cercana</span>
+            <span aria-hidden="true" className="opacity-45">
+              |
+            </span>
+            <span>Pide por WhatsApp</span>
           </p>
 
-          <div className="mt-1.5 flex items-end justify-between gap-4 md:mt-0 md:block">
-            <h1 className="font-serif text-[1.6rem] font-normal uppercase leading-[1.02] tracking-[-0.01em] text-text-primary sm:text-[1.95rem] md:mt-4 md:text-[clamp(2.5rem,4.2vw,3.85rem)]">
-              <span className="block">Viste tu</span>
-              <span className="block text-accent">momento.</span>
-            </h1>
+          <h1 className="mt-3 font-display font-extrabold uppercase leading-[0.9] tracking-[-0.02em] text-banner-ink">
+            <span className="block text-[clamp(2.4rem,5.4vw,4.5rem)]">
+              {activeSlide.solidTitle}
+            </span>
+            <span className="banner-outline-text block text-[clamp(2.4rem,5.4vw,4.5rem)]">
+              {activeSlide.outlineTitle}
+            </span>
+          </h1>
 
-            {/* CTA compacto móvil */}
+          <p className="mt-3.5 max-w-[32ch] text-[17px] font-medium leading-snug text-banner-ink-muted">
+            {activeSlide.subtitle}
+          </p>
+
+          <div className="mt-6 flex flex-row items-center gap-4">
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2.5 border border-banner-ink bg-transparent px-6 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-banner-ink transition-[background-color,color,transform] duration-200 hover:bg-banner-ink hover:text-banner-surface active:scale-[0.97]"
+            >
+              <span>Pedir por WhatsApp</span>
+              <span aria-hidden="true">→</span>
+            </a>
+
             <Link
               href="/tienda"
-              className="inline-flex h-[44px] shrink-0 items-center gap-2 rounded-[2px] bg-bg-dark px-5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-text-on-dark transition-[background-color,transform] duration-150 hover:bg-accent active:scale-[0.97] md:hidden"
+              className="inline-flex min-h-[44px] items-center gap-1.5 border-b border-banner-ink/35 px-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-banner-ink transition-colors hover:border-banner-accent hover:text-banner-accent"
             >
-              <span>Explorar</span>
-              <span aria-hidden="true">→</span>
+              <span>Ver tienda</span>
+              <span aria-hidden="true">↗</span>
             </Link>
           </div>
 
-          {/* CTA desktop con text-roll */}
-          <div className="mt-8 hidden md:block">
-            <Link
-              href="/tienda"
-              className="btn-roll bg-bg-dark text-text-on-dark hover:bg-accent"
+          {/* CONTROLES DE ESCRITORIO */}
+          <div className="mt-6 flex items-center justify-start gap-3">
+            <button
+              type="button"
+              onClick={() => stepBy(-1)}
+              aria-label="Banner anterior"
+              className="inline-flex size-10 items-center justify-center rounded-full border border-banner-ink/25 bg-banner-surface/80 text-sm text-banner-ink transition-[background-color,color,transform] duration-150 hover:bg-banner-ink hover:text-banner-surface active:scale-[0.95] cursor-pointer"
             >
-              <span className="btn-roll__mask">
-                <span className="btn-roll__line">Ver colección</span>
-                <span
-                  aria-hidden="true"
-                  className="btn-roll__line btn-roll__line--ghost"
-                >
-                  Ver colección
-                </span>
-              </span>
-              <span aria-hidden="true" className="btn-roll__arrow">
-                →
-              </span>
-            </Link>
+              <span aria-hidden="true">←</span>
+            </button>
+
+            <div
+              className="flex items-center gap-1.5"
+              role="tablist"
+              aria-label="Seleccionar diapositiva del banner"
+            >
+              {BANNER_SLIDES.map((slide, idx) => {
+                const active = idx === activeIdx;
+                return (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    aria-label={`Ver banner ${slide.num}: ${slide.solidTitle} ${slide.outlineTitle}`}
+                    onClick={() => goTo(idx)}
+                    className={`h-2 rounded-full transition-[width,background-color] duration-300 cursor-pointer ${
+                      active
+                        ? "w-7 bg-banner-ink"
+                        : "w-2 bg-banner-ink/25 hover:bg-banner-ink/50"
+                    }`}
+                  />
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => stepBy(1)}
+              aria-label="Siguiente banner"
+              className="inline-flex size-10 items-center justify-center rounded-full border border-banner-ink/25 bg-banner-surface/80 text-sm text-banner-ink transition-[background-color,color,transform] duration-150 hover:bg-banner-ink hover:text-banner-surface active:scale-[0.95] cursor-pointer"
+            >
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <span className="ml-1 text-[11px] font-semibold tracking-[0.12em] text-banner-ink-muted tabular-nums">
+              {activeSlide.num} / 0{total}
+            </span>
           </div>
         </div>
-
-        <p className="hidden text-[10.5px] font-medium uppercase tracking-[0.18em] text-text-muted md:block">
-          Tallas XS – L · Compra asistida
-        </p>
-      </div>
       </div>
     </section>
   );

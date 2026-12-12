@@ -1,11 +1,10 @@
-# Daily Boutique
+# Dailyn Boutique
 
-> Boutique femenina contemporánea especializada en tops, corsés estructurados, blusas en satén, conjuntos y vestidos listos para envío nacional en Colombia.
+> Boutique femenina contemporánea especializada en tops, corsés estructurados, blusas en satén, conjuntos y vestidos listos para envío nacional en Colombia, con asesoría directa por WhatsApp.
 
 ## Páginas principales
-- [Inicio](/) — Escaparate orbital interactivo de 14 piezas, compra por categoría, más vendidos y portal editorial.
-- [Tienda](/tienda) — Catálogo completo con filtros por categoría y ordenamiento por precio.
-- [Colección](/coleccion) — Buscador, filtros y selección por talla (`XS`, `S`, `M`, `L`).
+- [Inicio](/) — Portada editorial: hero de campaña, selección destacada, exploración por silueta, historia de marca y asesoría de talla por WhatsApp.
+- [Tienda](/tienda) — Catálogo unificado de 14 piezas con filtros por categoría, búsqueda y ordenamiento por precio.
 - [Bolsa](/bolsa) — Resumen de pedido y cierre directo por WhatsApp.
 - [Envíos](/envios) — Cobertura nacional, tiempos y despacho en Colombia.
 - [Preguntas](/preguntas) — Guía de tallas, cuidados y medios de pago.
@@ -18,7 +17,7 @@
 - Vestido Corsé Pedrería ($215.000 COP)
 - Conjunto Sastre Carmín ($245.000 COP)
 - Top Peplum Botánico ($138.000 COP)
-- Blusa Satén Mostaza ($155.000 COP)
+- Blusa Aurora ($155.000 COP)
 - Blusa Satén Mostaza Studio ($155.000 COP)
 - Blusa Satén Oliva ($155.000 COP)
 - Crop Top Anudado Leopardo ($129.000 COP)
