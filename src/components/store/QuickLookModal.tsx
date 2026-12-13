@@ -122,7 +122,7 @@ function QuickLookDialog({
                   Nuevo ingreso
                 </span>
               )}
-              <span className="rounded-[2px] bg-bg-surface/90 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-text-primary backdrop-blur-xs">
+              <span className="rounded-[2px] bg-bg-surface/90 px-2.5 py-1 text-[9.5px] font-semibold uppercase tracking-[0.14em] text-text-primary backdrop-blur-xs">
                 {zoomActive ? "Zoom activo" : "Toca o pasa para lupa"}
               </span>
             </div>
@@ -202,11 +202,11 @@ function QuickLookDialog({
               </button>
             </div>
 
-            <h2 className="mt-2 font-serif text-[22px] font-normal uppercase leading-[1.08] text-text-primary sm:text-[28px]">
+            <h2 className="display-m mt-2 text-text-primary">
               {garment.title}
             </h2>
             <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
-              <span className="text-[19px] font-semibold text-text-primary tabular-nums">
+              <span className="type-price-lg text-text-primary">
                 {garment.priceFormatted} COP
               </span>
               <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-text-muted">
@@ -214,7 +214,7 @@ function QuickLookDialog({
               </span>
             </div>
 
-            <p className="mt-3.5 text-[13.5px] leading-relaxed text-text-secondary">
+            <p className="type-body mt-3.5 text-text-secondary">
               {garment.blurb}
             </p>
 
@@ -239,12 +239,12 @@ function QuickLookDialog({
 
             {/* Selector interactivo de talla con guía en vivo */}
             <div className="mt-4">
-              <div className="flex flex-wrap items-center justify-between gap-1 text-[11px]">
-                <span className="font-semibold uppercase tracking-[0.14em] text-text-primary">
-                  Selecciona tu talla:{" "}
+              <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] md:text-[11px]">
+                <span className="font-semibold uppercase tracking-[0.12em] text-text-primary md:tracking-[0.14em]">
+                  Talla:{" "}
                   <b className="font-semibold text-accent">{selectedSize}</b>
                 </span>
-                <span className="text-[10.5px] text-text-muted tabular-nums">
+                <span className="text-[10px] text-text-muted tabular-nums md:text-[10.5px]">
                   {SIZE_GUIDE[selectedSize]}
                 </span>
               </div>
@@ -290,7 +290,7 @@ function QuickLookDialog({
                 onClick={handleQuickBuy}
                 className="btn-accent w-full"
               >
-                <span>Comprar ahora →</span>
+                <span>Pedir por WhatsApp →</span>
               </button>
             </div>
             <Link

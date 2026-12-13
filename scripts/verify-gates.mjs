@@ -58,15 +58,16 @@ for (const file of sourceFiles) {
   }
 }
 
-// Verificar que globals.css declare los tokens oficiales de Dailyn Boutique (Sol Caribeño & Oliva Satín)
+// Verificar que globals.css declare los tokens oficiales de Dailyn Boutique (Salvia Satín & Arena Seda)
 const globalsCss = readFileSync(path.join(SRC_DIR, "app", "globals.css"), "utf8");
 const requiredTokens = [
-  "--bg-primary: #F9F4EC",
-  "--bg-hero: #F2DEC9",
+  "--bg-primary: #FDFBF8",
+  "--bg-hero: #F2E2D4",
   "--bg-surface: #FFFFFF",
-  "--bg-dark: #23281E",
-  "--accent: #4B583E",
-  "--accent-warm: #9A5D36",
+  "--bg-sage-soft: #F5EDE4",
+  "--bg-dark: #4E5449",
+  "--accent: #6B725F",
+  "--accent-warm: #565C4C",
 ];
 for (const tok of requiredTokens) {
   if (!globalsCss.includes(tok)) {
@@ -93,7 +94,7 @@ for (const file of scriptFiles) {
 
 if (!errors.length) {
   checks.push(
-    `Gate 1 & 2: Tokens de paleta Sol Caribeño & Oliva Satín (#F9F4EC / #F2DEC9 / #FFFFFF / #23281E / #4B583E / #9A5D36), cero "selfie" y aislamiento de marca verificados en ${sourceFiles.length} archivos del sitio y ${scriptFiles.length} scripts`
+    `Gate 1 & 2: Tokens de paleta Salvia Satín & Arena Seda (#FDFBF8 / #F5EDE4 / #F2E2D4 / #FFFFFF / #4E5449 / #6B725F), cero "selfie" y aislamiento de marca verificados en ${sourceFiles.length} archivos del sitio y ${scriptFiles.length} scripts`
   );
 }
 

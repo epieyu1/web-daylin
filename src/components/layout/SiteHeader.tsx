@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
+import { ScrollProgressRail } from "@/components/motion/ScrollProgressRail";
 import { useBag } from "@/components/store/BagContext";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { dailyBoutique, MAIN_NAV } from "@/content/site";
@@ -128,6 +129,7 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
+        <ScrollProgressRail />
       </header>
 
       <div
@@ -147,6 +149,7 @@ export function SiteHeader() {
           role="dialog"
           aria-modal="true"
           aria-label="Menú principal"
+          data-lenis-prevent
           className={`absolute right-0 top-0 flex h-full w-[85%] max-w-[340px] flex-col justify-between bg-bg-surface px-6 py-7 text-text-primary transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             mobileOpen ? "translate-x-0" : "translate-x-full"
           }`}
@@ -182,7 +185,7 @@ export function SiteHeader() {
                   onClick={() => setMobileOpen(false)}
                   className="group flex min-h-[44px] items-baseline justify-between py-2.5 text-text-primary transition-colors hover:text-accent"
                 >
-                  <span className="font-serif text-[21px] font-normal leading-none">
+                  <span className="font-display text-[18px] font-semibold tracking-[-0.015em] leading-none">
                     {item.label}
                   </span>
                   <span className="text-[11px] font-medium tracking-[0.1em] text-text-muted tabular-nums group-hover:text-accent">
@@ -195,7 +198,7 @@ export function SiteHeader() {
                 onClick={() => setMobileOpen(false)}
                 className="group flex min-h-[44px] items-baseline justify-between py-2.5 text-text-primary transition-colors hover:text-accent"
               >
-                <span className="font-serif text-[21px] font-normal leading-none">
+                <span className="font-display text-[18px] font-semibold tracking-[-0.015em] leading-none">
                   Mi bolsa ({totalCount})
                 </span>
                 <span className="text-[11px] font-medium tracking-[0.1em] text-text-muted tabular-nums group-hover:text-accent">

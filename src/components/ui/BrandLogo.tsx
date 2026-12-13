@@ -12,8 +12,8 @@ export function BrandLogo({ variant = "light-bg", size = "md" }: Props) {
   const lineColor = isDark ? "bg-text-on-dark/35" : "bg-bg-dark/25";
   const titleSize =
     size === "sm"
-      ? "text-[21px] tracking-[0.14em]"
-      : "text-[24px] sm:text-[27px] tracking-[0.16em]";
+      ? "text-[17px] tracking-[0.13em]"
+      : "text-[19px] tracking-[0.14em] sm:text-[23px] md:text-[26px] md:tracking-[0.16em]";
 
   return (
     <span className="inline-flex flex-col items-center select-none leading-none">
@@ -23,7 +23,7 @@ export function BrandLogo({ variant = "light-bg", size = "md" }: Props) {
       <span className="mt-1 flex w-full items-center gap-1.5">
         <span className={`h-px flex-1 ${lineColor}`} aria-hidden="true" />
         <span
-          className={`text-[7.5px] font-medium uppercase tracking-[0.28em] ${subColor}`}
+          className={`text-[6.5px] font-medium uppercase tracking-[0.24em] sm:text-[7.5px] sm:tracking-[0.28em] ${subColor}`}
         >
           Boutique
         </span>

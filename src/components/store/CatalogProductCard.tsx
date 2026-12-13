@@ -14,6 +14,8 @@ type Props = {
   onQuickLook?: (garment: RailGarment) => void;
 };
 
+type ActionMode = "order" | "bag" | null;
+
 export function CatalogProductCard({
   garment,
   priority = false,
@@ -27,7 +29,7 @@ export function CatalogProductCard({
     "M";
 
   const [detailZoom, setDetailZoom] = useState(false);
-  const [pickerOpen, setPickerOpen] = useState(false);
+  const [actionMode, setActionMode] = useState<ActionMode>(null);
   const [addedSize, setAddedSize] = useState<string | null>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
 
@@ -35,47 +37,38 @@ export function CatalogProductCard({
     if (e.pointerType !== "mouse") return;
     const rect = e.currentTarget.getBoundingClientRect();
     const ratioX = (e.clientX - rect.left) / Math.max(1, rect.width);
+    const ratioY = (e.clientY - rect.top) / Math.max(1, rect.height);
+    e.currentTarget.style.setProperty("--pointer-x", `${(ratioX * 100).toFixed(1)}%`);
+    e.currentTarget.style.setProperty("--pointer-y", `${(ratioY * 100).toFixed(1)}%`);
     setDetailZoom(ratioX > 0.54);
   };
 
   const handlePointerLeave = () => {
-    if (!pickerOpen) setDetailZoom(false);
+    if (!actionMode) setDetailZoom(false);
   };
 
   const handlePickSize = (size: string) => {
+    if (actionMode === "order") {
+      setActionMode(null);
+      onOrder(garment, size);
+      return;
+    }
     flyToBag(mediaRef.current, garment.images.front);
     onAddToBag(garment, size);
     setAddedSize(size);
-    setPickerOpen(false);
-    window.setTimeout(() => setAddedSize(null), 1300);
+    setActionMode(null);
+    window.setTimeout(() => setAddedSize(null), 1400);
   };
 
   return (
     <article className="product-card-cq card-enter group flex flex-col">
-      {/* Fotografía frameless 3:4 con inspección dual en vivo y selector + Talla táctil */}
+      {/* Fotografía limpia 3:4 sin botones que tapen la prenda */}
       <div
         ref={mediaRef}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
         className="relative aspect-[3/4] w-full select-none overflow-hidden bg-bg-elevated"
       >
-        {/* Indicador superior de 2 vistas (1.5px hairlines) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 grid grid-cols-2 gap-1 px-2.5 pt-2.5"
-        >
-          <span
-            className={`h-[1.5px] transition-colors duration-300 ${
-              !detailZoom ? "bg-bg-dark/80" : "bg-bg-dark/20"
-            }`}
-          />
-          <span
-            className={`h-[1.5px] transition-colors duration-300 ${
-              detailZoom ? "bg-bg-dark/80" : "bg-bg-dark/20"
-            }`}
-          />
-        </div>
-
         <Link
           href={`/coleccion/${garment.slug}`}
           className="relative block h-full w-full"
@@ -89,90 +82,84 @@ export function CatalogProductCard({
             className="object-cover object-[50%_16%] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
             style={{
               transformOrigin: detailZoom ? "50% 38%" : "50% 18%",
-              transform: detailZoom ? "scale(1.28)" : "scale(1)",
+              transform: detailZoom ? "scale(1.2)" : "scale(1)",
             }}
+          />
+          <span
+            aria-hidden="true"
+            className="editorial-sheen pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           />
         </Link>
 
-        {/* Etiqueta discreta Nuevo (desktop) + Toggle táctil de detalle (móvil/touch) */}
+        {/* Etiqueta discreta Nuevo */}
         {garment.isNew && (
-          <span className="pointer-events-none absolute left-2.5 top-4 z-10 hidden rounded-[2px] bg-bg-surface/92 px-2 py-0.5 text-[8.5px] font-semibold uppercase tracking-[0.16em] text-text-primary md:inline-block">
+          <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-[2px] bg-bg-surface/92 px-2 py-0.5 text-[8.5px] font-semibold uppercase tracking-[0.14em] text-text-primary md:left-2.5 md:top-2.5">
             Nuevo
           </span>
         )}
 
-        <button
-          type="button"
-          onClick={() => setDetailZoom((z) => !z)}
-          aria-pressed={detailZoom}
-          aria-label={
-            detailZoom
-              ? `Ver vista completa de ${garment.title}`
-              : `Acercar detalle de ${garment.title}`
-          }
-          className="absolute left-2 top-4 z-10 inline-flex items-center gap-1 rounded-full border border-bg-dark/12 bg-bg-surface/92 px-2.5 py-1 text-[9.5px] font-semibold uppercase tracking-[0.1em] text-text-primary backdrop-blur-xs transition-[background-color,color,transform] duration-150 hover:bg-bg-dark hover:text-text-on-dark active:scale-[0.96] md:hidden cursor-pointer"
-        >
-          <span>{detailZoom ? "1/2" : "Detalle"}</span>
-        </button>
-
-        {/* Selector morfológico + Talla (funciona igual con tap móvil o clic desktop) */}
-        {!pickerOpen ? (
-          <button
-            type="button"
-            onClick={() => setPickerOpen(true)}
-            aria-label={`Elegir talla para añadir ${garment.title} a la bolsa`}
-            className={`absolute bottom-2.5 right-2.5 z-10 inline-flex h-9 items-center gap-1 rounded-full border border-bg-dark/14 px-3 text-[10.5px] font-semibold uppercase tracking-[0.12em] backdrop-blur-md transition-[transform,background-color,color] duration-150 active:scale-[0.96] cursor-pointer ${
-              addedSize
-                ? "bg-accent-warm text-text-on-dark border-accent-warm"
-                : "bg-bg-surface/95 text-text-primary hover:bg-bg-dark hover:text-text-on-dark"
-            }`}
-          >
-            <span>{addedSize ? `✓ ${addedSize}` : "+ Talla"}</span>
-          </button>
-        ) : (
+        {/* Selector de talla al pulsar Pedir o Bolsa */}
+        {actionMode && (
           <div
             role="group"
-            aria-label={`Seleccionar talla de ${garment.title}`}
-            className="absolute inset-x-2 bottom-2 z-10 flex items-center justify-between gap-1 rounded-[3px] border border-bg-dark/14 bg-bg-surface/96 px-1.5 py-1.5 backdrop-blur-md"
+            aria-label={
+              actionMode === "order"
+                ? `Elegir talla para pedir ${garment.title} por WhatsApp`
+                : `Elegir talla para añadir ${garment.title} a la bolsa`
+            }
+            className="size-drawer-enter absolute inset-x-1.5 bottom-1.5 z-10 rounded-[2px] border border-bg-dark/15 bg-bg-surface/96 p-1.5 backdrop-blur-md md:inset-x-2 md:bottom-2 md:p-2"
           >
-            {garment.variants.map((v) => (
+            <div className="mb-1.5 flex items-center justify-between gap-1 px-0.5">
+              <span className="text-[9px] font-semibold uppercase tracking-[0.1em] text-text-muted md:text-[9.5px]">
+                {actionMode === "order"
+                  ? "Pedir por WhatsApp:"
+                  : "Añadir a bolsa:"}
+              </span>
               <button
-                key={v.id}
                 type="button"
-                disabled={!v.available}
-                onClick={() => handlePickSize(v.size)}
-                aria-label={`Añadir talla ${v.size} de ${garment.title} a la bolsa`}
-                className={`min-h-[34px] flex-1 rounded-[2px] text-[11px] font-semibold transition-[background-color,color,transform] duration-150 active:scale-[0.96] cursor-pointer ${
-                  addedSize === v.size
-                    ? "bg-accent-warm text-text-on-dark"
-                    : "text-text-primary hover:bg-bg-dark hover:text-text-on-dark"
-                } ${!v.available ? "opacity-35 line-through cursor-not-allowed" : ""}`}
+                onClick={() => setActionMode(null)}
+                aria-label="Cerrar selector de talla"
+                className="flex size-5 items-center justify-center text-[10px] text-text-muted hover:text-text-primary cursor-pointer"
               >
-                {v.size}
+                ✕
               </button>
-            ))}
-            <button
-              type="button"
-              onClick={() => setPickerOpen(false)}
-              aria-label="Cerrar selector de talla"
-              className="flex size-8 shrink-0 items-center justify-center rounded-[2px] text-[11px] text-text-muted transition-colors hover:text-text-primary cursor-pointer"
-            >
-              ✕
-            </button>
+            </div>
+            <div className="grid grid-cols-4 gap-1">
+              {garment.variants.map((v) => (
+                <button
+                  key={v.id}
+                  type="button"
+                  disabled={!v.available}
+                  onClick={() => handlePickSize(v.size)}
+                  aria-label={
+                    actionMode === "order"
+                      ? `Pedir talla ${v.size} de ${garment.title}`
+                      : `Añadir talla ${v.size} de ${garment.title} a la bolsa`
+                  }
+                  className={`min-h-[32px] rounded-[2px] text-[10.5px] font-semibold transition-[background-color,color,transform] duration-150 active:scale-[0.96] cursor-pointer ${
+                    actionMode === "order"
+                      ? "bg-bg-primary text-text-primary hover:bg-bg-dark hover:text-text-on-dark"
+                      : "bg-bg-primary text-text-primary hover:bg-accent hover:text-text-on-dark"
+                  } ${!v.available ? "opacity-35 line-through cursor-not-allowed" : ""}`}
+                >
+                  {v.size}
+                </button>
+              ))}
+            </div>
           </div>
         )}
       </div>
 
-      {/* Fila meta minimalista bajo la fotografía */}
+      {/* Información de prenda */}
       <div className="mt-2.5 flex items-start justify-between gap-2">
         <div className="min-w-0">
           <Link
             href={`/coleccion/${garment.slug}`}
-            className="block truncate text-[12px] font-medium tracking-[0.03em] text-text-primary transition-colors hover:text-accent sm:text-[12.5px]"
+            className="type-body-sm block truncate text-text-primary transition-colors hover:text-accent"
           >
             {garment.title}
           </Link>
-          <p className="mt-0.5 text-[12.5px] text-text-muted tabular-nums">
+          <p className="type-price mt-0.5 text-text-muted">
             {garment.priceFormatted}
           </p>
         </div>
@@ -184,11 +171,11 @@ export function CatalogProductCard({
           }
           aria-label={`Vista rápida de ${garment.title}`}
           title="Vista rápida"
-          className="flex size-8 shrink-0 items-center justify-center rounded-full border border-bg-dark/12 text-text-secondary transition-[transform,background-color,color] duration-150 hover:bg-bg-dark hover:text-text-on-dark active:scale-[0.95] cursor-pointer"
+          className="flex size-7 shrink-0 items-center justify-center rounded-full border border-bg-dark/12 text-text-secondary transition-[transform,background-color,color] duration-150 hover:bg-bg-dark hover:text-text-on-dark active:scale-[0.95] md:size-8 cursor-pointer"
         >
           <svg
-            width="14"
-            height="14"
+            width="13"
+            height="13"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -200,6 +187,37 @@ export function CatalogProductCard({
             <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
             <circle cx="12" cy="12" r="3" />
           </svg>
+        </button>
+      </div>
+
+      {/* Acciones principales alineadas al propósito de venta: Pedir (WhatsApp) y Bolsa */}
+      <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+        <button
+          type="button"
+          onClick={() =>
+            setActionMode((curr) => (curr === "order" ? null : "order"))
+          }
+          aria-expanded={actionMode === "order"}
+          aria-label={`Pedir ${garment.title} por WhatsApp`}
+          className="inline-flex min-h-[34px] items-center justify-center rounded-[2px] bg-bg-dark px-2 text-[9.5px] font-semibold uppercase tracking-[0.1em] text-text-on-dark transition-[background-color,transform] duration-150 hover:bg-accent active:scale-[0.97] md:min-h-[36px] md:text-[10.5px] cursor-pointer"
+        >
+          Pedir
+        </button>
+
+        <button
+          type="button"
+          onClick={() =>
+            setActionMode((curr) => (curr === "bag" ? null : "bag"))
+          }
+          aria-expanded={actionMode === "bag"}
+          aria-label={`Añadir ${garment.title} a la bolsa`}
+          className={`inline-flex min-h-[34px] items-center justify-center rounded-[2px] border px-2 text-[9.5px] font-semibold uppercase tracking-[0.1em] transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.97] md:min-h-[36px] md:text-[10.5px] cursor-pointer ${
+            addedSize
+              ? "border-accent-warm bg-accent-warm text-text-on-dark"
+              : "border-bg-dark/20 bg-bg-surface text-text-primary hover:border-bg-dark hover:bg-bg-dark hover:text-text-on-dark"
+          }`}
+        >
+          {addedSize ? `✓ ${addedSize}` : "Bolsa"}
         </button>
       </div>
     </article>

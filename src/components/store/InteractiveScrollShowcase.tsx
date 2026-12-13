@@ -11,6 +11,8 @@ import {
 import { dailyBoutique } from "@/content/site";
 import { useBag } from "./BagContext";
 import { CatalogProductCard } from "./CatalogProductCard";
+import { EditorialCurtain } from "@/components/motion/EditorialCurtain";
+import { MagneticButton } from "@/components/motion/MagneticButton";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 
 const CURATED_IDS = ["d08", "d12", "d10", "d11"] as const;
@@ -91,7 +93,7 @@ export function InteractiveScrollShowcase({
 
   return (
     <div>
-      {/* 1. SELECCIÓN CURADA (SUPERFICIE CLARA) */}
+      {/* 1. SELECCIÓN DESTACADA (SUPERFICIE CLARA) */}
       <section
         id="seleccion"
         aria-label="Selección destacada de Dailyn Boutique"
@@ -111,7 +113,7 @@ export function InteractiveScrollShowcase({
 
             <Link
               href="/tienda"
-              className="inline-flex shrink-0 items-center gap-2 border-b border-bg-dark/25 pb-1 text-[13px] font-medium text-text-primary transition-colors hover:border-accent hover:text-accent"
+              className="type-body-sm inline-flex shrink-0 items-center gap-2 border-b border-bg-dark/25 pb-1 text-text-primary transition-colors hover:border-accent hover:text-accent"
             >
               <span>Ver las {TOTAL_PIECES} piezas</span>
               <span aria-hidden="true">→</span>
@@ -132,34 +134,37 @@ export function InteractiveScrollShowcase({
         </div>
       </section>
 
-      {/* 2. EXPLORA POR SILUETA (SUPERFICIE OSCURA — ENTRADA ÚNICA POR CATEGORÍA) */}
+      {/* 2. EXPLORA POR SILUETA (SUPERFICIE SALVIA NIEBLA SUAVE — SIN SATURACIÓN OSCURA) */}
       <section
         id="siluetas"
         aria-label="Explora por silueta en Dailyn Boutique"
-        className="scroll-mt-20 bg-bg-dark py-14 text-text-on-dark md:py-24"
+        className="scroll-mt-20 border-y border-bg-dark/10 bg-bg-sage-soft py-14 text-text-primary md:py-24"
       >
         <div className="container-editorial">
           <div className="flex flex-col justify-between gap-4 pb-8 md:flex-row md:items-end">
             <div>
-              <p className="eyebrow text-accent-light">Catálogo unificado</p>
+              <p className="eyebrow text-accent-warm">Catálogo unificado</p>
               <SplitReveal
                 as="h2"
-                className="serif-section mt-1.5 text-text-on-dark"
+                className="serif-section mt-1.5 text-text-primary"
               >
                 Explora por silueta
               </SplitReveal>
             </div>
 
-            <p className="hidden max-w-[38ch] text-[13.5px] leading-relaxed text-text-on-dark/72 md:block">
-              Cada línea está curada por caída, estructura y versatilidad para
-              pasar del día a la noche sin esfuerzo.
+            <p className="type-body hidden max-w-[38ch] text-text-secondary md:block">
+              Cada línea está pensada por su caída, estructura y comodidad para
+              lucirte del día a la noche sin complicarte.
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            {categoryTiles.map((tile) => (
+            {categoryTiles.map((tile, idx) => (
               <Link key={tile.title} href={tile.href} className="group block">
-                <div className="relative aspect-[4/5] w-full overflow-hidden bg-bg-elevated">
+                <EditorialCurtain
+                  delay={idx * 0.06}
+                  className="relative aspect-[4/5] w-full bg-bg-surface"
+                >
                   <Image
                     src={tile.image}
                     alt={`${tile.title} — Dailyn Boutique`}
@@ -167,12 +172,12 @@ export function InteractiveScrollShowcase({
                     sizes="(min-width: 1024px) 23vw, 47vw"
                     className={`object-cover ${tile.objectPosition} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]`}
                   />
-                </div>
-                <div className="mt-3 flex items-baseline justify-between gap-2 border-b border-text-on-dark/15 pb-2.5">
-                  <h3 className="font-serif text-[19px] font-normal leading-none text-text-on-dark transition-colors group-hover:text-accent-light sm:text-[22px]">
+                </EditorialCurtain>
+                <div className="mt-3 flex items-baseline justify-between gap-2 border-b border-bg-dark/15 pb-2.5">
+                  <h3 className="font-display text-[15px] font-semibold tracking-[-0.01em] text-text-primary transition-colors group-hover:text-accent-warm md:text-[17px] lg:text-[18px]">
                     {tile.title}
                   </h3>
-                  <span className="text-[11px] font-medium text-text-on-dark/65 tabular-nums">
+                  <span className="text-[11px] font-medium text-text-secondary tabular-nums md:text-[12px]">
                     {tile.count} →
                   </span>
                 </div>
@@ -190,15 +195,18 @@ export function InteractiveScrollShowcase({
       >
         <div className="container-editorial grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-5 lg:col-span-5">
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-[460px] overflow-hidden bg-bg-elevated">
+            <EditorialCurtain
+              parallax
+              className="relative mx-auto aspect-[4/5] w-full max-w-[460px] bg-bg-elevated"
+            >
               <Image
                 src="/images/catalog/d12.avif"
-                alt="Curaduría de prendas en Dailyn Boutique"
+                alt="Selección de prendas en Dailyn Boutique"
                 fill
                 sizes="(min-width: 1024px) 460px, (min-width: 768px) 42vw, 100vw"
                 className="object-cover object-[60%_16%]"
               />
-            </div>
+            </EditorialCurtain>
           </div>
 
           <div className="md:col-span-7 lg:col-span-6 lg:col-start-7">
@@ -207,40 +215,42 @@ export function InteractiveScrollShowcase({
               as="h2"
               className="serif-section mt-2 text-text-primary"
             >
-              Curaduría cercana, pensada para vestir con intención.
+              Prendas elegidas con gusto para vestirte sin complicarte.
             </SplitReveal>
 
-            <p className="mt-4 max-w-[48ch] text-[14.5px] leading-relaxed text-text-secondary">
+            <p className="type-body mt-4 max-w-[48ch] text-text-secondary">
               Dailyn Boutique nació con una idea concreta: reunir en un solo
               lugar esas prendas que realmente favorecen al probárselas. En vez
               de catálogos interminables, elegimos lotes pequeños de tops,
               corsés y blusas en satén por su corte, caída y textura.
             </p>
 
-            <p className="mt-3 hidden max-w-[48ch] text-[14.5px] leading-relaxed text-text-secondary sm:block">
+            <p className="type-body mt-3 hidden max-w-[48ch] text-text-secondary sm:block">
               Cada pedido se acompaña de principio a fin por WhatsApp para
               validar medidas, resolver dudas de talla y despachar a cualquier
               ciudad de Colombia con atención directa.
             </p>
 
             <div className="mt-6 md:mt-8">
-              <Link
-                href="/tienda"
-                className="btn-roll bg-bg-dark text-text-on-dark hover:bg-accent"
-              >
-                <span className="btn-roll__mask">
-                  <span className="btn-roll__line">Conocer la tienda</span>
-                  <span
-                    aria-hidden="true"
-                    className="btn-roll__line btn-roll__line--ghost"
-                  >
-                    Conocer la tienda
+              <MagneticButton>
+                <Link
+                  href="/tienda"
+                  className="btn-roll bg-bg-dark text-text-on-dark hover:bg-accent"
+                >
+                  <span className="btn-roll__mask">
+                    <span className="btn-roll__line">Conocer la tienda</span>
+                    <span
+                      aria-hidden="true"
+                      className="btn-roll__line btn-roll__line--ghost"
+                    >
+                      Conocer la tienda
+                    </span>
                   </span>
-                </span>
-                <span aria-hidden="true" className="btn-roll__arrow">
-                  →
-                </span>
-              </Link>
+                  <span aria-hidden="true" className="btn-roll__arrow">
+                    →
+                  </span>
+                </Link>
+              </MagneticButton>
             </div>
           </div>
         </div>
@@ -261,32 +271,34 @@ export function InteractiveScrollShowcase({
             >
               ¿Dudas con tu talla?
             </SplitReveal>
-            <p className="mt-2 hidden max-w-[44ch] text-[14px] text-text-secondary md:block">
+            <p className="type-body mt-2 hidden max-w-[44ch] text-text-secondary md:block">
               Validamos medidas, caída y disponibilidad contigo en minutos antes
               de despachar tu pedido.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={conciergeWaHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-roll w-full justify-center bg-bg-dark text-text-on-dark hover:bg-accent sm:w-auto"
-            >
-              <span className="btn-roll__mask">
-                <span className="btn-roll__line">Consultar por WhatsApp</span>
-                <span
-                  aria-hidden="true"
-                  className="btn-roll__line btn-roll__line--ghost"
-                >
-                  Consultar por WhatsApp
+            <MagneticButton className="w-full sm:w-auto">
+              <a
+                href={conciergeWaHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-roll w-full justify-center bg-bg-dark text-text-on-dark hover:bg-accent sm:w-auto"
+              >
+                <span className="btn-roll__mask">
+                  <span className="btn-roll__line">Consultar por WhatsApp</span>
+                  <span
+                    aria-hidden="true"
+                    className="btn-roll__line btn-roll__line--ghost"
+                  >
+                    Consultar por WhatsApp
+                  </span>
                 </span>
-              </span>
-              <span aria-hidden="true" className="btn-roll__arrow">
-                →
-              </span>
-            </a>
+                <span aria-hidden="true" className="btn-roll__arrow">
+                  →
+                </span>
+              </a>
+            </MagneticButton>
 
             <Link
               href="/preguntas#tallas"

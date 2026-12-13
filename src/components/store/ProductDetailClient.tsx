@@ -66,14 +66,14 @@ export function ProductDetailClient({ garment }: { garment: RailGarment }) {
         <div className="container-editorial">
           <nav
             aria-label="Ruta de navegación"
-            className="mb-7 flex flex-wrap items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.15em] text-text-muted"
+            className="mb-7 flex flex-wrap items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-text-muted"
           >
             <Link href="/" className="hover:text-text-primary">
               Inicio
             </Link>
             <span>/</span>
-            <Link href="/coleccion" className="hover:text-text-primary">
-              Colección
+            <Link href="/tienda" className="hover:text-text-primary">
+              Tienda
             </Link>
             <span>/</span>
             <span className="text-text-primary">{garment.title}</span>
@@ -104,7 +104,7 @@ export function ProductDetailClient({ garment }: { garment: RailGarment }) {
                     transform: zoomActive ? "scale(1.65)" : "scale(1)",
                   }}
                 />
-                <span className="pointer-events-none absolute bottom-3 right-3 rounded-[2px] bg-bg-surface/90 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-text-primary backdrop-blur-xs">
+                <span className="pointer-events-none absolute bottom-3 right-3 rounded-[2px] bg-bg-surface/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-text-primary backdrop-blur-xs">
                   {zoomActive ? "Zoom activo" : "Lupa interactiva"}
                 </span>
               </div>
@@ -115,9 +115,9 @@ export function ProductDetailClient({ garment }: { garment: RailGarment }) {
                     key={v}
                     type="button"
                     onClick={() => setView(v)}
-                    className={`min-h-[44px] rounded-[2px] font-mono text-[10.5px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                    className={`min-h-[44px] rounded-[2px] text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer ${
                       view === v
-                        ? "bg-bg-dark text-text-on-dark font-semibold"
+                        ? "bg-bg-dark text-text-on-dark"
                         : "border border-bg-dark/12 bg-bg-surface text-text-secondary hover:border-bg-dark/35"
                     }`}
                   >
@@ -137,32 +137,32 @@ export function ProductDetailClient({ garment }: { garment: RailGarment }) {
                 Pieza {garment.indexLabel} / {TOTAL_PIECES} ·{" "}
                 {garment.collectionName}
               </p>
-              <h1 className="display-l mt-2 uppercase">{garment.title}</h1>
-              <p className="mt-1.5 font-mono text-[12px] uppercase tracking-[0.12em] text-text-muted">
+              <h1 className="display-l mt-2">{garment.title}</h1>
+              <p className="mt-1.5 text-[12px] font-medium uppercase tracking-[0.12em] text-text-muted">
                 {garment.colorLabel}
               </p>
 
               {garment.isNew && (
                 <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                  <span className="rounded-[2px] bg-bg-dark px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-text-on-dark">
+                  <span className="rounded-[2px] bg-bg-dark px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-text-on-dark">
                     Nuevo ingreso
                   </span>
                 </div>
               )}
 
               <div className="mt-5 flex items-baseline gap-3">
-                <b className="font-mono text-[24px] font-bold tabular-nums sm:text-[26px]">
+                <b className="type-price-lg text-text-primary">
                   {garment.priceFormatted} COP
                 </b>
               </div>
 
-              <p className="mt-4 text-[14.5px] leading-relaxed text-text-secondary">
+              <p className="type-body mt-4 text-text-secondary">
                 {garment.blurb}
               </p>
 
               <dl className="mt-6 grid grid-cols-2 gap-4 border border-bg-dark/10 bg-bg-surface p-4 text-[13px]">
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-text-muted">
+                  <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-text-muted">
                     Composición
                   </dt>
                   <dd className="mt-1 font-medium text-text-primary">
@@ -170,7 +170,7 @@ export function ProductDetailClient({ garment }: { garment: RailGarment }) {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-text-muted">
+                  <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-text-muted">
                     Calce
                   </dt>
                   <dd className="mt-1 font-medium text-text-primary">
@@ -180,11 +180,11 @@ export function ProductDetailClient({ garment }: { garment: RailGarment }) {
               </dl>
 
               <div className="mt-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                  <span className="font-semibold uppercase tracking-[0.14em] text-text-primary">
-                    Talla: <b className="font-mono text-accent">{size}</b>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] md:text-[11px]">
+                  <span className="font-semibold uppercase tracking-[0.12em] text-text-primary md:tracking-[0.14em]">
+                    Talla: <b className="font-bold text-accent">{size}</b>
                   </span>
-                  <span className="font-mono text-[10.5px] text-text-muted">
+                  <span className="text-[10px] font-medium text-text-muted tabular-nums md:text-[11px]">
                     {SIZE_GUIDE[size]}
                   </span>
                 </div>
@@ -195,9 +195,9 @@ export function ProductDetailClient({ garment }: { garment: RailGarment }) {
                       type="button"
                       disabled={!v.available}
                       onClick={() => setSize(v.size)}
-                      className={`min-h-[44px] rounded-[2px] font-mono text-[12px] transition-colors cursor-pointer ${
+                      className={`min-h-[44px] rounded-[2px] text-[12px] font-semibold transition-colors cursor-pointer ${
                         size === v.size
-                          ? "bg-bg-dark text-text-on-dark font-semibold"
+                          ? "bg-bg-dark text-text-on-dark"
                           : "border border-bg-dark/15 bg-bg-surface text-text-primary hover:border-bg-dark"
                       } ${
                         !v.available
@@ -222,7 +222,7 @@ export function ProductDetailClient({ garment }: { garment: RailGarment }) {
                     >
                       −
                     </button>
-                    <span className="w-8 text-center font-mono text-[13px] font-semibold tabular-nums">
+                    <span className="w-8 text-center text-[13px] font-semibold tabular-nums">
                       {qty}
                     </span>
                     <button
@@ -253,13 +253,13 @@ export function ProductDetailClient({ garment }: { garment: RailGarment }) {
                   onClick={handleBuyDirect}
                   className="btn-accent w-full disabled:opacity-40"
                 >
-                  <span>Comprar ahora por WhatsApp →</span>
+                  <span>Pedir por WhatsApp →</span>
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Recomendaciones curadas */}
+          {/* Recomendaciones */}
           <section
             aria-label="Completa tu selección"
             className="mt-16 border-t border-bg-dark/10 pt-12"
@@ -273,7 +273,7 @@ export function ProductDetailClient({ garment }: { garment: RailGarment }) {
               </div>
               <Link
                 href="/tienda"
-                className="text-[11px] font-semibold uppercase tracking-[0.16em] text-text-primary hover:text-accent"
+                className="type-body-sm font-semibold text-text-primary hover:text-accent"
               >
                 Ver tienda →
               </Link>

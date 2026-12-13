@@ -10,6 +10,7 @@
   --color-bg-hero: var(--bg-hero);
   --color-bg-surface: var(--bg-surface);
   --color-bg-elevated: var(--bg-elevated);
+  --color-bg-sage-soft: var(--bg-sage-soft);
   --color-bg-dark: var(--bg-dark);
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
@@ -26,31 +27,32 @@
 }
 
 :root {
-  /* Paleta oficial Dailyn Boutique — Sol Caribeño & Oliva Satín */
-  --bg-primary: #F9F4EC;
-  --bg-hero: #F2DEC9;
+  /* Paleta oficial Dailyn Boutique — Salvia Satín & Arena Seda (UX armónica con el banner) */
+  --bg-primary: #FDFBF8;
+  --bg-hero: #F2E2D4;
   --bg-surface: #FFFFFF;
-  --bg-elevated: #ECE5D8;
-  --bg-dark: #23281E;
+  --bg-elevated: #F5EDE4;
+  --bg-sage-soft: #F5EDE4;
+  --bg-dark: #4E5449;
 
-  --text-primary: #1F211B;
-  --text-secondary: #525448;
-  --text-muted: #5E6053;
-  --text-on-dark: #F9F4EC;
+  --text-primary: #3B4037;
+  --text-secondary: #5E6458;
+  --text-muted: #6B7165;
+  --text-on-dark: #FDFBF8;
 
-  --accent: #4B583E;
-  --accent-warm: #9A5D36;
-  --accent-light: #C9A984;
+  --accent: #6B725F;
+  --accent-warm: #565C4C;
+  --accent-light: #E8DFD3;
 
-  --banner-bg: #F2DEC9;
-  --banner-surface: #F9F4EC;
-  --banner-ink: #23281E;
-  --banner-ink-muted: #525448;
-  --banner-accent: #4B583E;
+  --banner-bg: #F2E2D4;
+  --banner-surface: #FDFBF8;
+  --banner-ink: #3B4037;
+  --banner-ink-muted: #5E6458;
+  --banner-accent: #6B725F;
 
-  --border-subtle: rgba(35, 40, 30, 0.11);
-  --border-strong: rgba(35, 40, 30, 0.24);
-  --border-on-dark: rgba(249, 244, 236, 0.16);
+  --border-subtle: rgba(78, 84, 73, 0.11);
+  --border-strong: rgba(78, 84, 73, 0.24);
+  --border-on-dark: rgba(253, 251, 248, 0.18);
 
   --header-h: 64px;
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
@@ -106,44 +108,156 @@ select.editorial-select {
     margin-inline: auto;
   }
 
+  /* ============================================================
+     SISTEMA TIPOGRÁFICO RESPONSIVO UNIFICADO (Plus Jakarta Sans)
+     Estándar de 3 niveles: Móvil (<768px) · Tablet (768-1023px) · Laptop/Escritorio (>=1024px)
+     ============================================================ */
+  .type-hero,
   .serif-hero {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: clamp(2rem, 4.4vw, 3.85rem);
-    line-height: 1.02;
-    letter-spacing: -0.015em;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.625rem; /* 26px móvil */
+    line-height: 0.94;
+    letter-spacing: -0.025em;
+  }
+  @media (min-width: 768px) {
+    .type-hero,
+    .serif-hero {
+      font-size: 2.75rem; /* 44px tablet */
+      line-height: 0.92;
+    }
+  }
+  @media (min-width: 1024px) {
+    .type-hero,
+    .serif-hero {
+      font-size: 4rem; /* 64px laptop/escritorio */
+      line-height: 0.9;
+    }
+  }
+
+  .display-xl,
+  .display-l {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.625rem; /* 26px móvil */
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+  @media (min-width: 768px) {
+    .display-xl,
+    .display-l {
+      font-size: 2.125rem; /* 34px tablet */
+      line-height: 1.08;
+    }
+  }
+  @media (min-width: 1024px) {
+    .display-xl,
+    .display-l {
+      font-size: 2.625rem; /* 42px laptop/escritorio */
+      line-height: 1.06;
+    }
   }
 
   .serif-section {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: clamp(1.65rem, 3.1vw, 2.45rem);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.375rem; /* 22px móvil */
+    line-height: 1.15;
+    letter-spacing: -0.02em;
   }
-
-  .display-xl {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: clamp(1.7rem, 4vw, 3.4rem);
-    line-height: 1.04;
-    letter-spacing: -0.01em;
+  @media (min-width: 768px) {
+    .serif-section {
+      font-size: 1.75rem; /* 28px tablet */
+      line-height: 1.12;
+    }
   }
-
-  .display-l {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: clamp(1.45rem, 3vw, 2.5rem);
-    line-height: 1.08;
-    letter-spacing: -0.005em;
+  @media (min-width: 1024px) {
+    .serif-section {
+      font-size: 2.125rem; /* 34px laptop/escritorio */
+      line-height: 1.1;
+    }
   }
 
   .display-m {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.125rem; /* 18px móvil */
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+  }
+  @media (min-width: 768px) {
+    .display-m {
+      font-size: 1.25rem; /* 20px tablet */
+    }
+  }
+  @media (min-width: 1024px) {
+    .display-m {
+      font-size: 1.375rem; /* 22px laptop/escritorio */
+    }
+  }
+
+  .type-body {
+    font-family: var(--font-sans);
     font-weight: 400;
-    font-size: clamp(1.25rem, 2.2vw, 1.85rem);
-    line-height: 1.12;
-    letter-spacing: -0.005em;
+    font-size: 0.875rem; /* 14px móvil */
+    line-height: 1.62;
+  }
+  @media (min-width: 768px) {
+    .type-body {
+      font-size: 0.9375rem; /* 15px tablet */
+    }
+  }
+  @media (min-width: 1024px) {
+    .type-body {
+      font-size: 0.96875rem; /* 15.5px laptop/escritorio */
+    }
+  }
+
+  .type-body-sm {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.78125rem; /* 12.5px móvil */
+    line-height: 1.45;
+  }
+  @media (min-width: 768px) {
+    .type-body-sm {
+      font-size: 0.84375rem; /* 13.5px tablet */
+    }
+  }
+  @media (min-width: 1024px) {
+    .type-body-sm {
+      font-size: 0.875rem; /* 14px laptop/escritorio */
+    }
+  }
+
+  .type-price {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.8125rem; /* 13px móvil */
+    font-variant-numeric: tabular-nums;
+  }
+  @media (min-width: 768px) {
+    .type-price {
+      font-size: 0.875rem; /* 14px tablet/escritorio */
+    }
+  }
+
+  .type-price-lg {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.25rem; /* 20px móvil */
+    letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (min-width: 768px) {
+    .type-price-lg {
+      font-size: 1.375rem; /* 22px tablet */
+    }
+  }
+  @media (min-width: 1024px) {
+    .type-price-lg {
+      font-size: 1.625rem; /* 26px laptop/escritorio */
+    }
   }
 
   .eyebrow {
@@ -151,11 +265,23 @@ select.editorial-select {
     align-items: center;
     gap: 10px;
     font-family: var(--font-sans);
-    font-size: 10.5px;
-    font-weight: 500;
-    letter-spacing: 0.22em;
+    font-size: 0.625rem; /* 10px móvil */
+    font-weight: 600;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--accent);
+  }
+  @media (min-width: 768px) {
+    .eyebrow {
+      font-size: 0.65625rem; /* 10.5px tablet */
+      letter-spacing: 0.18em;
+    }
+  }
+  @media (min-width: 1024px) {
+    .eyebrow {
+      font-size: 0.6875rem; /* 11px laptop/escritorio */
+      letter-spacing: 0.2em;
+    }
   }
 
   .btn-roll {
@@ -163,13 +289,13 @@ select.editorial-select {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    min-height: 46px;
-    padding: 0 26px;
+    min-height: 44px;
+    padding: 0 22px;
     border-radius: 3px;
     font-family: var(--font-sans);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.02em;
     text-decoration: none;
     transition:
       background-color 240ms var(--ease-editorial),
@@ -177,6 +303,13 @@ select.editorial-select {
       color 240ms var(--ease-editorial),
       transform 150ms var(--ease-editorial);
     cursor: pointer;
+  }
+  @media (min-width: 1024px) {
+    .btn-roll {
+      min-height: 46px;
+      padding: 0 26px;
+      font-size: 13px;
+    }
   }
   .btn-roll:active {
     transform: scale(0.97);
@@ -246,21 +379,28 @@ select.editorial-select {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    min-height: 46px;
-    padding: 0 26px;
+    min-height: 44px;
+    padding: 0 22px;
     border-radius: 2px;
     background: var(--bg-dark);
     color: var(--text-on-dark);
     font-family: var(--font-sans);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.02em;
     border: 1px solid var(--bg-dark);
     transition:
       background-color 220ms var(--ease-editorial),
       border-color 220ms var(--ease-editorial),
       transform 150ms var(--ease-editorial);
     cursor: pointer;
+  }
+  @media (min-width: 1024px) {
+    .btn-primary {
+      min-height: 46px;
+      padding: 0 26px;
+      font-size: 13px;
+    }
   }
   @media (hover: hover) {
     .btn-primary:hover {
@@ -277,15 +417,15 @@ select.editorial-select {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 46px;
-    padding: 0 22px;
+    min-height: 44px;
+    padding: 0 20px;
     border-radius: 2px;
     background: var(--bg-surface);
     color: var(--text-primary);
     font-family: var(--font-sans);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.02em;
     border: 1px solid var(--border-strong);
     transition:
       background-color 220ms var(--ease-editorial),
@@ -293,6 +433,13 @@ select.editorial-select {
       border-color 220ms var(--ease-editorial),
       transform 150ms var(--ease-editorial);
     cursor: pointer;
+  }
+  @media (min-width: 1024px) {
+    .btn-secondary {
+      min-height: 46px;
+      padding: 0 22px;
+      font-size: 13px;
+    }
   }
   @media (hover: hover) {
     .btn-secondary:hover {
@@ -310,19 +457,26 @@ select.editorial-select {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    min-height: 46px;
-    padding: 0 26px;
+    min-height: 44px;
+    padding: 0 22px;
     border-radius: 2px;
     background: var(--accent-warm);
     color: var(--text-on-dark);
     font-family: var(--font-sans);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.02em;
     transition:
       background-color 220ms var(--ease-editorial),
       transform 150ms var(--ease-editorial);
     cursor: pointer;
+  }
+  @media (min-width: 1024px) {
+    .btn-accent {
+      min-height: 46px;
+      padding: 0 26px;
+      font-size: 13px;
+    }
   }
   @media (hover: hover) {
     .btn-accent:hover {
@@ -387,7 +541,7 @@ select.editorial-select {
 .editorial-sheen {
   background: radial-gradient(
     360px circle at var(--pointer-x, 50%) var(--pointer-y, 35%),
-    rgba(249, 244, 236, 0.34),
+    rgba(253, 251, 248, 0.36),
     transparent 65%
   );
 }
@@ -444,6 +598,24 @@ select.editorial-select {
   }
 }
 
+@keyframes size-drawer-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+.size-drawer-enter {
+  animation: size-drawer-reveal 190ms var(--ease-editorial) both;
+  will-change: transform, clip-path, opacity;
+}
+
 ::view-transition-old(catalog-grid),
 ::view-transition-new(catalog-grid) {
   animation-duration: 280ms;
@@ -465,6 +637,7 @@ select.editorial-select {
   .animate-hero-zoom,
   .animate-slide-progress,
   .card-enter,
+  .size-drawer-enter,
   .hg-landed,
   .btn-primary,
   .btn-secondary,

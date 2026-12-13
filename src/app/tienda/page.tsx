@@ -102,9 +102,9 @@ function TiendaContent() {
         <div className="container-editorial">
           <div className="flex flex-col justify-between gap-4 border-b border-bg-dark/10 pb-6 md:flex-row md:items-end">
             <div>
-              <p className="eyebrow">Tienda completa · Daily Boutique</p>
-              <h1 className="display-l mt-1.5 uppercase">Todas las prendas</h1>
-              <p className="mt-2 max-w-[54ch] text-[13.5px] leading-relaxed text-text-secondary">
+              <p className="eyebrow">Tienda completa · Dailyn Boutique</p>
+              <h1 className="display-l mt-1.5">Todas las prendas</h1>
+              <p className="type-body mt-2 max-w-[54ch] text-text-secondary">
                 Tops, corsés estructurados, blusas en satén, conjuntos y
                 vestidos listos para envío nacional en tallas XS a L.
               </p>
@@ -113,11 +113,11 @@ function TiendaContent() {
             <div className="flex flex-wrap items-center gap-3">
               <Link href="/bolsa" className="btn-secondary">
                 <span>Mi bolsa</span>
-                <span className="rounded-[2px] bg-bg-dark px-1.5 py-0.5 font-mono text-[10px] leading-none text-text-on-dark tabular-nums">
+                <span className="rounded-[2px] bg-bg-dark px-1.5 py-0.5 text-[10.5px] font-semibold leading-none text-text-on-dark tabular-nums">
                   {totalCount}
                 </span>
               </Link>
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted tabular-nums">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-text-muted tabular-nums">
                 {filtered.length} {filtered.length === 1 ? "pieza" : "piezas"}
               </span>
             </div>
@@ -138,7 +138,7 @@ function TiendaContent() {
                     onClick={() =>
                       runViewTransition(() => setActiveCategory(cat))
                     }
-                    className={`min-h-[38px] shrink-0 rounded-[2px] px-4 text-[10.5px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                    className={`min-h-[38px] shrink-0 rounded-[2px] px-4 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer ${
                       active
                         ? "bg-bg-dark text-text-on-dark"
                         : "border border-bg-dark/12 bg-bg-surface text-text-secondary hover:border-bg-dark/35"
@@ -185,11 +185,11 @@ function TiendaContent() {
             className="mt-16 flex flex-col items-start justify-between gap-5 border border-bg-dark/10 bg-bg-surface px-6 py-8 sm:flex-row sm:items-center sm:px-8"
           >
             <div>
-              <p className="eyebrow">Daily Boutique · Colombia</p>
-              <h2 className="display-m mt-1 uppercase">
+              <p className="eyebrow">Dailyn Boutique · Colombia</p>
+              <h2 className="display-m mt-1">
                 ¿Buscas asesoría personalizada?
               </h2>
-              <p className="mt-1 text-[13.5px] text-text-secondary">
+              <p className="type-body mt-1 text-text-secondary">
                 Explora las {TOTAL_PIECES} prendas de temporada o consulta tu
                 talla ideal directo por WhatsApp.
               </p>
@@ -220,7 +220,7 @@ export default function TiendaPage() {
       <Suspense
         fallback={
           <main className="container-editorial flex-1 pt-28 pb-20">
-            <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-text-muted">
+            <p className="type-body-sm uppercase tracking-[0.14em] text-text-muted">
               Cargando catálogo...
             </p>
           </main>

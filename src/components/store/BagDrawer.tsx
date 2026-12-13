@@ -76,9 +76,7 @@ export function BagDrawer() {
           <div>
             <div className="flex items-center justify-between border-b border-bg-dark/10 px-6 py-5">
               <div className="flex items-baseline gap-2.5">
-                <h2 className="font-serif text-[28px] uppercase leading-none">
-                  Tu bolsa
-                </h2>
+                <h2 className="display-m leading-none">Tu bolsa</h2>
                 <span className="rounded-[2px] bg-bg-dark px-2 py-0.5 text-[10.5px] font-semibold text-text-on-dark tabular-nums">
                   {totalCount}
                 </span>
@@ -94,7 +92,7 @@ export function BagDrawer() {
             </div>
 
             <div className="border-b border-bg-dark/10 bg-bg-primary px-6 py-3.5">
-              <p className="text-[12px] text-text-secondary">
+              <p className="text-[12.5px] text-text-secondary">
                 {remaining > 0 ? (
                   <>
                     Te faltan{" "}
@@ -120,7 +118,7 @@ export function BagDrawer() {
             {items.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center text-center">
                 <p className="eyebrow">Bolsa vacía</p>
-                <p className="mt-2 max-w-[26ch] font-serif text-[25px] uppercase leading-tight">
+                <p className="display-m mt-2 max-w-[26ch]">
                   Selecciona una prenda para comenzar
                 </p>
                 <button
@@ -157,11 +155,11 @@ export function BagDrawer() {
                           <Link
                             href={`/coleccion/${line.garment.slug}`}
                             onClick={closeBag}
-                            className="text-[12px] font-semibold uppercase tracking-[0.06em] text-text-primary hover:text-accent"
+                            className="type-body-sm font-semibold text-text-primary hover:text-accent"
                           >
                             {line.garment.title}
                           </Link>
-                          <p className="mt-0.5 text-[10.5px] uppercase tracking-[0.12em] text-text-muted">
+                          <p className="mt-0.5 text-[10.5px] font-medium uppercase tracking-[0.12em] text-text-muted">
                             {line.garment.colorLabel} · Talla {line.size}
                           </p>
                         </div>
@@ -196,7 +194,7 @@ export function BagDrawer() {
                             +
                           </button>
                         </div>
-                        <span className="text-[12.5px] font-semibold tabular-nums">
+                        <span className="type-price text-text-primary">
                           $
                           {(
                             line.garment.priceAmount * line.quantity
@@ -213,10 +211,10 @@ export function BagDrawer() {
 
           <div className="border-t border-bg-dark/10 bg-bg-primary px-6 py-5">
             <div className="flex items-baseline justify-between">
-              <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-text-muted">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-text-muted">
                 Subtotal
               </span>
-              <b className="text-[19px] font-semibold tabular-nums">
+              <b className="type-price-lg text-text-primary">
                 ${subtotalCop.toLocaleString("es-CO")} COP
               </b>
             </div>
@@ -232,7 +230,7 @@ export function BagDrawer() {
               <span>↗</span>
             </a>
             <p className="mt-3 text-center text-[10px] font-medium uppercase tracking-[0.18em] text-text-muted">
-              Daily Boutique · Envíos en Colombia
+              Dailyn Boutique · Envíos en Colombia
             </p>
           </div>
         </aside>

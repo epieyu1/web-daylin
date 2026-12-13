@@ -197,7 +197,10 @@ export function SiteFooter() {
             </h3>
             <ul className="mt-3.5 space-y-2.5 text-[13px] text-text-on-dark/70">
               <li>
-                <Link href="/" className="transition-colors hover:text-text-on-dark">
+                <Link
+                  href="/"
+                  className="transition-colors hover:text-text-on-dark"
+                >
                   Inicio
                 </Link>
               </li>

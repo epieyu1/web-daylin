@@ -313,20 +313,18 @@ export function RunwayShowcaseHero() {
 
             {/* TÍTULO COMPACTO ENMARCADO EN LA ZONA SUPERIOR DE LA FOTO */}
             <div className="pointer-events-none absolute top-0 right-[16%] left-[20%] z-10 flex h-[47%] flex-col items-center justify-center text-center">
-              <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-banner-ink-muted">
+              <p className="text-[9.5px] font-semibold uppercase tracking-[0.14em] text-banner-ink-muted">
                 Tallas reales · Atención cercana
               </p>
 
-              <h1 className="mt-2 font-display font-extrabold uppercase leading-[0.94] tracking-[-0.02em] text-banner-ink">
-                <span className="block text-[1.6rem] sm:text-[1.85rem]">
-                  {activeSlide.solidTitle}
-                </span>
-                <span className="banner-outline-text block text-[1.6rem] sm:text-[1.85rem]">
+              <h1 className="type-hero mt-2 uppercase text-banner-ink">
+                <span className="block">{activeSlide.solidTitle}</span>
+                <span className="banner-outline-text block">
                   {activeSlide.outlineTitle}
                 </span>
               </h1>
 
-              <p className="mt-2 max-w-[22ch] text-[12px] font-medium leading-snug text-banner-ink-muted">
+              <p className="mt-2 max-w-[22ch] text-[12.5px] font-medium leading-snug text-banner-ink-muted">
                 {activeSlide.subtitle}
               </p>
             </div>
@@ -439,16 +437,14 @@ export function RunwayShowcaseHero() {
             <span>Pide por WhatsApp</span>
           </p>
 
-          <h1 className="mt-3 font-display font-extrabold uppercase leading-[0.9] tracking-[-0.02em] text-banner-ink">
-            <span className="block text-[clamp(2.4rem,5.4vw,4.5rem)]">
-              {activeSlide.solidTitle}
-            </span>
-            <span className="banner-outline-text block text-[clamp(2.4rem,5.4vw,4.5rem)]">
+          <h1 className="type-hero mt-3 uppercase text-banner-ink">
+            <span className="block">{activeSlide.solidTitle}</span>
+            <span className="banner-outline-text block">
               {activeSlide.outlineTitle}
             </span>
           </h1>
 
-          <p className="mt-3.5 max-w-[32ch] text-[17px] font-medium leading-snug text-banner-ink-muted">
+          <p className="mt-3.5 max-w-[32ch] text-[15px] font-medium leading-snug text-banner-ink-muted lg:text-[16.5px]">
             {activeSlide.subtitle}
           </p>
 
