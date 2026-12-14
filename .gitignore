@@ -25,3 +25,8 @@ yarn-debug.log*
 pnpm-debug.log*
 .vercel
 .env*.local
+
+# Raw unoptimized banner source drafts (preserved locally on disk, excluded from deploy)
+public/images/banners/*.png
+public/images/banners/*.jpeg
+public/images/banners/*.jpg

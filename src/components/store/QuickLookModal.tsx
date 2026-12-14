@@ -118,11 +118,11 @@ function QuickLookDialog({
 
             <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5">
               {garment.isNew && (
-                <span className="rounded-[2px] bg-bg-dark px-2.5 py-1 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-text-on-dark">
+                <span className="type-meta rounded-[2px] bg-bg-dark px-2.5 py-1 text-text-on-dark">
                   Nuevo ingreso
                 </span>
               )}
-              <span className="rounded-[2px] bg-bg-surface/90 px-2.5 py-1 text-[9.5px] font-semibold uppercase tracking-[0.14em] text-text-primary backdrop-blur-xs">
+              <span className="type-meta rounded-[2px] bg-bg-surface/90 px-2.5 py-1 text-text-primary backdrop-blur-xs">
                 {zoomActive ? "Zoom activo" : "Toca o pasa para lupa"}
               </span>
             </div>
@@ -166,7 +166,7 @@ function QuickLookDialog({
                       e.stopPropagation();
                       setActiveView(v);
                     }}
-                    className={`rounded-full px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                    className={`type-meta rounded-full px-3 py-1 transition-colors cursor-pointer ${
                       active
                         ? "bg-bg-surface text-text-primary"
                         : "text-text-on-dark/78 hover:text-text-on-dark"
@@ -188,7 +188,7 @@ function QuickLookDialog({
         <div className="flex flex-1 flex-col justify-between overflow-y-auto p-5 sm:p-7 md:col-span-6">
           <div>
             <div className="flex items-start justify-between gap-3">
-              <p className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-accent">
+              <p className="eyebrow">
                 Pieza {garment.indexLabel} / {TOTAL_PIECES} ·{" "}
                 {garment.collectionName}
               </p>
@@ -196,7 +196,7 @@ function QuickLookDialog({
                 type="button"
                 onClick={onClose}
                 aria-label="Cerrar vista rápida"
-                className="flex size-9 shrink-0 items-center justify-center rounded-full border border-bg-dark/12 bg-bg-primary text-[13px] text-text-primary transition-colors hover:bg-bg-dark hover:text-text-on-dark cursor-pointer"
+                className="type-ui flex size-9 shrink-0 items-center justify-center rounded-full border border-bg-dark/12 bg-bg-primary text-text-primary transition-colors hover:bg-bg-dark hover:text-text-on-dark cursor-pointer"
               >
                 ✕
               </button>
@@ -209,7 +209,7 @@ function QuickLookDialog({
               <span className="type-price-lg text-text-primary">
                 {garment.priceFormatted} COP
               </span>
-              <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-text-muted">
+              <span className="type-meta text-text-muted">
                 {garment.colorLabel}
               </span>
             </div>
@@ -218,9 +218,9 @@ function QuickLookDialog({
               {garment.blurb}
             </p>
 
-            <dl className="mt-4 grid grid-cols-2 gap-3 border-y border-bg-dark/10 py-3.5 text-[12px]">
+            <dl className="type-ui mt-4 grid grid-cols-2 gap-3 border-y border-bg-dark/10 py-3.5">
               <div>
-                <dt className="text-[9.5px] font-medium uppercase tracking-[0.18em] text-text-muted">
+                <dt className="type-meta text-text-muted">
                   Composición
                 </dt>
                 <dd className="mt-0.5 font-medium text-text-primary">
@@ -228,7 +228,7 @@ function QuickLookDialog({
                 </dd>
               </div>
               <div>
-                <dt className="text-[9.5px] font-medium uppercase tracking-[0.18em] text-text-muted">
+                <dt className="type-meta text-text-muted">
                   Calce
                 </dt>
                 <dd className="mt-0.5 font-medium text-text-primary">
@@ -239,12 +239,12 @@ function QuickLookDialog({
 
             {/* Selector interactivo de talla con guía en vivo */}
             <div className="mt-4">
-              <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] md:text-[11px]">
-                <span className="font-semibold uppercase tracking-[0.12em] text-text-primary md:tracking-[0.14em]">
+              <div className="flex flex-wrap items-center justify-between gap-1">
+                <span className="type-meta text-text-primary">
                   Talla:{" "}
-                  <b className="font-semibold text-accent">{selectedSize}</b>
+                  <b className="font-bold text-accent">{selectedSize}</b>
                 </span>
-                <span className="text-[10px] text-text-muted tabular-nums md:text-[10.5px]">
+                <span className="type-ui text-text-muted tabular-nums">
                   {SIZE_GUIDE[selectedSize]}
                 </span>
               </div>
@@ -258,9 +258,9 @@ function QuickLookDialog({
                       type="button"
                       disabled={!v.available}
                       onClick={() => setSelectedSize(v.size)}
-                      className={`min-h-[44px] rounded-[2px] text-[12px] font-medium transition-colors cursor-pointer ${
+                      className={`type-ui min-h-[44px] rounded-[2px] font-semibold transition-colors cursor-pointer ${
                         active
-                          ? "bg-bg-dark text-text-on-dark font-semibold"
+                          ? "bg-bg-dark text-text-on-dark"
                           : "border border-bg-dark/16 bg-bg-primary text-text-primary hover:border-bg-dark"
                       } ${
                         !v.available
@@ -296,7 +296,7 @@ function QuickLookDialog({
             <Link
               href={`/coleccion/${garment.slug}`}
               onClick={onClose}
-              className="mt-1 inline-flex items-center justify-center gap-1.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-text-muted transition-colors hover:text-text-primary"
+              className="type-meta mt-1 inline-flex items-center justify-center gap-1.5 py-1.5 text-text-muted transition-colors hover:text-text-primary"
             >
               <span>Ver ficha completa de la prenda</span>
               <span aria-hidden="true">→</span>

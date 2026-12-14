@@ -86,7 +86,7 @@ export function flyToBag(
     pointerEvents: "none",
     zIndex: "2147483000",
     border: "1.5px solid var(--bg-primary)",
-    boxShadow: "0 18px 34px -8px rgba(22, 42, 69, 0.34)",
+    boxShadow: "0 18px 34px -8px rgba(51, 33, 24, 0.28)",
     backgroundColor: "var(--bg-elevated)",
     backgroundImage: `url("${imageSrc}")`,
     backgroundSize: "cover",

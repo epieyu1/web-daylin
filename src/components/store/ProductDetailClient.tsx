@@ -66,7 +66,7 @@ export function ProductDetailClient({ garment }: { garment: RailGarment }) {
         <div className="container-editorial">
           <nav
             aria-label="Ruta de navegación"
-            className="mb-7 flex flex-wrap items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-text-muted"
+            className="type-meta mb-7 flex flex-wrap items-center gap-2.5 text-text-muted"
           >
             <Link href="/" className="hover:text-text-primary">
               Inicio
@@ -80,7 +80,7 @@ export function ProductDetailClient({ garment }: { garment: RailGarment }) {
           </nav>
 
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12 lg:gap-12">
-            {/* Visor principal con lupa óptica */}
+            {/* Visor principal con lupa óptica alineado 100% con su tira inferior */}
             <div className="md:col-span-6 lg:col-span-6">
               <div
                 ref={stageRef}
@@ -90,21 +90,21 @@ export function ProductDetailClient({ garment }: { garment: RailGarment }) {
                 onPointerLeave={() => setZoomActive(false)}
                 onPointerMove={handlePointerMove}
                 onClick={() => setZoomActive((z) => !z)}
-                className="relative mx-auto aspect-[4/5] w-full max-w-[560px] overflow-hidden border border-bg-dark/10 bg-bg-hero cursor-zoom-in"
+                className="relative aspect-[4/5] w-full overflow-hidden rounded-[6px] border border-bg-dark/10 bg-bg-hero cursor-zoom-in"
               >
                 <Image
                   src={garment.images[view]}
                   alt={`${garment.title} (${view})`}
                   fill
                   priority
-                  sizes="(min-width: 1024px) 560px, (min-width: 768px) 50vw, 94vw"
+                  sizes="(min-width: 1024px) 608px, (min-width: 768px) 50vw, 94vw"
                   className="object-cover object-[50%_16%] transition-transform duration-300 ease-out"
                   style={{
                     transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
                     transform: zoomActive ? "scale(1.65)" : "scale(1)",
                   }}
                 />
-                <span className="pointer-events-none absolute bottom-3 right-3 rounded-[2px] bg-bg-surface/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-text-primary backdrop-blur-xs">
+                <span className="type-meta pointer-events-none absolute bottom-3 right-3 rounded-[2px] bg-bg-surface/90 px-2.5 py-1 text-text-primary backdrop-blur-xs">
                   {zoomActive ? "Zoom activo" : "Lupa interactiva"}
                 </span>
               </div>
@@ -115,7 +115,7 @@ export function ProductDetailClient({ garment }: { garment: RailGarment }) {
                     key={v}
                     type="button"
                     onClick={() => setView(v)}
-                    className={`min-h-[44px] rounded-[2px] text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                    className={`type-meta min-h-[44px] rounded-[2px] transition-colors cursor-pointer ${
                       view === v
                         ? "bg-bg-dark text-text-on-dark"
                         : "border border-bg-dark/12 bg-bg-surface text-text-secondary hover:border-bg-dark/35"
@@ -131,20 +131,20 @@ export function ProductDetailClient({ garment }: { garment: RailGarment }) {
               </div>
             </div>
 
-            {/* Panel de compra sticky */}
-            <div className="md:col-span-6 lg:col-span-5 md:sticky md:top-24 md:self-start">
+            {/* Panel de compra sticky cerrando exactamente 12/12 columnas */}
+            <div className="md:col-span-6 md:sticky md:top-24 md:self-start lg:col-span-5 lg:col-start-8">
               <p className="eyebrow">
                 Pieza {garment.indexLabel} / {TOTAL_PIECES} ·{" "}
                 {garment.collectionName}
               </p>
               <h1 className="display-l mt-2">{garment.title}</h1>
-              <p className="mt-1.5 text-[12px] font-medium uppercase tracking-[0.12em] text-text-muted">
+              <p className="type-meta mt-1.5 text-text-muted">
                 {garment.colorLabel}
               </p>
 
               {garment.isNew && (
                 <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                  <span className="rounded-[2px] bg-bg-dark px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-text-on-dark">
+                  <span className="type-meta rounded-[2px] bg-bg-dark px-2.5 py-1 text-text-on-dark">
                     Nuevo ingreso
                   </span>
                 </div>
@@ -160,9 +160,9 @@ export function ProductDetailClient({ garment }: { garment: RailGarment }) {
                 {garment.blurb}
               </p>
 
-              <dl className="mt-6 grid grid-cols-2 gap-4 border border-bg-dark/10 bg-bg-surface p-4 text-[13px]">
+              <dl className="type-ui mt-6 grid grid-cols-2 gap-4 border border-bg-dark/10 bg-bg-surface p-4">
                 <div>
-                  <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-text-muted">
+                  <dt className="type-meta text-text-muted">
                     Composición
                   </dt>
                   <dd className="mt-1 font-medium text-text-primary">
@@ -170,7 +170,7 @@ export function ProductDetailClient({ garment }: { garment: RailGarment }) {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-text-muted">
+                  <dt className="type-meta text-text-muted">
                     Calce
                   </dt>
                   <dd className="mt-1 font-medium text-text-primary">
@@ -180,11 +180,11 @@ export function ProductDetailClient({ garment }: { garment: RailGarment }) {
               </dl>
 
               <div className="mt-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] md:text-[11px]">
-                  <span className="font-semibold uppercase tracking-[0.12em] text-text-primary md:tracking-[0.14em]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="type-meta text-text-primary">
                     Talla: <b className="font-bold text-accent">{size}</b>
                   </span>
-                  <span className="text-[10px] font-medium text-text-muted tabular-nums md:text-[11px]">
+                  <span className="type-ui text-text-muted tabular-nums">
                     {SIZE_GUIDE[size]}
                   </span>
                 </div>
@@ -195,7 +195,7 @@ export function ProductDetailClient({ garment }: { garment: RailGarment }) {
                       type="button"
                       disabled={!v.available}
                       onClick={() => setSize(v.size)}
-                      className={`min-h-[44px] rounded-[2px] text-[12px] font-semibold transition-colors cursor-pointer ${
+                      className={`type-ui min-h-[44px] rounded-[2px] font-semibold transition-colors cursor-pointer ${
                         size === v.size
                           ? "bg-bg-dark text-text-on-dark"
                           : "border border-bg-dark/15 bg-bg-surface text-text-primary hover:border-bg-dark"
@@ -213,23 +213,23 @@ export function ProductDetailClient({ garment }: { garment: RailGarment }) {
 
               <div className="mt-7 flex flex-col gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="inline-flex h-[46px] items-center rounded-[2px] border border-bg-dark/15 bg-bg-surface px-1">
+                  <div className="inline-flex h-[44px] items-center rounded-[2px] border border-bg-dark/15 bg-bg-surface px-1 lg:h-[46px]">
                     <button
                       type="button"
                       aria-label="Disminuir cantidad"
                       onClick={() => setQty((q) => Math.max(1, q - 1))}
-                      className="flex size-10 items-center justify-center text-[15px] cursor-pointer"
+                      className="type-ui flex size-10 items-center justify-center cursor-pointer"
                     >
                       −
                     </button>
-                    <span className="w-8 text-center text-[13px] font-semibold tabular-nums">
+                    <span className="type-ui w-8 text-center font-semibold tabular-nums">
                       {qty}
                     </span>
                     <button
                       type="button"
                       aria-label="Aumentar cantidad"
                       onClick={() => setQty((q) => q + 1)}
-                      className="flex size-10 items-center justify-center text-[15px] cursor-pointer"
+                      className="type-ui flex size-10 items-center justify-center cursor-pointer"
                     >
                       +
                     </button>
@@ -279,7 +279,7 @@ export function ProductDetailClient({ garment }: { garment: RailGarment }) {
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4">
               {related.map((item) => (
                 <CatalogProductCard
                   key={item.id}

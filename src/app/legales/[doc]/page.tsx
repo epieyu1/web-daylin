@@ -62,18 +62,22 @@ export default async function LegalDocPage({
     <div className="flex min-h-screen flex-col bg-bg-primary text-text-primary">
       <SiteHeader />
       <main className="flex-1 pt-24 pb-20 sm:pt-28">
-        <div className="container-editorial max-w-[820px]">
-          <Link
-            href="/"
-            className="text-[11px] font-semibold uppercase tracking-[0.14em] text-text-muted hover:text-text-primary"
-          >
-            ← Inicio
-          </Link>
-          <h1 className="display-l mt-4">{item.title}</h1>
-          <div className="type-body mt-6 space-y-4 border border-bg-dark/10 bg-bg-surface p-6 text-text-secondary md:p-7">
-            {item.body.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
+        <div className="container-editorial">
+          <div className="border-b border-bg-dark/10 pb-6">
+            <Link
+              href="/"
+              className="type-meta text-text-muted hover:text-text-primary"
+            >
+              ← Inicio
+            </Link>
+            <h1 className="display-l mt-4">{item.title}</h1>
+          </div>
+          <div className="mt-8 grid grid-cols-1 lg:grid-cols-12">
+            <div className="type-body space-y-4 border border-bg-dark/10 bg-bg-surface p-6 text-text-secondary md:p-8 lg:col-span-8">
+              {item.body.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
           </div>
         </div>
       </main>

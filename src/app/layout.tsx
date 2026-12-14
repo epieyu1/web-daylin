@@ -7,32 +7,16 @@ import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { BagProvider } from "@/components/store/BagContext";
 import { BagDrawer } from "@/components/store/BagDrawer";
 
-const instrumentSerif = localFont({
-  src: [
-    { path: "../fonts/instrument-serif-400.woff2", style: "normal", weight: "400" },
-    { path: "../fonts/instrument-serif-400-italic.woff2", style: "italic", weight: "400" },
-  ],
-  variable: "--font-instrument",
-  display: "swap",
-});
+import { SITE_URL } from "@/lib/site-url";
 
 const jakarta = localFont({
   src: [
     { path: "../fonts/plus-jakarta-sans.woff2", style: "normal", weight: "200 800" },
-    { path: "../fonts/plus-jakarta-sans-italic.woff2", style: "italic", weight: "200 800" },
   ],
   variable: "--font-jakarta",
   display: "swap",
 });
 
-const jetbrains = localFont({
-  src: [{ path: "../fonts/jetbrains-mono.woff2", style: "normal", weight: "100 800" }],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
-
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://dailyn-boutique.local";
 const RAW_GA_ID = process.env.NEXT_PUBLIC_GA_ID?.trim();
 const GA_ID =
   RAW_GA_ID && /^(G|GT|AW)-[A-Z0-9]+$/i.test(RAW_GA_ID) ? RAW_GA_ID : null;
@@ -40,16 +24,44 @@ const GA_ID =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Dailyn Boutique — Moda femenina contemporánea · Colombia",
+    default: "Dailyn Boutique — Tops, corsés y blusas en satén · Colombia",
     template: "%s | Dailyn Boutique",
   },
   description:
-    "Boutique femenina especializada en tops, corsés estructurados, blusas en satén, conjuntos y vestidos. Selecciona tu talla y coordina tu pedido por WhatsApp.",
-  alternates: { canonical: "/" },
+    "Boutique femenina en Colombia especializada en tops, corsés estructurados, blusas en satén, conjuntos y vestidos por tallas XS a L. Asesoría por WhatsApp y envío nacional.",
+  keywords: [
+    "Dailyn Boutique",
+    "boutique femenina Colombia",
+    "tops mujer Colombia",
+    "corsés estructurados",
+    "blusas en satén",
+    "conjuntos sastre mujer",
+    "vestidos fiesta mujer",
+    "moda femenina Colombia",
+  ],
+  alternates: {
+    canonical: "/",
+    types: {
+      "text/plain": "/llms.txt",
+    },
+  },
+  category: "fashion",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
-    title: "Dailyn Boutique — Moda femenina contemporánea",
+    title: "Dailyn Boutique — Moda femenina contemporánea · Colombia",
     description:
-      "Tops, corsés estructurados, blusas en satén y conjuntos por tallas XS a L. Asesoría directa por WhatsApp con envío nacional.",
+      "Tops, corsés estructurados, blusas en satén y conjuntos por tallas XS a L. Asesoría directa por WhatsApp y envío nacional.",
+    siteName: "Dailyn Boutique",
+    url: "/",
     type: "website",
     locale: "es_CO",
     images: [
@@ -65,7 +77,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Dailyn Boutique — Moda femenina contemporánea",
     description:
-      "Tops, corsés, blusas en satén y conjuntos con envíos a todo el país.",
+      "Tops, corsés, blusas en satén y conjuntos con envíos a todo Colombia.",
     images: ["/images/catalog/d08.avif"],
   },
 };
@@ -76,7 +88,7 @@ export default function RootLayout({
   return (
     <html
       lang="es-CO"
-      className={`${instrumentSerif.variable} ${jakarta.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`${jakarta.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-bg-primary font-sans text-text-primary antialiased">
         {GA_ID && (

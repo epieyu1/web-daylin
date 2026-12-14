@@ -1,0 +1,75 @@
+name: CI — Dailyn Boutique
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  audit-test-and-build:
+    name: Seguridad, Auditoría (Gates 1-5), Lint, Build y Smoke Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies cleanly
+        run: npm ci
+
+      - name: Security audit (zero high/critical vulnerabilities)
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Run Audit Quality Gates (Gates 1-5)
+        run: npm run verify
+
+      - name: Run TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Smoke test HTTP routes, security headers, SEO/GEO & Instagram
+        run: |
+          nohup npm run start -- --port 3210 > /tmp/next-ci.log 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3210/ > /dev/null 2>&1; then
+              break
+            fi
+            sleep 0.5
+          done
+
+          for route in "/" "/tienda" "/coleccion/conjunto-sastre-carmin" "/coleccion/blusa-saten-mostaza" "/envios" "/preguntas" "/legales/privacidad" "/robots.txt" "/sitemap.xml" "/llms.txt"; do
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:3210${route}")
+            echo "GET ${route} -> ${STATUS}"
+            test "${STATUS}" = "200"
+          done
+
+          HEADERS=$(curl -sI http://127.0.0.1:3210/)
+          echo "${HEADERS}" | grep -qi "content-security-policy:"
+          echo "${HEADERS}" | grep -qi "x-content-type-options: nosniff"
+
+          HOME_HTML=$(curl -fsS http://127.0.0.1:3210/)
+          echo "${HOME_HTML}" | grep -q "https://www.instagram.com/dailinsboutique/"
+          echo "${HOME_HTML}" | grep -q "application/ld+json"

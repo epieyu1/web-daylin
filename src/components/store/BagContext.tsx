@@ -37,8 +37,8 @@ interface BagContextValue {
 }
 
 const BagContext = createContext<BagContextValue | null>(null);
-const STORAGE_KEY = "daily_boutique_bag_v1";
-const LEGACY_STORAGE_KEY = "dailyn_boutique_bag_v1";
+const STORAGE_KEY = "dailyn_boutique_bag_v1";
+const LEGACY_STORAGE_KEY = "daily_boutique_bag_v1";
 const FREE_SHIPPING_COP = 300000;
 const MAX_ITEM_QTY = 20;
 
@@ -242,7 +242,7 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
       dailyBoutique.whatsappNumber.replace(/\D/g, "") || "573000000000";
     if (items.length === 0) {
       return `https://wa.me/${phone}?text=${encodeURIComponent(
-        "Hola Daily Boutique, estoy viendo su colección en la tienda web y quiero hacer una consulta."
+        "Hola Dailyn Boutique, estoy viendo su colección en la tienda web y quiero hacer una consulta."
       )}`;
     }
 
@@ -258,7 +258,7 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
         : "Envío nacional en Colombia";
 
     const fullMessage = [
-      "Hola *Daily Boutique*, armé este pedido desde su tienda web:",
+      "Hola *Dailyn Boutique*, armé este pedido desde su tienda web:",
       "",
       ...lines,
       "",

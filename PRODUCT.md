@@ -1,7 +1,9 @@
 # PRODUCT.md — Dailyn Boutique
 
-## 1. Propósito
+## 1. Propósito y Estado
 **Dailyn Boutique** es una boutique femenina contemporánea enfocada en tops, corsés estructurados, blusas en satén, conjuntos y vestidos por tallas (`XS`, `S`, `M`, `L`), combinando posicionamiento editorial limpio con asesoría y cierre de pedido directo por WhatsApp y envíos nacionales en Colombia.
+
+- **Estado actual:** **Modo Demo activo** (mantenido así hasta indicación explícita del usuario; Instagram oficial confirmado: [@dailinsboutique](https://www.instagram.com/dailinsboutique/)).
 
 ## 2. Catálogo Vigente (14 piezas reales)
 1. **d01** — *Top Malla Dorada* (`Tops`, `$145.000 COP`)
@@ -20,15 +22,15 @@
 14. **d14** — *Top Halter Satín Fucsia* (`Tops`, `$128.000 COP`) — nuevo ingreso
 
 ## 3. Regla de visibilidad
-Las fotografías reales puestas por la propietaria (`isRealPhoto`) lideran el Hero editorial en formato `AVIF` (`d13`, `d08`, `d12`, `d10`, `d11`), la selección destacada en Home (`d08`, `d12`, `d10`, `d11`) y el bloque de historia (`d12`).
+El Hero editorial de campaña usa los 3 banners compuestos en formato `AVIF` (`hero-desktop-01..03.avif` en escritorio `21:9` y `hero-mobile-01..03.avif` en móvil `3:4`, `<= 80 KB`), mientras que las fotografías reales puestas por la propietaria (`isRealPhoto`) lideran la selección destacada en Home (`d08`, `d12`, `d10`, `d11`), el orden destacado de `/tienda` (junto con los nuevos ingresos `d13` y `d14`) y el bloque de historia (`d12`).
 
 ## 4. Arquitectura de Portada y Rutas (Modo Persuade)
-- **Portada (`/`):** 6 bloques con propósito único y ritmo alternado claro/oscuro:
-  1. `SiteHeader` (4 enlaces sin solapamiento: `Inicio`, `Tienda`, `Envíos`, `Contacto` + Bolsa).
-  2. `RunwayShowcaseHero` (`100svh` asimétrico: columna editorial con propósito de marca + fotografía limpia arrastrable en `AVIF` `< 40 KB`, sin degradados sobre la modelo).
-  3. `#seleccion` — 4 piezas destacadas con tarjetas *frameless* táctiles y acceso único a `/tienda`.
-  4. `#siluetas` (superficie oscura) — entrada única por categoría hacia `/tienda?categoria=...`.
-  5. `#historia` (superficie clara) — bloque editorial compacto de marca con `next/image`.
-  6. `#asesoria` (superficie elevada) — cierre de conversión directa por WhatsApp + `SiteFooter`.
+- **Portada (`/`):** 6 bloques con propósito único y ritmo tonal cálido:
+  1. `SiteHeader` (barra fija de `64px` en `--bg-dark` con 4 enlaces sin solapamiento: `Inicio`, `Tienda`, `Envíos`, `Contacto` + Bolsa).
+  2. `RunwayShowcaseHero` (banner editorial responsivo en `AVIF` `<= 80 KB`: `21:9` en escritorio con controles completos y `3:4` vertical + franja inferior limpia en móvil sin flechas ni contador, con fundido cruzado y swipe táctil).
+  3. `#seleccion` (`--bg-primary`) — 4 piezas destacadas con tarjetas *frameless* táctiles y acceso único a `/tienda`.
+  4. `#siluetas` (`--bg-sage-soft`, arena seda suave) — entrada única por categoría hacia `/tienda?categoria=...`.
+  5. `#historia` (`--bg-primary`) — bloque editorial compacto de marca con `next/image`.
+  6. `#asesoria` (`--bg-elevated`) — cierre de conversión directa por WhatsApp + `SiteFooter` (`--bg-dark`).
 - **Catálogo unificado:** `/tienda` concentra filtros, búsqueda y ordenamiento; `/coleccion` redirige a `/tienda`, manteniendo activas las 14 fichas en `/coleccion/[slug]`.
 - **Páginas de soporte:** `/bolsa`, `/envios`, `/preguntas`, `/legales/[doc]` (`datos`, `privacidad`, `cambios`, `terminos`).

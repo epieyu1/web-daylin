@@ -1,0 +1,6 @@
+.env*
+.tmp-review/
+*.tsbuildinfo
+public/images/banners/*.png
+public/images/banners/*.jpeg
+public/images/banners/*.jpg

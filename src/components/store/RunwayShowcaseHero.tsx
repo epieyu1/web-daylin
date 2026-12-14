@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { StrokeText } from "@/components/motion/StrokeText";
 import { dailyBoutique } from "@/content/site";
 
 const SLIDE_DURATION_MS = 5200;
@@ -47,12 +47,61 @@ const BANNER_SLIDES = [
   },
 ] as const;
 
+type HeroStrokeTier = {
+  fontSize: number;
+  fontWeight: number;
+  strokeSolid: number;
+  strokeOutline: number;
+  letterSpacing: number;
+};
+
+function getHeroTier(width: number): HeroStrokeTier {
+  if (width < 768) {
+    return {
+      fontSize: 26,
+      fontWeight: 700,
+      strokeSolid: 1.15,
+      strokeOutline: 1.25,
+      letterSpacing: -0.52,
+    };
+  }
+  if (width < 1024) {
+    return {
+      fontSize: 36,
+      fontWeight: 700,
+      strokeSolid: 1.25,
+      strokeOutline: 1.4,
+      letterSpacing: -0.8,
+    };
+  }
+  if (width < 1440) {
+    return {
+      fontSize: 48,
+      fontWeight: 750,
+      strokeSolid: 1.4,
+      strokeOutline: 1.6,
+      letterSpacing: -1.15,
+    };
+  }
+  return {
+    fontSize: 60,
+    fontWeight: 800,
+    strokeSolid: 1.5,
+    strokeOutline: 1.75,
+    letterSpacing: -1.5,
+  };
+}
+
 export function RunwayShowcaseHero() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [prevIdx, setPrevIdx] = useState<number | null>(null);
   const [cycleKey, setCycleKey] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+  const [preloadRest, setPreloadRest] = useState(false);
+  const [heroTier, setHeroTier] = useState<HeroStrokeTier>(() =>
+    getHeroTier(1280)
+  );
 
   const stageRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef({
@@ -132,6 +181,25 @@ export function RunwayShowcaseHero() {
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [activeIdx, cycleKey, isPaused, isDragging, stepBy]);
+
+  useEffect(() => {
+    const syncTier = () => {
+      const next = getHeroTier(window.innerWidth);
+      setHeroTier((prev) =>
+        prev.fontSize === next.fontSize && prev.fontWeight === next.fontWeight
+          ? prev
+          : next
+      );
+    };
+    syncTier();
+    window.addEventListener("resize", syncTier, { passive: true });
+    return () => window.removeEventListener("resize", syncTier);
+  }, []);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => setPreloadRest(true), 700);
+    return () => window.clearTimeout(id);
+  }, []);
 
   useEffect(() => {
     if (prevIdx === null) return;
@@ -269,73 +337,117 @@ export function RunwayShowcaseHero() {
         className="relative mx-auto w-full max-w-[1600px] select-none touch-pan-y cursor-grab active:cursor-grabbing focus:outline-none md:aspect-[21/9]"
       >
         {/* ============================================================
-            VERSIÓN MÓVIL DEDICADA (< 768px)
-            Foto vertical 3:4 protagonista (~80% del hero) + título compacto
-            dentro del marco superior + franja inferior limpia solo con
-            3 punticos, botón WhatsApp abajo y enlace Ver tienda discreto.
-            Sin flechas ni contador.
+            ESCENARIO FOTOGRÁFICO ÚNICO (<picture> RESPONSIVO)
+            Descarga estrictamente 1 solo banner inicial (45 KB en móvil o
+            58 KB en escritorio), eliminando la doble descarga móvil+desktop.
            ============================================================ */}
-        <div className="md:hidden">
-          <div className="relative aspect-[3/4] w-full overflow-hidden bg-banner-bg">
-            {BANNER_SLIDES.map((slide, idx) => {
-              const isActive = idx === activeIdx;
-              const isOutgoing = idx === prevIdx;
-              const isIncoming = isActive && prevIdx !== null;
+        <div className="relative aspect-[3/4] w-full overflow-hidden bg-banner-bg md:absolute md:inset-0 md:aspect-auto">
+          {BANNER_SLIDES.map((slide, idx) => {
+            const isActive = idx === activeIdx;
+            const isOutgoing = idx === prevIdx;
+            const isIncoming = isActive && prevIdx !== null;
+            const shouldMount = idx === 0 || preloadRest || isActive || isOutgoing;
 
-              return (
-                <div
-                  key={`mob-${slide.id}`}
-                  aria-hidden={!isActive}
-                  className={`hero-slide-layer overflow-hidden ${
-                    isActive
-                      ? isIncoming
-                        ? "z-[2] animate-hero-fade-in"
-                        : "z-[2] opacity-100"
-                      : isOutgoing
-                        ? "z-[1] opacity-100"
-                        : "pointer-events-none z-0 opacity-0"
-                  }`}
-                >
-                  <Image
+            if (!shouldMount) return null;
+
+            return (
+              <div
+                key={slide.id}
+                aria-hidden={!isActive}
+                className={`hero-slide-layer overflow-hidden ${
+                  isActive
+                    ? isIncoming
+                      ? "z-[2] animate-hero-fade-in"
+                      : "z-[2] opacity-100"
+                    : isOutgoing
+                      ? "z-[1] opacity-100"
+                      : "pointer-events-none z-0 opacity-0"
+                }`}
+              >
+                <picture>
+                  <source
+                    media="(min-width: 768px)"
+                    srcSet={slide.desktopSrc}
+                    type="image/avif"
+                  />
+                  <img
                     src={slide.mobileSrc}
                     alt={slide.alt}
-                    fill
-                    unoptimized
-                    priority={idx === 0}
-                    loading="eager"
+                    fetchPriority={idx === 0 ? "high" : "low"}
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    decoding={idx === 0 ? "sync" : "async"}
                     draggable={false}
-                    sizes="100vw"
-                    className="pointer-events-none select-none object-cover object-center"
+                    className="pointer-events-none h-full w-full select-none object-cover object-center"
                   />
-                </div>
-              );
-            })}
+                </picture>
+              </div>
+            );
+          })}
 
-            {/* TÍTULO COMPACTO ENMARCADO EN LA ZONA SUPERIOR DE LA FOTO */}
-            <div className="pointer-events-none absolute top-0 right-[16%] left-[20%] z-10 flex h-[47%] flex-col items-center justify-center text-center">
-              <p className="text-[9.5px] font-semibold uppercase tracking-[0.14em] text-banner-ink-muted">
-                Tallas reales · Atención cercana
-              </p>
+          {/* TÍTULO COMPACTO MÓVIL SIMÉTRICO DENTRO DEL MARCO DE MADERA REAL (19.33%..85.33%, centro 52.3%) */}
+          <div className="pointer-events-none absolute top-[3%] right-[17.7%] left-[22.3%] z-10 flex h-[44%] flex-col items-center justify-center text-center md:hidden">
+            <p className="type-meta text-banner-ink-muted">
+              Tallas reales · Atención cercana
+            </p>
 
-              <h1 className="type-hero mt-2 uppercase text-banner-ink">
-                <span className="block">{activeSlide.solidTitle}</span>
-                <span className="banner-outline-text block">
-                  {activeSlide.outlineTitle}
-                </span>
-              </h1>
+            <h1 className="type-hero mt-2 w-full uppercase text-banner-ink">
+              <span className="sr-only">
+                {activeSlide.solidTitle} {activeSlide.outlineTitle}
+              </span>
+              <StrokeText
+                key={`mob-solid-${activeSlide.id}`}
+                text={activeSlide.solidTitle}
+                strokeColor="var(--banner-ink)"
+                fillColor="var(--banner-ink)"
+                strokeWidth={1.15}
+                drawDuration={1.15}
+                fillDelay={0.12}
+                stagger={0.04}
+                ease="power2.out"
+                trigger="mount"
+                fillMode="wipe"
+                wipeFrom="left"
+                fontSize={26}
+                fontWeight={700}
+                fontFamily="var(--font-display)"
+                letterSpacing={-0.52}
+                align="center"
+                decorative
+              />
+              <StrokeText
+                key={`mob-outline-${activeSlide.id}`}
+                text={activeSlide.outlineTitle}
+                strokeColor="var(--banner-ink)"
+                strokeWidth={1.25}
+                drawDuration={1.35}
+                fillDelay={0.2}
+                stagger={0.045}
+                ease="power2.out"
+                trigger="mount"
+                fillMode="none"
+                fontSize={26}
+                fontWeight={700}
+                fontFamily="var(--font-display)"
+                letterSpacing={-0.52}
+                align="center"
+                decorative
+                className="-mt-1"
+              />
+            </h1>
 
-              <p className="mt-2 max-w-[22ch] text-[12.5px] font-medium leading-snug text-banner-ink-muted">
-                {activeSlide.subtitle}
-              </p>
-            </div>
+            <p className="type-body mt-2 max-w-[22ch] leading-snug text-banner-ink-muted">
+              {activeSlide.subtitle}
+            </p>
           </div>
+        </div>
 
-          {/* FRANJA INFERIOR LIMPIA: 3 PUNTICOS + BOTÓN WHATSAPP ABAJO + VER TIENDA DISCRETO */}
-          <div
-            onPointerDown={(e) => e.stopPropagation()}
-            onTouchStart={(e) => e.stopPropagation()}
-            className="relative z-10 flex w-full flex-col items-center bg-banner-surface px-5 pt-3.5 pb-5 text-center"
-          >
+        {/* FRANJA INFERIOR MÓVIL LIMPIA ALINEADA A .container-editorial */}
+        <div
+          onPointerDown={(e) => e.stopPropagation()}
+          onTouchStart={(e) => e.stopPropagation()}
+          className="relative z-10 w-full bg-banner-surface md:hidden"
+        >
+          <div className="container-editorial flex flex-col items-center pt-3.5 pb-5 text-center">
             <div
               className="mb-3.5 flex items-center justify-center gap-2"
               role="tablist"
@@ -365,7 +477,7 @@ export function RunwayShowcaseHero() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2.5 border border-banner-ink bg-transparent px-6 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-banner-ink transition-[background-color,color,transform] duration-200 hover:bg-banner-ink hover:text-banner-surface active:scale-[0.97]"
+              className="type-meta inline-flex min-h-[44px] w-full items-center justify-center gap-2.5 border border-banner-ink bg-transparent px-6 text-banner-ink transition-[background-color,color,transform] duration-200 hover:bg-banner-ink hover:text-banner-surface active:scale-[0.97]"
             >
               <span>Pedir por WhatsApp</span>
               <span aria-hidden="true">→</span>
@@ -373,7 +485,7 @@ export function RunwayShowcaseHero() {
 
             <Link
               href="/tienda"
-              className="mt-2.5 inline-flex min-h-[32px] items-center gap-1 border-b border-banner-ink/30 px-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-banner-ink-muted transition-colors hover:border-banner-accent hover:text-banner-accent"
+              className="type-meta mt-2.5 inline-flex min-h-[32px] items-center gap-1 border-b border-banner-ink/30 px-1 text-banner-ink-muted transition-colors hover:border-banner-accent hover:text-banner-accent"
             >
               <span>Ver tienda</span>
               <span aria-hidden="true">↗</span>
@@ -381,141 +493,147 @@ export function RunwayShowcaseHero() {
           </div>
         </div>
 
-        {/* ============================================================
-            VERSIÓN ESCRITORIO 21:9 EXACTA (>= 768px)
-           ============================================================ */}
-        <div className="hidden md:absolute md:inset-0 md:block md:overflow-hidden md:bg-banner-bg">
-          {BANNER_SLIDES.map((slide, idx) => {
-            const isActive = idx === activeIdx;
-            const isOutgoing = idx === prevIdx;
-            const isIncoming = isActive && prevIdx !== null;
-
-            return (
-              <div
-                key={`desk-${slide.id}`}
-                aria-hidden={!isActive}
-                className={`hero-slide-layer overflow-hidden ${
-                  isActive
-                    ? isIncoming
-                      ? "z-[2] animate-hero-fade-in"
-                      : "z-[2] opacity-100"
-                    : isOutgoing
-                      ? "z-[1] opacity-100"
-                      : "pointer-events-none z-0 opacity-0"
-                }`}
-              >
-                <Image
-                  src={slide.desktopSrc}
-                  alt={slide.alt}
-                  fill
-                  unoptimized
-                  priority={idx === 0}
-                  loading="eager"
-                  draggable={false}
-                  sizes="100vw"
-                  className="pointer-events-none select-none object-cover object-center"
-                />
-              </div>
-            );
-          })}
-        </div>
-
-        <div
-          onPointerDown={(e) => e.stopPropagation()}
-          onTouchStart={(e) => e.stopPropagation()}
-          className="hidden md:absolute md:inset-y-0 md:left-0 md:z-10 md:flex md:w-[52%] md:flex-col md:items-start md:justify-center md:bg-transparent md:px-12 md:py-10 md:text-left lg:px-16"
-        >
-          <p className="flex flex-wrap items-center justify-start gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-banner-ink-muted">
-            <span>Tallas reales</span>
-            <span aria-hidden="true" className="opacity-45">
-              |
-            </span>
-            <span>Atención cercana</span>
-            <span aria-hidden="true" className="opacity-45">
-              |
-            </span>
-            <span>Pide por WhatsApp</span>
-          </p>
-
-          <h1 className="type-hero mt-3 uppercase text-banner-ink">
-            <span className="block">{activeSlide.solidTitle}</span>
-            <span className="banner-outline-text block">
-              {activeSlide.outlineTitle}
-            </span>
-          </h1>
-
-          <p className="mt-3.5 max-w-[32ch] text-[15px] font-medium leading-snug text-banner-ink-muted lg:text-[16.5px]">
-            {activeSlide.subtitle}
-          </p>
-
-          <div className="mt-6 flex flex-row items-center gap-4">
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2.5 border border-banner-ink bg-transparent px-6 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-banner-ink transition-[background-color,color,transform] duration-200 hover:bg-banner-ink hover:text-banner-surface active:scale-[0.97]"
-            >
-              <span>Pedir por WhatsApp</span>
-              <span aria-hidden="true">→</span>
-            </a>
-
-            <Link
-              href="/tienda"
-              className="inline-flex min-h-[44px] items-center gap-1.5 border-b border-banner-ink/35 px-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-banner-ink transition-colors hover:border-banner-accent hover:text-banner-accent"
-            >
-              <span>Ver tienda</span>
-              <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-
-          {/* CONTROLES DE ESCRITORIO */}
-          <div className="mt-6 flex items-center justify-start gap-3">
-            <button
-              type="button"
-              onClick={() => stepBy(-1)}
-              aria-label="Banner anterior"
-              className="inline-flex size-10 items-center justify-center rounded-full border border-banner-ink/25 bg-banner-surface/80 text-sm text-banner-ink transition-[background-color,color,transform] duration-150 hover:bg-banner-ink hover:text-banner-surface active:scale-[0.95] cursor-pointer"
-            >
-              <span aria-hidden="true">←</span>
-            </button>
-
+        {/* CAPA TEXTUAL DE TABLET / LAPTOP / ESCRITORIO ANCLADA AL EJE EXACTO DE .container-editorial */}
+        <div className="hidden md:pointer-events-none md:absolute md:inset-0 md:z-10 md:flex md:items-center">
+          <div className="container-editorial">
             <div
-              className="flex items-center gap-1.5"
-              role="tablist"
-              aria-label="Seleccionar diapositiva del banner"
+              onPointerDown={(e) => e.stopPropagation()}
+              onTouchStart={(e) => e.stopPropagation()}
+              className="pointer-events-auto flex w-[50%] flex-col items-start justify-center py-6 text-left lg:w-[48%]"
             >
-              {BANNER_SLIDES.map((slide, idx) => {
-                const active = idx === activeIdx;
-                return (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    aria-label={`Ver banner ${slide.num}: ${slide.solidTitle} ${slide.outlineTitle}`}
-                    onClick={() => goTo(idx)}
-                    className={`h-2 rounded-full transition-[width,background-color] duration-300 cursor-pointer ${
-                      active
-                        ? "w-7 bg-banner-ink"
-                        : "w-2 bg-banner-ink/25 hover:bg-banner-ink/50"
-                    }`}
-                  />
-                );
-              })}
+              <p className="type-meta flex flex-wrap items-center justify-start gap-x-2 gap-y-1 text-banner-ink-muted">
+                <span>Tallas reales</span>
+                <span aria-hidden="true" className="opacity-45">
+                  |
+                </span>
+                <span>Atención cercana</span>
+                <span aria-hidden="true" className="opacity-45">
+                  |
+                </span>
+                <span>Pide por WhatsApp</span>
+              </p>
+
+              <h1 className="type-hero mt-2.5 w-full uppercase text-banner-ink lg:mt-3">
+                <span className="sr-only">
+                  {activeSlide.solidTitle} {activeSlide.outlineTitle}
+                </span>
+                <StrokeText
+                  key={`desk-solid-${activeSlide.id}-${heroTier.fontSize}`}
+                  text={activeSlide.solidTitle}
+                  strokeColor="var(--banner-ink)"
+                  fillColor="var(--banner-ink)"
+                  strokeWidth={heroTier.strokeSolid}
+                  drawDuration={1.3}
+                  fillDelay={0.15}
+                  stagger={0.045}
+                  ease="power2.out"
+                  trigger="mount"
+                  fillMode="wipe"
+                  wipeFrom="left"
+                  fontSize={heroTier.fontSize}
+                  fontWeight={heroTier.fontWeight}
+                  fontFamily="var(--font-display)"
+                  letterSpacing={heroTier.letterSpacing}
+                  hoverRedraw
+                  align="left"
+                  decorative
+                />
+                <StrokeText
+                  key={`desk-outline-${activeSlide.id}-${heroTier.fontSize}`}
+                  text={activeSlide.outlineTitle}
+                  strokeColor="var(--banner-ink)"
+                  strokeWidth={heroTier.strokeOutline}
+                  drawDuration={1.5}
+                  fillDelay={0.2}
+                  stagger={0.05}
+                  ease="power2.out"
+                  trigger="mount"
+                  fillMode="none"
+                  fontSize={heroTier.fontSize}
+                  fontWeight={heroTier.fontWeight}
+                  fontFamily="var(--font-display)"
+                  letterSpacing={heroTier.letterSpacing}
+                  hoverRedraw
+                  align="left"
+                  decorative
+                  className="-mt-1 lg:-mt-1.5"
+                />
+              </h1>
+
+              <p className="type-body mt-3 max-w-[34ch] leading-snug text-banner-ink-muted">
+                {activeSlide.subtitle}
+              </p>
+
+              <div className="mt-5 flex flex-row flex-wrap items-center gap-4 lg:mt-6">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="type-meta inline-flex min-h-[44px] items-center justify-center gap-2.5 border border-banner-ink bg-transparent px-6 text-banner-ink transition-[background-color,color,transform] duration-200 hover:bg-banner-ink hover:text-banner-surface active:scale-[0.97] lg:min-h-[46px]"
+                >
+                  <span>Pedir por WhatsApp</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+
+                <Link
+                  href="/tienda"
+                  className="type-meta inline-flex min-h-[44px] items-center gap-1.5 border-b border-banner-ink/35 px-1 text-banner-ink transition-colors hover:border-banner-accent hover:text-banner-accent"
+                >
+                  <span>Ver tienda</span>
+                  <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
+
+              {/* CONTROLES DE ESCRITORIO */}
+              <div className="mt-5 flex items-center justify-start gap-3 lg:mt-6">
+                <button
+                  type="button"
+                  onClick={() => stepBy(-1)}
+                  aria-label="Banner anterior"
+                  className="type-ui inline-flex size-10 items-center justify-center rounded-full border border-banner-ink/25 bg-banner-surface/80 text-banner-ink transition-[background-color,color,transform] duration-150 hover:bg-banner-ink hover:text-banner-surface active:scale-[0.95] cursor-pointer"
+                >
+                  <span aria-hidden="true">←</span>
+                </button>
+
+                <div
+                  className="flex items-center gap-1.5"
+                  role="tablist"
+                  aria-label="Seleccionar diapositiva del banner"
+                >
+                  {BANNER_SLIDES.map((slide, idx) => {
+                    const active = idx === activeIdx;
+                    return (
+                      <button
+                        key={slide.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        aria-label={`Ver banner ${slide.num}: ${slide.solidTitle} ${slide.outlineTitle}`}
+                        onClick={() => goTo(idx)}
+                        className={`h-2 rounded-full transition-[width,background-color] duration-300 cursor-pointer ${
+                          active
+                            ? "w-7 bg-banner-ink"
+                            : "w-2 bg-banner-ink/25 hover:bg-banner-ink/50"
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => stepBy(1)}
+                  aria-label="Siguiente banner"
+                  className="type-ui inline-flex size-10 items-center justify-center rounded-full border border-banner-ink/25 bg-banner-surface/80 text-banner-ink transition-[background-color,color,transform] duration-150 hover:bg-banner-ink hover:text-banner-surface active:scale-[0.95] cursor-pointer"
+                >
+                  <span aria-hidden="true">→</span>
+                </button>
+
+                <span className="type-meta ml-1 text-banner-ink-muted tabular-nums">
+                  {activeSlide.num} / 0{total}
+                </span>
+              </div>
             </div>
-
-            <button
-              type="button"
-              onClick={() => stepBy(1)}
-              aria-label="Siguiente banner"
-              className="inline-flex size-10 items-center justify-center rounded-full border border-banner-ink/25 bg-banner-surface/80 text-sm text-banner-ink transition-[background-color,color,transform] duration-150 hover:bg-banner-ink hover:text-banner-surface active:scale-[0.95] cursor-pointer"
-            >
-              <span aria-hidden="true">→</span>
-            </button>
-
-            <span className="ml-1 text-[11px] font-semibold tracking-[0.12em] text-banner-ink-muted tabular-nums">
-              {activeSlide.num} / 0{total}
-            </span>
           </div>
         </div>
       </div>

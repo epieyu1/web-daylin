@@ -26,10 +26,10 @@ function DesktopNavLinks() {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`relative py-1 text-[13px] tracking-[0.01em] transition-colors ${
+            className={`type-ui relative py-1 tracking-[0.01em] transition-colors ${
               active
                 ? "font-semibold text-text-on-dark after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:bg-accent-light"
-                : "font-medium text-text-on-dark/75 hover:text-text-on-dark"
+                : "text-text-on-dark/78 hover:text-text-on-dark"
             }`}
           >
             {item.label}
@@ -67,19 +67,46 @@ export function SiteHeader() {
             aria-label="Dailyn Boutique — Inicio"
             className="shrink-0"
           >
-            <BrandLogo variant="dark-bg" size="md" />
+            <BrandLogo variant="dark-bg" size="md" trigger="mount" replayOnHover />
           </Link>
 
           <nav
             aria-label="Principal"
-            className="hidden items-center gap-9 lg:flex"
+            className="hidden items-center gap-7 md:flex lg:gap-9"
           >
             <Suspense fallback={null}>
               <DesktopNavLinks />
             </Suspense>
           </nav>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1 sm:gap-1.5">
+            {dailyBoutique.instagramUrl && (
+              <a
+                href={dailyBoutique.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Instagram oficial de Dailyn Boutique (${dailyBoutique.handle})`}
+                title={`Instagram ${dailyBoutique.handle}`}
+                className="flex size-11 items-center justify-center rounded-full text-text-on-dark/85 transition-colors hover:bg-text-on-dark/10 hover:text-text-on-dark"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" />
+                </svg>
+              </a>
+            )}
+
             <button
               type="button"
               data-bag-trigger
@@ -101,7 +128,7 @@ export function SiteHeader() {
                 <path d="M6 8h12l1 12H5L6 8Z" />
                 <path d="M9 8V6a3 3 0 0 1 6 0v2" />
               </svg>
-              <span className="absolute right-1 top-1 flex min-w-[17px] items-center justify-center rounded-full bg-accent-warm px-1 py-0.5 text-[9.5px] leading-none font-semibold text-text-on-dark tabular-nums">
+              <span className="type-meta absolute right-1 top-1 flex min-w-[17px] items-center justify-center rounded-full bg-accent-warm px-1 py-0.5 leading-none tracking-normal text-text-on-dark tabular-nums">
                 {totalCount}
               </span>
             </button>
@@ -111,7 +138,7 @@ export function SiteHeader() {
               onClick={() => setMobileOpen(true)}
               aria-label="Abrir menú móvil"
               aria-expanded={mobileOpen}
-              className="flex size-11 items-center justify-center rounded-full text-text-on-dark transition-colors hover:bg-text-on-dark/10 lg:hidden cursor-pointer"
+              className="flex size-11 items-center justify-center rounded-full text-text-on-dark transition-colors hover:bg-text-on-dark/10 md:hidden cursor-pointer"
             >
               <svg
                 width="20"
@@ -133,7 +160,7 @@ export function SiteHeader() {
       </header>
 
       <div
-        className={`fixed inset-0 z-50 transition-opacity duration-300 lg:hidden ${
+        className={`fixed inset-0 z-50 overflow-hidden transition-opacity duration-300 md:hidden ${
           mobileOpen
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none opacity-0"
@@ -157,8 +184,8 @@ export function SiteHeader() {
           <div>
             <div className="flex items-center justify-between pb-6">
               <div>
-                <BrandLogo variant="light-bg" size="sm" />
-                <p className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-text-muted">
+                <BrandLogo variant="light-bg" size="sm" animated={false} />
+                <p className="type-meta mt-1.5 text-text-muted">
                   {dailyBoutique.city}
                 </p>
               </div>
@@ -166,7 +193,7 @@ export function SiteHeader() {
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Cerrar menú"
-                className="flex size-10 items-center justify-center rounded-full border border-bg-dark/12 bg-bg-primary text-[13px] text-text-primary transition-colors hover:bg-bg-dark hover:text-text-on-dark cursor-pointer"
+                className="type-ui flex size-10 items-center justify-center rounded-full border border-bg-dark/12 bg-bg-primary text-text-primary transition-colors hover:bg-bg-dark hover:text-text-on-dark cursor-pointer"
               >
                 ✕
               </button>
@@ -185,10 +212,10 @@ export function SiteHeader() {
                   onClick={() => setMobileOpen(false)}
                   className="group flex min-h-[44px] items-baseline justify-between py-2.5 text-text-primary transition-colors hover:text-accent"
                 >
-                  <span className="font-display text-[18px] font-semibold tracking-[-0.015em] leading-none">
+                  <span className="display-m leading-none">
                     {item.label}
                   </span>
-                  <span className="text-[11px] font-medium tracking-[0.1em] text-text-muted tabular-nums group-hover:text-accent">
+                  <span className="type-meta text-text-muted tabular-nums group-hover:text-accent">
                     {item.index}
                   </span>
                 </Link>
@@ -198,10 +225,10 @@ export function SiteHeader() {
                 onClick={() => setMobileOpen(false)}
                 className="group flex min-h-[44px] items-baseline justify-between py-2.5 text-text-primary transition-colors hover:text-accent"
               >
-                <span className="font-display text-[18px] font-semibold tracking-[-0.015em] leading-none">
+                <span className="display-m leading-none">
                   Mi bolsa ({totalCount})
                 </span>
-                <span className="text-[11px] font-medium tracking-[0.1em] text-text-muted tabular-nums group-hover:text-accent">
+                <span className="type-meta text-text-muted tabular-nums group-hover:text-accent">
                   05
                 </span>
               </Link>
@@ -220,35 +247,37 @@ export function SiteHeader() {
             </a>
 
             <div className="mt-4 flex items-center justify-between">
-              <span className="text-[11px] font-medium tracking-[0.04em] text-text-muted">
-                {dailyBoutique.handle}
+              <span className="type-meta text-text-muted">
+                {dailyBoutique.handle || "Atención directa · Colombia"}
               </span>
               <div className="flex items-center gap-2.5">
-                <a
-                  href={dailyBoutique.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram de Dailyn Boutique"
-                  className="flex size-9 items-center justify-center rounded-full text-white"
-                  style={{
-                    background:
-                      "radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%)",
-                  }}
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    aria-hidden="true"
+                {dailyBoutique.instagramUrl && (
+                  <a
+                    href={dailyBoutique.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram de Dailyn Boutique"
+                    className="flex size-9 items-center justify-center rounded-full text-white"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%)",
+                    }}
                   >
-                    <rect x="3" y="3" width="18" height="18" rx="5" />
-                    <circle cx="12" cy="12" r="4" />
-                    <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
-                  </svg>
-                </a>
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      aria-hidden="true"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+                    </svg>
+                  </a>
+                )}
                 <a
                   href={waHref}
                   target="_blank"

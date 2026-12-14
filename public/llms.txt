@@ -1,26 +1,41 @@
 # Dailyn Boutique
 
-> Boutique femenina contemporánea especializada en tops, corsés estructurados, blusas en satén, conjuntos y vestidos listos para envío nacional en Colombia, con asesoría directa por WhatsApp.
+> Boutique femenina contemporánea en Colombia especializada en tops, corsés estructurados, blusas en satén, conjuntos sastre y vestidos por tallas (XS, S, M, L), con asesoría personalizada por WhatsApp y envíos nacionales a todo el país.
 
-## Páginas principales
-- [Inicio](/) — Portada editorial: hero de campaña, selección destacada, exploración por silueta, historia de marca y asesoría de talla por WhatsApp.
-- [Tienda](/tienda) — Catálogo unificado de 14 piezas con filtros por categoría, búsqueda y ordenamiento por precio.
-- [Bolsa](/bolsa) — Resumen de pedido y cierre directo por WhatsApp.
-- [Envíos](/envios) — Cobertura nacional, tiempos y despacho en Colombia.
-- [Preguntas](/preguntas) — Guía de tallas, cuidados y medios de pago.
+## Identidad y Canales Oficiales
+- Marca oficial: Dailyn Boutique
+- Instagram oficial: [@dailinsboutique](https://www.instagram.com/dailinsboutique/)
+- WhatsApp de atención y pedidos: +57 350 786 2191
+- Correo electrónico: contacto@dailynboutique.co
+- Horario de atención: Lunes a sábado · 9:00 a. m. a 7:00 p. m. (hora Colombia)
+- Cobertura de envíos: Todo el territorio de Colombia (envío nacional gratis en compras iguales o superiores a $300.000 COP)
+- Medios de pago aceptados: Nequi, DaviPlata, Bancolombia, Visa y Mastercard
+- Guía de tallas (cm):
+  - XS: Busto 80–84 · Cintura 60–64 · Cadera 86–90
+  - S: Busto 85–89 · Cintura 65–69 · Cadera 91–95
+  - M: Busto 90–95 · Cintura 70–75 · Cadera 96–101
+  - L: Busto 96–102 · Cintura 76–82 · Cadera 102–108
 
-## Catálogo activo
-- Top Malla Dorada ($145.000 COP)
-- Top Malla Plateada ($149.000 COP)
-- Corsé Encaje Romántico ($168.000 COP)
-- Top Translúcido Noir ($135.000 COP)
-- Vestido Corsé Pedrería ($215.000 COP)
-- Conjunto Sastre Carmín ($245.000 COP)
-- Top Peplum Botánico ($138.000 COP)
-- Blusa Aurora ($155.000 COP)
-- Blusa Satén Mostaza Studio ($155.000 COP)
-- Blusa Satén Oliva ($155.000 COP)
-- Crop Top Anudado Leopardo ($129.000 COP)
-- Top Halter Coral ($132.000 COP)
-- Top Bikini Rib Rojo ($125.000 COP) — nuevo ingreso
-- Top Halter Satín Fucsia ($128.000 COP) — nuevo ingreso
+## Páginas Principales
+- [Inicio](/) — Portada editorial: hero de campaña, piezas destacadas, exploración por silueta, historia de marca y asesoría de talla por WhatsApp.
+- [Tienda](/tienda) — Catálogo unificado de 14 piezas con filtros por categoría (Tops, Corsés, Blusas, Conjuntos, Vestidos) y ordenamiento por precio.
+- [Envíos y entregas](/envios) — Condiciones de despacho certificado y seguimiento nacional en Colombia.
+- [Preguntas frecuentes y Guía de tallas](/preguntas) — Proceso de pedido, tabla oficial de medidas XS–L y métodos de pago.
+- [Cambios y garantías](/legales/cambios) — Política de cambios de talla.
+- [Política de privacidad](/legales/privacidad) y [Tratamiento de datos Ley 1581](/legales/datos).
+
+## Catálogo Vigente (14 piezas en tallas XS–L · Moneda: COP)
+- [Top Malla Dorada](/coleccion/top-malla-dorada) — Tops · $145.000 COP · Malla metálica ligera con forro suave y tirantes de cadena.
+- [Top Malla Plateada](/coleccion/top-malla-plateada) — Tops · $149.000 COP · Malla metálica flexible en plata espejo con escote barco drapeado.
+- [Corsé Encaje Romántico](/coleccion/corse-encaje-romantico) — Corsés · $168.000 COP · Encaje floral y tul estructurado con varillas vistas y mangas farol.
+- [Top Translúcido Noir](/coleccion/top-translucido-noir) — Tops · $135.000 COP · Tul elástico semitransparente de manga larga.
+- [Vestido Corsé Pedrería](/coleccion/vestido-corse-pedreria) — Vestidos · $215.000 COP · Crepé elástico con estructura corsé y escote con pedrería.
+- [Conjunto Sastre Carmín](/coleccion/conjunto-sastre-carmin) — Conjuntos · $245.000 COP · Dos piezas en crepé sastre fluido (blazer corto + pantalón palazzo).
+- [Top Peplum Botánico](/coleccion/top-peplum-botanico) — Tops · $138.000 COP · Popelina de algodón estructurada a un solo hombro con doble volante peplum.
+- [Blusa Aurora](/coleccion/blusa-saten-mostaza) — Blusas · $155.000 COP · Satén sedoso de alta caída en tono ocre mostaza con manga abullonada.
+- [Blusa Satén Mostaza Studio](/coleccion/blusa-saten-mostaza-studio) — Blusas · $155.000 COP · Satén ligero fluido con cuello en V abierto.
+- [Blusa Satén Oliva](/coleccion/blusa-saten-oliva) — Blusas · $155.000 COP · Satén fluido de viscosa en verde oliva con caída natural.
+- [Crop Top Anudado Leopardo](/coleccion/crop-top-anudado-leopardo) — Tops · $129.000 COP · Crepé suave animal print con lazo frontal graduable.
+- [Top Halter Coral](/coleccion/top-halter-coral) — Tops · $132.000 COP · Chalis sedoso coral terracota con cuello halter cruzado.
+- [Top Bikini Rib Rojo](/coleccion/top-bikini-rib-rojo) — Tops · $125.000 COP · Nuevo ingreso en rib elástico rojo cereza con aro en V.
+- [Top Halter Satín Fucsia](/coleccion/top-halter-satin-fucsia) — Tops · $128.000 COP · Nuevo ingreso en satén elástico fucsia con argollas metálicas.

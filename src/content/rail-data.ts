@@ -43,7 +43,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Dorado metálico",
     slug: "top-malla-dorada",
     category: "Tops",
-    collectionName: "Noche · Daily",
+    collectionName: "Noche · Dailyn",
     priceAmount: 145000,
     priceFormatted: "$145.000",
     composition: "Malla metálica ligera con forro suave",
@@ -53,7 +53,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     isRealPhoto: false,
     images: {
       front: "/images/catalog/d01.avif",
-      side: "/images/catalog/d01.webp",
+      side: "/images/catalog/d01.avif",
       wear: "/images/catalog/d01.avif",
     },
     variants: [
@@ -70,7 +70,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Plata espejo",
     slug: "top-malla-plateada",
     category: "Tops",
-    collectionName: "Noche · Daily",
+    collectionName: "Noche · Dailyn",
     priceAmount: 149000,
     priceFormatted: "$149.000",
     composition: "Malla metálica flexible",
@@ -80,7 +80,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     isRealPhoto: false,
     images: {
       front: "/images/catalog/d02.avif",
-      side: "/images/catalog/d02.webp",
+      side: "/images/catalog/d02.avif",
       wear: "/images/catalog/d02.avif",
     },
     variants: [
@@ -97,7 +97,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Negro encaje",
     slug: "corse-encaje-romantico",
     category: "Corsés",
-    collectionName: "Noche · Daily",
+    collectionName: "Noche · Dailyn",
     priceAmount: 168000,
     priceFormatted: "$168.000",
     composition: "Encaje floral y tul estructurado",
@@ -107,7 +107,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     isRealPhoto: false,
     images: {
       front: "/images/catalog/d03.avif",
-      side: "/images/catalog/d03.webp",
+      side: "/images/catalog/d03.avif",
       wear: "/images/catalog/d03.avif",
     },
     variants: [
@@ -124,7 +124,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Negro translúcido",
     slug: "top-translucido-noir",
     category: "Tops",
-    collectionName: "Noche · Daily",
+    collectionName: "Noche · Dailyn",
     priceAmount: 135000,
     priceFormatted: "$135.000",
     composition: "Tul elástico de malla fina",
@@ -134,7 +134,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     isRealPhoto: false,
     images: {
       front: "/images/catalog/d04.avif",
-      side: "/images/catalog/d04.webp",
+      side: "/images/catalog/d04.avif",
       wear: "/images/catalog/d04.avif",
     },
     variants: [
@@ -151,7 +151,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Negro y cristal",
     slug: "vestido-corse-pedreria",
     category: "Vestidos",
-    collectionName: "Gala · Daily",
+    collectionName: "Gala · Dailyn",
     priceAmount: 215000,
     priceFormatted: "$215.000",
     composition: "Crepé elástico con ribete de pedrería",
@@ -161,7 +161,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     isRealPhoto: false,
     images: {
       front: "/images/catalog/d05.avif",
-      side: "/images/catalog/d05.webp",
+      side: "/images/catalog/d05.avif",
       wear: "/images/catalog/d05.avif",
     },
     variants: [
@@ -178,7 +178,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Rojo carmín",
     slug: "conjunto-sastre-carmin",
     category: "Conjuntos",
-    collectionName: "Editorial · Daily",
+    collectionName: "Editorial · Dailyn",
     priceAmount: 245000,
     priceFormatted: "$245.000",
     composition: "Crepé sastre fluido de alta caída",
@@ -188,7 +188,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     isRealPhoto: false,
     images: {
       front: "/images/catalog/d06.avif",
-      side: "/images/catalog/d06.webp",
+      side: "/images/catalog/d06.avif",
       wear: "/images/catalog/d06.avif",
     },
     variants: [
@@ -205,7 +205,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Blanco y verde",
     slug: "top-peplum-botanico",
     category: "Tops",
-    collectionName: "Día · Daily",
+    collectionName: "Día · Dailyn",
     priceAmount: 138000,
     priceFormatted: "$138.000",
     composition: "Popelina de algodón estructurada",
@@ -215,7 +215,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     isRealPhoto: false,
     images: {
       front: "/images/catalog/d07.avif",
-      side: "/images/catalog/d07.webp",
+      side: "/images/catalog/d07.avif",
       wear: "/images/catalog/d07.avif",
     },
     variants: [
@@ -232,7 +232,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Ocre mostaza",
     slug: "blusa-saten-mostaza",
     category: "Blusas",
-    collectionName: "Editorial · Daily",
+    collectionName: "Editorial · Dailyn",
     priceAmount: 155000,
     priceFormatted: "$155.000",
     composition: "Satén sedoso de alta caída",
@@ -242,7 +242,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     isRealPhoto: true,
     images: {
       front: "/images/catalog/d08.avif",
-      side: "/images/catalog/d08.webp",
+      side: "/images/catalog/d08.avif",
       wear: "/images/catalog/d08.avif",
     },
     variants: [
@@ -259,7 +259,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Mostaza cálido",
     slug: "blusa-saten-mostaza-studio",
     category: "Blusas",
-    collectionName: "Día · Daily",
+    collectionName: "Día · Dailyn",
     priceAmount: 155000,
     priceFormatted: "$155.000",
     composition: "Satén sedoso ligero",
@@ -269,7 +269,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     isRealPhoto: true,
     images: {
       front: "/images/catalog/d09.avif",
-      side: "/images/catalog/d09.webp",
+      side: "/images/catalog/d09.avif",
       wear: "/images/catalog/d09.avif",
     },
     variants: [
@@ -286,7 +286,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Verde oliva",
     slug: "blusa-saten-oliva",
     category: "Blusas",
-    collectionName: "Editorial · Daily",
+    collectionName: "Editorial · Dailyn",
     priceAmount: 155000,
     priceFormatted: "$155.000",
     composition: "Satén fluido de viscosa",
@@ -296,7 +296,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     isRealPhoto: true,
     images: {
       front: "/images/catalog/d10.avif",
-      side: "/images/catalog/d10.webp",
+      side: "/images/catalog/d10.avif",
       wear: "/images/catalog/d10.avif",
     },
     variants: [
@@ -313,7 +313,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Animal print",
     slug: "crop-top-anudado-leopardo",
     category: "Tops",
-    collectionName: "Día · Daily",
+    collectionName: "Día · Dailyn",
     priceAmount: 129000,
     priceFormatted: "$129.000",
     composition: "Crepé suave estampado",
@@ -323,7 +323,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     isRealPhoto: true,
     images: {
       front: "/images/catalog/d11.avif",
-      side: "/images/catalog/d11.webp",
+      side: "/images/catalog/d11.avif",
       wear: "/images/catalog/d11.avif",
     },
     variants: [
@@ -340,7 +340,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Coral y arena",
     slug: "top-halter-coral",
     category: "Tops",
-    collectionName: "Día · Daily",
+    collectionName: "Día · Dailyn",
     priceAmount: 132000,
     priceFormatted: "$132.000",
     composition: "Chalis sedoso estampado",
@@ -350,7 +350,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     isRealPhoto: true,
     images: {
       front: "/images/catalog/d12.avif",
-      side: "/images/catalog/d12.webp",
+      side: "/images/catalog/d12.avif",
       wear: "/images/catalog/d12.avif",
     },
     variants: [
@@ -367,7 +367,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Rojo cereza",
     slug: "top-bikini-rib-rojo",
     category: "Tops",
-    collectionName: "Playa · Daily",
+    collectionName: "Playa · Dailyn",
     priceAmount: 125000,
     priceFormatted: "$125.000",
     composition: "Rib elástico de secado rápido",
@@ -378,7 +378,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     isNew: true,
     images: {
       front: "/images/catalog/d13.avif",
-      side: "/images/catalog/d13.webp",
+      side: "/images/catalog/d13.avif",
       wear: "/images/catalog/d13.avif",
     },
     variants: [
@@ -395,7 +395,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     colorLabel: "Fucsia intenso",
     slug: "top-halter-satin-fucsia",
     category: "Tops",
-    collectionName: "Noche · Daily",
+    collectionName: "Noche · Dailyn",
     priceAmount: 128000,
     priceFormatted: "$128.000",
     composition: "Satén elástico de caída fluida",
@@ -406,7 +406,7 @@ export const RAIL_GARMENTS: RailGarment[] = [
     isNew: true,
     images: {
       front: "/images/catalog/d14.avif",
-      side: "/images/catalog/d14.webp",
+      side: "/images/catalog/d14.avif",
       wear: "/images/catalog/d14.avif",
     },
     variants: [

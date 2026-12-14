@@ -51,7 +51,7 @@ export function EditorialSortSelect<T extends string>({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex min-h-[42px] min-w-[168px] items-center justify-between gap-3 rounded-[2px] border border-bg-dark/16 bg-bg-surface px-4 text-[11px] font-semibold uppercase tracking-[0.13em] text-text-primary transition-colors hover:border-bg-dark cursor-pointer"
+        className="type-meta inline-flex min-h-[42px] min-w-[168px] items-center justify-between gap-3 rounded-[2px] border border-bg-dark/16 bg-bg-surface px-4 text-text-primary transition-colors hover:border-bg-dark cursor-pointer"
       >
         <span>{current.label}</span>
         <svg
@@ -88,10 +88,10 @@ export function EditorialSortSelect<T extends string>({
                     onChange(opt.value);
                     setOpen(false);
                   }}
-                  className={`flex min-h-[38px] w-full items-center justify-between gap-3 px-4 text-left text-[11px] uppercase tracking-[0.12em] transition-colors cursor-pointer ${
+                  className={`type-meta flex min-h-[38px] w-full items-center justify-between gap-3 px-4 text-left transition-colors cursor-pointer ${
                     selected
-                      ? "bg-bg-primary font-semibold text-text-primary"
-                      : "text-text-secondary hover:bg-bg-primary hover:text-text-primary"
+                      ? "bg-bg-primary text-text-primary"
+                      : "font-medium text-text-secondary hover:bg-bg-primary hover:text-text-primary"
                   }`}
                 >
                   <span>{opt.label}</span>

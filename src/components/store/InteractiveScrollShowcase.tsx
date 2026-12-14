@@ -93,11 +93,11 @@ export function InteractiveScrollShowcase({
 
   return (
     <div>
-      {/* 1. SELECCIÓN DESTACADA (SUPERFICIE CLARA) */}
+      {/* 1. SELECCIÓN DESTACADA (TRAVERTINO TOSTADO CON TEXTURA ESTUCO) */}
       <section
         id="seleccion"
         aria-label="Selección destacada de Dailyn Boutique"
-        className="scroll-mt-20 bg-bg-primary py-14 md:py-24"
+        className="scroll-mt-20 bg-bg-primary bg-stucco py-14 md:py-24"
       >
         <div className="container-editorial">
           <div className="flex items-end justify-between gap-4 pb-8">
@@ -134,11 +134,11 @@ export function InteractiveScrollShowcase({
         </div>
       </section>
 
-      {/* 2. EXPLORA POR SILUETA (SUPERFICIE SALVIA NIEBLA SUAVE — SIN SATURACIÓN OSCURA) */}
+      {/* 2. EXPLORA POR SILUETA (DURAZNO ARCILLA APASTELADO CON TEXTURA ESTUCO) */}
       <section
         id="siluetas"
         aria-label="Explora por silueta en Dailyn Boutique"
-        className="scroll-mt-20 border-y border-bg-dark/10 bg-bg-sage-soft py-14 text-text-primary md:py-24"
+        className="scroll-mt-20 border-y border-bg-dark/10 bg-bg-sage-soft bg-stucco py-14 text-text-primary md:py-24"
       >
         <div className="container-editorial">
           <div className="flex flex-col justify-between gap-4 pb-8 md:flex-row md:items-end">
@@ -163,7 +163,7 @@ export function InteractiveScrollShowcase({
               <Link key={tile.title} href={tile.href} className="group block">
                 <EditorialCurtain
                   delay={idx * 0.06}
-                  className="relative aspect-[4/5] w-full bg-bg-surface"
+                  className="relative aspect-[4/5] w-full rounded-[6px] bg-bg-surface"
                 >
                   <Image
                     src={tile.image}
@@ -174,10 +174,10 @@ export function InteractiveScrollShowcase({
                   />
                 </EditorialCurtain>
                 <div className="mt-3 flex items-baseline justify-between gap-2 border-b border-bg-dark/15 pb-2.5">
-                  <h3 className="font-display text-[15px] font-semibold tracking-[-0.01em] text-text-primary transition-colors group-hover:text-accent-warm md:text-[17px] lg:text-[18px]">
+                  <h3 className="display-m text-text-primary transition-colors group-hover:text-accent-warm">
                     {tile.title}
                   </h3>
-                  <span className="text-[11px] font-medium text-text-secondary tabular-nums md:text-[12px]">
+                  <span className="type-ui text-text-secondary tabular-nums">
                     {tile.count} →
                   </span>
                 </div>
@@ -187,17 +187,17 @@ export function InteractiveScrollShowcase({
         </div>
       </section>
 
-      {/* 3. NUESTRA HISTORIA (SUPERFICIE CLARA — BLOQUE EDITORIAL COMPACTO) */}
+      {/* 3. NUESTRA HISTORIA (TERRACOTA APASTELADO SUAVE CON TEXTURA ESTUCO) */}
       <section
         id="historia"
         aria-label="Historia de Dailyn Boutique"
-        className="scroll-mt-20 bg-bg-primary py-14 text-text-primary md:py-24"
+        className="scroll-mt-20 bg-bg-elevated bg-stucco py-14 text-text-primary md:py-24"
       >
         <div className="container-editorial grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-5 lg:col-span-5">
             <EditorialCurtain
               parallax
-              className="relative mx-auto aspect-[4/5] w-full max-w-[460px] bg-bg-elevated"
+              className="relative aspect-[4/5] w-full rounded-[6px] bg-bg-elevated"
             >
               <Image
                 src="/images/catalog/d12.avif"
@@ -235,7 +235,7 @@ export function InteractiveScrollShowcase({
               <MagneticButton>
                 <Link
                   href="/tienda"
-                  className="btn-roll bg-bg-dark text-text-on-dark hover:bg-accent"
+                  className="btn-roll rounded-full border border-bg-dark/22 bg-bg-surface/90 text-text-primary hover:border-bg-dark/45 hover:bg-bg-primary"
                 >
                   <span className="btn-roll__mask">
                     <span className="btn-roll__line">Conocer la tienda</span>
@@ -256,11 +256,11 @@ export function InteractiveScrollShowcase({
         </div>
       </section>
 
-      {/* 4. CIERRE DE CONVERSIÓN POR WHATSAPP (SUPERFICIE ELEVADA ANTES DEL FOOTER OSCURO) */}
+      {/* 4. CIERRE DE CONVERSIÓN POR WHATSAPP (TRAVERTINO TOSTADO ANTES DEL FOOTER ESPRESSO) */}
       <section
         id="asesoria"
         aria-label="Asesoría de talla por WhatsApp"
-        className="border-t border-bg-dark/10 bg-bg-elevated py-12 text-text-primary md:py-16"
+        className="border-t border-bg-dark/10 bg-bg-primary bg-stucco py-12 text-text-primary md:py-16"
       >
         <div className="container-editorial flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
@@ -283,7 +283,7 @@ export function InteractiveScrollShowcase({
                 href={conciergeWaHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-roll w-full justify-center bg-bg-dark text-text-on-dark hover:bg-accent sm:w-auto"
+                className="btn-roll w-full justify-center rounded-full border border-bg-dark/18 bg-bg-sage-soft text-text-primary hover:border-accent/45 hover:bg-bg-elevated sm:w-auto"
               >
                 <span className="btn-roll__mask">
                   <span className="btn-roll__line">Consultar por WhatsApp</span>
@@ -302,7 +302,7 @@ export function InteractiveScrollShowcase({
 
             <Link
               href="/preguntas#tallas"
-              className="btn-secondary w-full sm:w-auto"
+              className="btn-secondary w-full rounded-full bg-bg-surface/85 sm:w-auto"
             >
               Guía de tallas
             </Link>

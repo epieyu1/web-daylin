@@ -113,11 +113,11 @@ function TiendaContent() {
             <div className="flex flex-wrap items-center gap-3">
               <Link href="/bolsa" className="btn-secondary">
                 <span>Mi bolsa</span>
-                <span className="rounded-[2px] bg-bg-dark px-1.5 py-0.5 text-[10.5px] font-semibold leading-none text-text-on-dark tabular-nums">
+                <span className="type-meta rounded-[2px] bg-bg-dark px-1.5 py-0.5 leading-none tracking-normal text-text-on-dark tabular-nums">
                   {totalCount}
                 </span>
               </Link>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-text-muted tabular-nums">
+              <span className="type-meta text-text-muted tabular-nums">
                 {filtered.length} {filtered.length === 1 ? "pieza" : "piezas"}
               </span>
             </div>
@@ -138,7 +138,7 @@ function TiendaContent() {
                     onClick={() =>
                       runViewTransition(() => setActiveCategory(cat))
                     }
-                    className={`min-h-[38px] shrink-0 rounded-[2px] px-4 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                    className={`type-meta min-h-[38px] shrink-0 rounded-[2px] px-4 transition-colors cursor-pointer ${
                       active
                         ? "bg-bg-dark text-text-on-dark"
                         : "border border-bg-dark/12 bg-bg-surface text-text-secondary hover:border-bg-dark/35"
@@ -166,7 +166,7 @@ function TiendaContent() {
 
           <div
             style={{ viewTransitionName: "catalog-grid" }}
-            className="mt-8 grid grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-4"
+            className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-4"
           >
             {filtered.map((g, idx) => (
               <CatalogProductCard

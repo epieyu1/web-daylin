@@ -32,39 +32,22 @@ export function EditorialCurtain({
     if (!frame || !inner) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      gsap.set(frame, { clipPath: "inset(0% 0% 0% 0%)" });
       gsap.set(inner, { scale: 1, yPercent: 0 });
       return;
     }
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        frame,
-        { clipPath: "inset(12% 0% 0% 0%)" },
-        {
-          clipPath: "inset(0% 0% 0% 0%)",
-          duration: 0.85,
-          delay,
-          ease: "expo.out",
-          scrollTrigger: {
-            trigger: frame,
-            start: "top 88%",
-            once: true,
-          },
-        }
-      );
-
-      gsap.fromTo(
         inner,
-        { scale: 1.07 },
+        { scale: 1.03 },
         {
           scale: 1,
-          duration: 1.05,
+          duration: 0.9,
           delay,
           ease: "expo.out",
           scrollTrigger: {
             trigger: frame,
-            start: "top 88%",
+            start: "top 90%",
             once: true,
           },
         }

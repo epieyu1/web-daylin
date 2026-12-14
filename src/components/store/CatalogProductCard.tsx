@@ -62,12 +62,12 @@ export function CatalogProductCard({
 
   return (
     <article className="product-card-cq card-enter group flex flex-col">
-      {/* Fotografía limpia 3:4 sin botones que tapen la prenda */}
+      {/* Fotografía limpia 4:5 sobre marfil seda cálido con borde sutil */}
       <div
         ref={mediaRef}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className="relative aspect-[3/4] w-full select-none overflow-hidden bg-bg-elevated"
+        className="relative aspect-[4/5] w-full select-none overflow-hidden rounded-[6px] bg-bg-surface"
       >
         <Link
           href={`/coleccion/${garment.slug}`}
@@ -93,10 +93,68 @@ export function CatalogProductCard({
 
         {/* Etiqueta discreta Nuevo */}
         {garment.isNew && (
-          <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-[2px] bg-bg-surface/92 px-2 py-0.5 text-[8.5px] font-semibold uppercase tracking-[0.14em] text-text-primary md:left-2.5 md:top-2.5">
+          <span className="type-meta pointer-events-none absolute left-2 top-2 z-10 rounded-[2px] bg-bg-surface/92 px-2 py-0.5 text-text-primary md:left-2.5 md:top-2.5">
             Nuevo
           </span>
         )}
+
+        {/* Accesos rápidos discretos sobre la esquina superior derecha para liberar 100% del ancho de texto */}
+        <div className="absolute right-2 top-2 z-10 flex items-center gap-1.5 md:right-2.5 md:top-2.5">
+          <button
+            type="button"
+            onClick={() =>
+              setActionMode((curr) => (curr === "bag" ? null : "bag"))
+            }
+            aria-expanded={actionMode === "bag"}
+            aria-label={`Añadir ${garment.title} a la bolsa`}
+            title={addedSize ? `Añadida talla ${addedSize}` : "Añadir a la bolsa"}
+            className={`flex size-8 items-center justify-center rounded-full border backdrop-blur-xs transition-[transform,background-color,color,border-color] duration-150 active:scale-[0.95] cursor-pointer ${
+              addedSize || actionMode === "bag"
+                ? "border-accent-warm bg-accent-warm text-text-on-dark"
+                : "border-bg-dark/14 bg-bg-surface/88 text-text-secondary hover:border-bg-dark hover:bg-bg-dark hover:text-text-on-dark"
+            }`}
+          >
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 8h12l1 12H5L6 8Z" />
+              <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            onClick={() =>
+              onQuickLook ? onQuickLook(garment) : onOrder(garment, defaultSize)
+            }
+            aria-label={`Vista rápida de ${garment.title}`}
+            title="Vista rápida"
+            className="flex size-8 items-center justify-center rounded-full border border-bg-dark/14 bg-bg-surface/88 text-text-secondary backdrop-blur-xs transition-[transform,background-color,color,border-color] duration-150 hover:border-bg-dark hover:bg-bg-dark hover:text-text-on-dark active:scale-[0.95] cursor-pointer"
+          >
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
 
         {/* Selector de talla al pulsar Pedir o Bolsa */}
         {actionMode && (
@@ -107,19 +165,19 @@ export function CatalogProductCard({
                 ? `Elegir talla para pedir ${garment.title} por WhatsApp`
                 : `Elegir talla para añadir ${garment.title} a la bolsa`
             }
-            className="size-drawer-enter absolute inset-x-1.5 bottom-1.5 z-10 rounded-[2px] border border-bg-dark/15 bg-bg-surface/96 p-1.5 backdrop-blur-md md:inset-x-2 md:bottom-2 md:p-2"
+            className="size-drawer-enter absolute inset-x-1.5 bottom-1.5 z-10 rounded-[4px] border border-bg-dark/15 bg-bg-surface/96 p-1.5 backdrop-blur-md md:inset-x-2 md:bottom-2 md:p-2"
           >
             <div className="mb-1.5 flex items-center justify-between gap-1 px-0.5">
-              <span className="text-[9px] font-semibold uppercase tracking-[0.1em] text-text-muted md:text-[9.5px]">
+              <span className="type-meta text-text-muted">
                 {actionMode === "order"
-                  ? "Pedir por WhatsApp:"
-                  : "Añadir a bolsa:"}
+                  ? "Elige tu talla:"
+                  : "Talla para tu bolsa:"}
               </span>
               <button
                 type="button"
                 onClick={() => setActionMode(null)}
                 aria-label="Cerrar selector de talla"
-                className="flex size-5 items-center justify-center text-[10px] text-text-muted hover:text-text-primary cursor-pointer"
+                className="type-meta flex size-5 items-center justify-center text-text-muted hover:text-text-primary cursor-pointer"
               >
                 ✕
               </button>
@@ -136,7 +194,7 @@ export function CatalogProductCard({
                       ? `Pedir talla ${v.size} de ${garment.title}`
                       : `Añadir talla ${v.size} de ${garment.title} a la bolsa`
                   }
-                  className={`min-h-[32px] rounded-[2px] text-[10.5px] font-semibold transition-[background-color,color,transform] duration-150 active:scale-[0.96] cursor-pointer ${
+                  className={`type-ui min-h-[34px] rounded-[2px] font-semibold transition-[background-color,color,transform] duration-150 active:scale-[0.96] cursor-pointer ${
                     actionMode === "order"
                       ? "bg-bg-primary text-text-primary hover:bg-bg-dark hover:text-text-on-dark"
                       : "bg-bg-primary text-text-primary hover:bg-accent hover:text-text-on-dark"
@@ -150,75 +208,45 @@ export function CatalogProductCard({
         )}
       </div>
 
-      {/* Información de prenda */}
-      <div className="mt-2.5 flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <Link
-            href={`/coleccion/${garment.slug}`}
-            className="type-body-sm block truncate text-text-primary transition-colors hover:text-accent"
-          >
-            {garment.title}
-          </Link>
-          <p className="type-price mt-0.5 text-text-muted">
-            {garment.priceFormatted}
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() =>
-            onQuickLook ? onQuickLook(garment) : onOrder(garment, defaultSize)
-          }
-          aria-label={`Vista rápida de ${garment.title}`}
-          title="Vista rápida"
-          className="flex size-7 shrink-0 items-center justify-center rounded-full border border-bg-dark/12 text-text-secondary transition-[transform,background-color,color] duration-150 hover:bg-bg-dark hover:text-text-on-dark active:scale-[0.95] md:size-8 cursor-pointer"
+      {/* Información de prenda a ancho completo */}
+      <div className="mt-2.5 min-w-0">
+        <Link
+          href={`/coleccion/${garment.slug}`}
+          className="type-body-sm block truncate text-text-primary transition-colors hover:text-accent"
         >
-          <svg
-            width="13"
-            height="13"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
-            <circle cx="12" cy="12" r="3" />
-          </svg>
-        </button>
+          {garment.title}
+        </Link>
+        <p className="type-price mt-0.5 text-text-muted">
+          {garment.priceFormatted}
+        </p>
       </div>
 
-      {/* Acciones principales alineadas al propósito de venta: Pedir (WhatsApp) y Bolsa */}
-      <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+      {/* Botones exclusivos 100% responsive: Comprar + Ver producto */}
+      <div className="card-actions-grid mt-2.5">
         <button
           type="button"
           onClick={() =>
             setActionMode((curr) => (curr === "order" ? null : "order"))
           }
           aria-expanded={actionMode === "order"}
-          aria-label={`Pedir ${garment.title} por WhatsApp`}
-          className="inline-flex min-h-[34px] items-center justify-center rounded-[2px] bg-bg-dark px-2 text-[9.5px] font-semibold uppercase tracking-[0.1em] text-text-on-dark transition-[background-color,transform] duration-150 hover:bg-accent active:scale-[0.97] md:min-h-[36px] md:text-[10.5px] cursor-pointer"
-        >
-          Pedir
-        </button>
-
-        <button
-          type="button"
-          onClick={() =>
-            setActionMode((curr) => (curr === "bag" ? null : "bag"))
-          }
-          aria-expanded={actionMode === "bag"}
-          aria-label={`Añadir ${garment.title} a la bolsa`}
-          className={`inline-flex min-h-[34px] items-center justify-center rounded-[2px] border px-2 text-[9.5px] font-semibold uppercase tracking-[0.1em] transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.97] md:min-h-[36px] md:text-[10.5px] cursor-pointer ${
+          aria-label={`Comprar ${garment.title}`}
+          className={`btn-card-pill border transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.98] ${
             addedSize
-              ? "border-accent-warm bg-accent-warm text-text-on-dark"
-              : "border-bg-dark/20 bg-bg-surface text-text-primary hover:border-bg-dark hover:bg-bg-dark hover:text-text-on-dark"
+              ? "border-accent-warm/30 bg-bg-elevated text-accent-warm"
+              : actionMode === "order"
+                ? "border-bg-dark/40 bg-bg-elevated text-text-primary"
+                : "border-bg-dark/15 bg-bg-surface/85 text-text-primary hover:border-bg-dark/35 hover:bg-bg-elevated"
           }`}
         >
-          {addedSize ? `✓ ${addedSize}` : "Bolsa"}
+          {addedSize ? `✓ Talla ${addedSize}` : "Comprar"}
         </button>
+
+        <Link
+          href={`/coleccion/${garment.slug}`}
+          className="btn-card-pill border border-bg-dark/12 bg-transparent text-text-secondary transition-colors hover:border-bg-dark/28 hover:bg-bg-surface/65 hover:text-text-primary"
+        >
+          Ver producto
+        </Link>
       </div>
     </article>
   );
